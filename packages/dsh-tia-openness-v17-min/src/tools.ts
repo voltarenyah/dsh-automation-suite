@@ -13,8 +13,8 @@
  * touches TIA Portal.
  */
 
-import { dirname, isAbsolute, join } from 'node:path'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { dirname, extname, isAbsolute, join } from 'node:path'
+import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
 
 import type { Context } from '@deepseek-ai/cordis'
 import { defineTool, type InferValue, type JsonValue, type ToolRunContext } from '@deepseek-ai/dsh-tools'
@@ -22,6 +22,7 @@ import { defineTool, type InferValue, type JsonValue, type ToolRunContext } from
 import type { LogSink } from './controller.js'
 import type { ChangeRecord, DiagnosticRecord, JsonRecord, ResultFrame, ToolOutcome } from './protocol.js'
 import { changesOf, diagnosticsOf, localFailure } from './protocol.js'
+import { containsFlgNet, problemCounts, validateLadFiles, type LadProblem } from './lad-validate.js'
 
 /** Dependencies every tool body needs. */
 export interface ToolDependencies {
@@ -55,6 +56,103 @@ function text(value: unknown): string | undefined {
 function numberOf(value: unknown): number | undefined {
   return typeof value === 'number' ? value : undefined
 }
+
+// ------------------------------------------------------------ import pre-check
+
+/** Upstream bound on files a pre-check reads, so one call cannot walk a whole disk. */
+const MAX_PRECHECK_FILES = 400
+
+/** Expands the caller's `import_paths` into the `.xml` files a pre-check reads. */
+async function collectXmlFiles(paths: string[], recursive: boolean): Promise<string[]> {
+  const found: string[] = []
+  const visit = async (path: string): Promise<void> => {
+    if (found.length >= MAX_PRECHECK_FILES) return
+    let info
+    try {
+      info = await stat(path)
+    } catch {
+      return // The controller reports a missing path; the pre-check stays out of it.
+    }
+    if (info.isFile()) {
+      if (extname(path).toLowerCase() === '.xml') found.push(path)
+      return
+    }
+    if (!info.isDirectory()) return
+    let entries
+    try {
+      entries = await readdir(path, { withFileTypes: true })
+    } catch {
+      return
+    }
+    for (const entry of entries) {
+      if (found.length >= MAX_PRECHECK_FILES) return
+      const child = join(path, entry.name)
+      if (entry.isDirectory()) {
+        if (recursive) await visit(child)
+      } else if (entry.isFile() && extname(entry.name).toLowerCase() === '.xml') {
+        found.push(child)
+      }
+    }
+  }
+  for (const path of paths) await visit(path)
+  return found
+}
+
+/** Reads and checks the Simatic ML files among `import_paths`. */
+async function precheckSimaticMl(
+  paths: string[],
+  recursive: boolean,
+): Promise<{ files: number; networks: number; nodeIds: number; problems: LadProblem[] }> {
+  const candidates = await collectXmlFiles(paths, recursive)
+  const read: Array<{ path: string; text: string }> = []
+  for (const path of candidates) {
+    try {
+      const text = await readFile(path, 'utf8')
+      if (containsFlgNet(text)) read.push({ path, text })
+    } catch {
+      // Unreadable files are the controller's error to report.
+    }
+  }
+  const report = validateLadFiles(read)
+  return { files: read.length, networks: report.networks, nodeIds: report.nodeIds, problems: report.problems }
+}
+
+/** Turns the pre-check reports into the failure the caller sees. */
+function precheckFailure(fileCount: number, report: { networks: number; problems: LadProblem[] }): ToolOutcome {
+  const shown = report.problems.slice(0, MAX_LISTED)
+  const lines = shown.map((problem) => {
+    const where = `${problem.file} · CompileUnit ${problem.compileUnit || '?'} · network ${problem.network}`
+    return `${where}\n    [${problem.rule}] ${problem.message}`
+  })
+  const more =
+    report.problems.length > shown.length
+      ? `\n  … and ${report.problems.length - shown.length} more problem(s) in the same files.`
+      : ''
+  return localFailure(
+    'ImportBlocks',
+    'xml_precheck_failed',
+    `${report.problems.length} structural problem(s) in ${fileCount} Simatic ML file(s) ` +
+      `(${report.networks} FlgNet network(s) checked: ${problemCounts(report.problems)}). ` +
+      'TIA would roll the transaction back on the first of these, so nothing was sent.\n  ' +
+      lines.join('\n  ') +
+      more +
+      '\n  Fix the XML and retry. Pass precheck=false only if you believe the report is wrong.',
+    {
+      codes: problemCounts(report.problems),
+      filesChecked: fileCount,
+      networks: report.networks,
+      problemCount: report.problems.length,
+      problems: shown.map((problem) => ({
+        file: problem.file,
+        compileUnit: problem.compileUnit,
+        network: problem.network,
+        rule: problem.rule,
+        message: problem.message,
+      })) as unknown as JsonValue,
+    },
+  )
+}
+
 
 /**
  * Reads a list of labels out of a payload list that may hold plain strings or
@@ -1329,7 +1427,13 @@ export function registerTools(ctx: Context, dependencies: ToolDependencies): str
         'bypassing TIA\'s check-in/release workflow (the instance detaches and becomes inconsistent). Use the library-aware ' +
         'workflow, or set allow_library_managed_import=true only to override deliberately. TIA ASSIGNS BLOCK NUMBERS on import; a number used in ' +
         'the source project is not a conflict, and the file-name prefix is cosmetic — the NAME is the identity. ' +
-        'Fails with invalid_params, invalid_file, block_not_found, import_failed, verification_failed, ' +
+        "TIA ASSIGNS BLOCK NUMBERS on import; a number used in " +
+        'the source project is not a conflict, and the file-name prefix is cosmetic — the NAME is the identity. ' +
+        'Before anything is sent to TIA the files are checked locally (precheck, on by default): decimal Int32 UIds, ' +
+        'unique node ids per network, one wire per source end, resolvable references and legal template values. ' +
+        'A report there fails the call with xml_precheck_failed and names file/network/UId, so a structural mistake ' +
+        'costs no TIA transaction. ' +
+        'Fails with invalid_params, invalid_file, xml_precheck_failed, block_not_found, import_failed, verification_failed, ' +
         'library_managed_block or project_not_open.',
       parameters: {
         import_paths: {
@@ -1399,6 +1503,14 @@ export function registerTools(ctx: Context, dependencies: ToolDependencies): str
             'origin is recorded in history.',
         },
         dry_run: { type: 'boolean', description: 'Defaults to true: validate and report only. Set false to write to the project.' },
+        precheck: {
+          type: 'boolean',
+          description:
+            'True (default) to check the Simatic ML files locally before the controller touches TIA Portal: UIds must be ' +
+            'decimal Int32 and unique per network, a node may be the source of only one wire, references must resolve, ' +
+            'and template values must use their legal form. A report fails the call with xml_precheck_failed without ' +
+            'opening a transaction. Set false only when the report is believed wrong. External SCL/STL sources are not checked.',
+        },
       },
       output: {
         schema: OUTCOME_SCHEMA,
@@ -1422,15 +1534,33 @@ export function registerTools(ctx: Context, dependencies: ToolDependencies): str
         if (args.sw_import_options !== undefined) params['sw_import_options'] = args.sw_import_options
         if (args.device_name !== undefined) params['device_name'] = args.device_name
         if (args.software_name !== undefined) params['software_name'] = args.software_name
+        // Structural check first: a FlgNet mistake is cheap to find here and costs a
+        // full TIA transaction (and a rollback) if it reaches the controller.
+        const mode = args.mode ?? 'auto'
+        let precheck: { files: number; networks: number; nodeIds: number; problems: LadProblem[] } | null = null
+        if ((args.precheck ?? true) && mode !== 'external_source') {
+          precheck = await precheckSimaticMl(args.import_paths, args.recursive ?? true)
+          if (precheck.problems.length > 0) return asJsonOutcome(precheckFailure(precheck.files, precheck))
+        }
         const outcome = await runOperation(dependencies, 'ImportBlocks', params, exec.signal)
         const reference = typeof args.reference === 'string' ? args.reference.trim() : ''
-        if (reference.length === 0) return asJsonOutcome(outcome)
+        const extra: JsonRecord = {}
+        if (precheck !== null && precheck.files > 0) {
+          extra['xmlPrecheck'] = {
+            files: precheck.files,
+            networks: precheck.networks,
+            nodeIds: precheck.nodeIds,
+            problems: 0,
+          }
+        }
+        if (reference.length > 0) extra['reference'] = reference
+        if (Object.keys(extra).length === 0) return asJsonOutcome(outcome)
         // `reference` is deliberately not sent to the controller: it is provenance
         // for the caller and its commit message, not an import parameter.
         return asJsonOutcome({
           ...outcome,
-          summary: `${outcome.summary} (reference: ${reference})`,
-          data: { ...(outcome.data ?? {}), reference },
+          summary: reference.length > 0 ? `${outcome.summary} (reference: ${reference})` : outcome.summary,
+          data: { ...(outcome.data ?? {}), ...extra },
         })
       },
     }),
