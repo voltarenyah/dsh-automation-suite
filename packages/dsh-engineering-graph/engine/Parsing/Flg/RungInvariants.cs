@@ -395,6 +395,8 @@ internal static class RungInvariants
             edge.Contains("PContact(Btn, mem=Mem)", StringComparison.Ordinal));
 
         // Box flow: the written variable is the wire's SOURCE (N3), so direction must come from the pin.
+        // A box now has its own line in the box section rather than being an opaque "[Move ...]" step
+        // on a "(no coil)" line, so the expected text carries no brackets.
         string move = RenderOf(
             "<FlgNet><Parts>" +
             "<Part Name=\"Move\" UId=\"60\" />" +
@@ -406,7 +408,24 @@ internal static class RungInvariants
             "<Wire UId=\"12\"><NameCon UId=\"60\" Name=\"out1\" /><IdentCon UId=\"2\" /></Wire>" +
             "</Wires></FlgNet>");
         failures += Check("box flow: a Move reads as 'source -> target'",
-            move.Contains("[Move Src -> Dst]", StringComparison.Ordinal));
+            move.Contains("Move Src -> Dst", StringComparison.Ordinal));
+
+        // A call keeps its pin names: they are the FB's own parameters, and without them a network
+        // that is nothing but a call ("[G7_Management]" and "(no coil)") says only that it runs.
+        string callRung = RenderOf(
+            "<FlgNet><Parts>" +
+            "<Call UId=\"70\"><CallInfo Name=\"Switch\" BlockType=\"FB\">" +
+            "<Instance Scope=\"GlobalVariable\" UId=\"71\"><Component Name=\"FLCurtain_PC_DB\" /></Instance>" +
+            "<Parameter Name=\"Input\" Section=\"Input\" Type=\"Bool\" />" +
+            "</CallInfo></Call>" +
+            "<Access Scope=\"GlobalVariable\" UId=\"1\"><Symbol><Component Name=\"IS_F_LCurtain\" /></Symbol></Access>" +
+            "</Parts><Wires>" +
+            "<Wire UId=\"10\"><Powerrail /><NameCon UId=\"70\" Name=\"en\" /></Wire>" +
+            "<Wire UId=\"11\"><IdentCon UId=\"1\" /><NameCon UId=\"70\" Name=\"Input\" /></Wire>" +
+            "</Wires></FlgNet>");
+        failures += Check("box section: a call names its instance and its pins",
+            callRung.Contains("Switch FLCurtain_PC_DB", StringComparison.Ordinal) &&
+            callRung.Contains("Input = IS_F_LCurtain", StringComparison.Ordinal));
 
         // N2: an instance may combine an array index with a nested member. The old renderer walked
         // Descendants(), which pulled the index expression's own Component in and lost the index;

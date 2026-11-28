@@ -362,6 +362,108 @@ public sealed class FlgNetworkGraph
         }
     }
 
+    /// <summary>
+    /// One line describing a call or instruction box for the **rung view**: the instruction, the
+    /// instance it runs on, and the operands on its pins by pin name.
+    /// </summary>
+    /// <remarks>
+    /// The rung view used to print a box as an opaque step (<c>[G7_Management]</c>) and count its
+    /// network as "no coil", so the only part of such a network a reader could see was the fact
+    /// that something was called — a session had to fall back to raw XML for exactly this. The pin
+    /// names cannot be added to <see cref="BoxDescription"/>: that text feeds the statement form,
+    /// whose shape the equivalence and I3 checks pin down.
+    /// </remarks>
+    internal string BoxPinLine(string elementId)
+    {
+        FlgElement? element = Find(elementId);
+        if (element == null)
+        {
+            return elementId;
+        }
+
+        // Only a block call has meaningful pin names (the FB's own parameters: PT, Input, G7State).
+        // An instruction box's pins are TIA's fixed in/out1/en, which say less than the operand order
+        // that BoxDescription already prints, so a box keeps that form.
+        if (element.Kind != FlgElementKind.Call)
+        {
+            return BoxDescription(elementId);
+        }
+
+        var owners = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { elementId };
+        string? instanceId = _instanceOf.TryGetValue(elementId, out string? found) ? found : null;
+        if (instanceId != null)
+        {
+            owners.Add(instanceId);
+        }
+
+        string? instanceText = element.Kind == FlgElementKind.Call
+            ? element.Operand
+            : instanceId == null ? null : Find(instanceId)?.Operand;
+
+        var inputs = new List<string>();
+        var outputs = new List<string>();
+        foreach (FlgWire wire in Wires)
+        {
+            if (wire.SourceElementId == null)
+            {
+                continue;
+            }
+
+            FlgElement? source = Find(wire.SourceElementId);
+            if (source is not { Kind: FlgElementKind.Access } || string.IsNullOrWhiteSpace(source.Operand))
+            {
+                continue;
+            }
+
+            foreach (FlgWireTarget target in wire.Targets)
+            {
+                // The enable pin is the rung condition, which is printed at the end of this line.
+                if (!owners.Contains(target.ElementId) ||
+                    string.Equals(target.PinName, "en", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string label = PinLabel(target.PinName, source.Operand!);
+                List<string> list = RoleOf(target.ElementId, target.PinName) == FlgPinRole.Output ? outputs : inputs;
+                if (!list.Contains(label))
+                {
+                    list.Add(label);
+                }
+            }
+        }
+
+        var parts = new List<string>();
+        parts.Add(string.IsNullOrWhiteSpace(instanceText) ? element.Name : element.Name + " " + instanceText);
+        if (inputs.Count > 0)
+        {
+            parts.Add("in: " + string.Join(", ", inputs));
+        }
+
+        if (outputs.Count > 0)
+        {
+            parts.Add("out: " + string.Join(", ", outputs));
+        }
+
+        return string.Join("  ", parts);
+    }
+
+    /// <summary>
+    /// An operand on a pin, named only when the name adds something: <c>CI</c> rather than
+    /// <c>CI=CI</c>, but <c>enable=HMI_x.Auto</c> when the pin and the symbol differ.
+    /// </summary>
+    private static string PinLabel(string pinName, string operand)
+    {
+        int dot = operand.LastIndexOf('.');
+        string last = dot >= 0 ? operand.Substring(dot + 1) : operand;
+        if (last.Length == 0)
+        {
+            return pinName + " = " + operand;
+        }
+
+        return string.Equals(last, pinName, StringComparison.OrdinalIgnoreCase) ? operand : pinName + " = " + operand;
+    }
+
     /// <summary>Parses one <c>&lt;FlgNet&gt;</c> element. Never throws on odd input: problems land in Diagnostics.</summary>
     public static FlgNetworkGraph Build(XElement flgNet)
     {

@@ -509,8 +509,11 @@ function networkTool(dependencies: DrilldownDependencies): ToolDefinition {
     'to each coil, so several lines for one coil mean the conditions are alternatives (OR) and AND inside a line means ' +
     'series. Notation: (=) assigns, (S) sets, (R) resets, (/)(=) is an inverted coil, and NOT is a normally-closed ' +
     'contact. A line marked "-- (no coil)" reaches an open end instead of a coil (an EN chain or alarm wiring): it ' +
-    'writes no coil, but a box on it still executes when the rung is true, so its [Move] still writes. A box or a call ' +
-    'is bracketed with its operands in pin order, left to right — [Eq a, b] compares in1 with in2, [InRange min, value, ' +
+    'writes no coil, but a box on it still executes when the rung is true. A network that contains instructions or block ' +
+    'calls ends with a "Boxes (…)" section: one line per box with its instance, the operands on its pins as ' +
+    '"in: pin = operand" / "out: target" (the name is only repeated when it differs from the operand), and the ' +
+    'condition that enables it after "<-". A box or a call is also bracketed with its operands in pin order, left to right ' +
+    '— [Eq a, b] compares in1 with in2, [InRange min, value, ' +
     'max] tests the middle operand, [Move src -> dst] writes dst, [TON Timer[0] T#500ms] is a timer on instance ' +
     'Timer[0] with that PT — and an edge instruction keeps its memory bit as PContact(operand, mem=bit) or ' +
     'PBox(mem=bit). The rung view shows a box\'s operands and data direction but NOT what it computes inside: the ' +
