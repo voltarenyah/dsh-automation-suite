@@ -1094,3 +1094,34 @@ pilot 会话 `/tia-open` 打开的可见 TIA 实例，11:44:43 被使用者直�
 
 **回退**：`git checkout -- packages/dsh-tia-openness-v17-min packages/dsh-ui-tia-console`。
 
+
+---
+
+## D34. 导入前的本地预检 + 编译消息的可见性（2026-11-28）
+
+**背景**：两次真实会话（`session-3faa591a`、`session-575ebcf8`）在改同一类块时丢掉导入：
+`UId="7F"`（十六进制写进 Int32 属性）、`UId` 重复（含 `OpenCon` 端点，它与 `Access`/`Part`/`Wire`
+共用一个 id 空间）、同一节点做两条线的源（"used multiple times at the cables"）。这些 TIA 都要等到
+**事务已开**才报，并且报一条就整批回滚；而 `dry_run` 当时只校验文件级事实，还会把同一个文件报成
+"validated"。同一批会话里另有一处：编译报 `0 error / 1 warning`，两次（`max_messages` 80 与 400）
+都取不到那条 warning 的原文，最后只能在报告里写"告警文本未出现"。
+
+**决定 1：`import_blocks` 增加写侧预检（`precheck`，默认开，`precheck=false` 可绕过）**。
+规则只收"真实语料支持"的：UId 必须十进制 Int32；每个 `CompileUnit` 内 `Access`/`Part`/`Call`/
+`Instance`/`Wire`/`OpenCon` 共用一个 id 空间且唯一；一个节点只能做一条 `Wire` 的源（扇出写在同一
+条线的多个目标上）；`IdentCon`/`NameCon` 必须解析到已定义节点；`time_type`/`Card` 的
+`TemplateValue` 形态。命中即 `xml_precheck_failed`，**不进 TIA**，报 file / CompileUnit / network /
+UId 与改法。
+**不做的**：指令的必需引脚、分支拓扑。这两类语料没有定论，判错会拦下合法导入——比不预检更糟。
+
+**证据**：SWT2 + HF48e 真实导出 527 文件 / 7725 个 FlgNet 网络 / 244495 个 id，**零报告**；而
+三处真实失败形态逐个命中（`test/19-lad-precheck.test.mjs` 12 项 + 真实导出注入冒烟）。预检通过时
+在结果里回 `data.xmlPrecheck`，"dry run validated" 从此有实义。
+
+**决定 2：编译诊断对模型必达**。控制器按源序切 `max_messages`，一条警告会落在几百条 Success 之后
+被切掉，渲染又只印前 20 条。现在控制器**无条件收集** Warning/Error 并排在最前（只对 Success/Information
+设上限 2000），payload 增加 `messagesByLevel`；渲染端先印全部问题（Error 先于 Warning）、再用剩余
+额度印 Success、注明省略条数，并且在"报了问题却没收到文本"时**明说**，而不是让结果看起来干净。
+
+**待验**：控制器那半只在自检与 TS 渲染测试下验过；真实编译路径由下一次 TIA 真机运行确认。
+**回退**：`git revert 5e2e9d2 cf648c1`。
