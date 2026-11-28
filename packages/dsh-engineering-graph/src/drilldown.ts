@@ -162,6 +162,68 @@ export function blockStatement(block: string): string {
   )
 }
 
+/**
+ * The call chain a call site is stored as: block —CONTAINS→ network —CONTAINS→ instruction
+ * —CALLS→ callee.
+ *
+ * Why not the direct block—CALLS→callee edge: that edge records *that* a block calls another,
+ * not *where*, so it cannot say which network a caller uses nor tell two call sites in the same
+ * block apart. The `Instruction` node is the call site; its `networkIndex`/`networkTitle`
+ * properties are the coordinates, and the `Network` node in between is the only owner link that
+ * exists (there is no block→instruction edge; measured on HF48e, 2026-11-28).
+ */
+function callSiteRows(direction: 'callers' | 'callees', block: string): string {
+  const name = sqlText(block)
+  const filter = direction === 'callers'
+    ? `callee.name = ${name} COLLATE NOCASE`
+    : `caller.name = ${name} COLLATE NOCASE`
+  return (
+    'SELECT caller.kind, caller.name, network_index.value, network_title.value, callee.kind, callee.name\n' +
+    'FROM graph_edges call\n' +
+    "  JOIN graph_nodes call_site ON call_site.id = call.from_node_id AND call_site.kind = 'Instruction'\n" +
+    "  JOIN graph_nodes callee ON callee.id = call.to_node_id AND callee.kind IN ('OB', 'FB', 'FC')\n" +
+    "  JOIN graph_edges inside_network ON inside_network.to_node_id = call_site.id AND inside_network.type = 'CONTAINS'\n" +
+    "  JOIN graph_nodes network ON network.id = inside_network.from_node_id AND network.kind = 'Network'\n" +
+    "  JOIN graph_edges inside_block ON inside_block.to_node_id = network.id AND inside_block.type = 'CONTAINS'\n" +
+    "  JOIN graph_nodes caller ON caller.id = inside_block.from_node_id AND caller.kind IN ('OB', 'FB', 'FC')\n" +
+    '  LEFT JOIN graph_node_properties network_index\n' +
+    "    ON network_index.node_id = call_site.id AND network_index.name = 'networkIndex'\n" +
+    '  LEFT JOIN graph_node_properties network_title\n' +
+    "    ON network_title.node_id = call_site.id AND network_title.name = 'networkTitle'\n" +
+    `WHERE call.type = 'CALLS' AND ${filter}\n` +
+    'ORDER BY caller.name, CAST(network_index.value AS INTEGER)\nLIMIT 200'
+  )
+}
+
+/** The statement that lists the blocks this block calls, with the calling network. */
+export function calleesStatement(block: string): string {
+  return callSiteRows('callees', block)
+}
+
+/** The statement that lists the blocks that call this block, with the calling network. */
+export function callersStatement(block: string): string {
+  return callSiteRows('callers', block)
+}
+
+/**
+ * The statement that lists this block's instance DBs.
+ *
+ * This is what tells "nobody calls it" apart from "it does not exist": an instance DB is proof
+ * that an instantiation was configured, and none that anything executes it. In HF48e the VOC door
+ * manager `202_VocDoorGeneral` had exactly one instance DB and zero call sites, which is why the
+ * ported interlock would have waited forever for a door that never moves.
+ */
+export function blockInstancesStatement(block: string): string {
+  return (
+    'SELECT instance.name\n' +
+    'FROM graph_edges link\n' +
+    "  JOIN graph_nodes instance ON instance.id = link.from_node_id AND instance.kind = 'Instance DB'\n" +
+    '  JOIN graph_nodes block ON block.id = link.to_node_id\n' +
+    `WHERE link.type = 'INSTANCE_OF' AND block.name = ${sqlText(block)} COLLATE NOCASE\n` +
+    'ORDER BY instance.name\nLIMIT 40'
+  )
+}
+
 /** The statement that reads one node's properties, values already bounded. */
 export function blockPropertiesStatement(nodeId: string, limit: number): string {
   return (

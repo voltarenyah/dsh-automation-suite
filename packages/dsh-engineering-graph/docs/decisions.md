@@ -45,6 +45,19 @@
   - Step 6 第 4 轮的失败原因**不追查**，因为它已不影响读侧：读侧不需要知道 TIA 接受什么，只需要正确还原已有网络的连线。
 - **影响评估**：M0 结论足以覆盖布尔元素（触点、线圈、置位/复位线圈、取反、扇出、嵌套分支、同位双写），这些占语料的绝大多数（见 `docs/research/lad-corpus-inventory.md`）。盒指令网络仍可读，只是不做串并联归约。
 
+## LAD-13 · 调用关系一等化：`knowledge_call_sites`，0 行必须自带解释 ✅
+
+- **日期**：2026-11-28 · 由会话 `session-575ebcf8` 复盘驱动
+- **问题**：模型问"谁调用了 `202_VocDoorGeneral`"，用 `knowledge_query` 自己拼 SQL，连续 8 条查询返回 0 行，最后写下"图的 CALLS 边可能漏了"——数据其实是对的（该 FB 确实没有调用点）。两个坑：
+  1. `callee.name = 'X'` 的结果集里混着 `Instruction` 节点（它以**被调块名**命名，自己又有一条 CALLS 边指向那个块），看起来像"有调用者"，也分不清"块级调用边"和"调用点"。
+  2. `networkIndex` 是 **Instruction 节点的属性**，块节点上没有；把 `networkIndex` 挂到块节点上查，永远得到空。
+- **决定**：新增 `knowledge_call_sites`（属 drill-down 的 `all` 面，`inspect` 不含它），一次回答三件事：
+  - `Callers (n)` / `Callees (n)`，每条带**网络号与标题**；
+  - **0 行写成结论**：`Callers: none — nothing in this database calls X, so as written it never runs.`，并给出证据链（不存在 block→network→instruction→callee 链）、实例 DB 清单，以及"实例 DB 只说明配过实例、不代表被执行"；
+  - OB 的调用者为空时说明"运行时调用 OB"，避免被当成图缺口。
+- **查询形状**：`block —CONTAINS→ network —CONTAINS→ instruction —CALLS→ callee`。为什么不走 block 级 `CALLS` 边：那条边只说"调用过"，不含发生在哪个网络、也区分不出同一块里的两个调用点（HF48e 实测：块级边存在，但块→instruction 边**不存在**，instruction 挂在 Network 下）。
+- **验收**：真实数据 HF48e —— `171_PLS_Transfer` 2 个调用者（`112_Call_Graph_FT_Cav_A/B`，网络 5）、1 个被调（`G7_Management`，网络 6）、2 个实例 DB；`202_VocDoorGeneral` 0 调用者 + 1 实例 DB + 4 个被调块。夹具端到端 `test/18-call-sites.test.mjs` 覆盖两个方向、0 行解释与 OB 说明。
+
 ## LAD-12 · 盒指令/调用在阶梯视图里单列一段（含引脚名）✅
 
 - **日期**：2026-11-28 · 由会话 `session-575ebcf8` 复盘驱动

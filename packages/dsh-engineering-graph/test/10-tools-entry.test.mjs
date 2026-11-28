@@ -190,5 +190,6 @@ test('all registers the whole reading surface, in registration order', () => {
     'knowledge_block',
     'knowledge_network',
     'knowledge_variable_usage',
+    'knowledge_call_sites',
   ])
 })

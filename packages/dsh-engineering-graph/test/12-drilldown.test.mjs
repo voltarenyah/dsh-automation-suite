@@ -22,8 +22,14 @@ import { createTestContext, executeTool, loadToolsModule, renderedText } from '.
 const tools = await loadToolsModule()
 const drilldown = await import(new URL('../lib/drilldown.js', import.meta.url).href)
 
-/** The four drill-down names, in the order the row registers them. */
-const DRILLDOWN_NAMES = ['knowledge_search', 'knowledge_block', 'knowledge_network', 'knowledge_variable_usage']
+/** The drill-down names, in the order the row registers them. */
+const DRILLDOWN_NAMES = [
+  'knowledge_search',
+  'knowledge_block',
+  'knowledge_network',
+  'knowledge_variable_usage',
+  'knowledge_call_sites',
+]
 
 
 /** An explicit database path: the drill-down tools' own resolution is covered elsewhere. */

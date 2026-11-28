@@ -50,6 +50,7 @@
 | 结构 | `knowledge_network(view='ladder')` | 哪个线圈、由哪些条件（与/或）达成；盒子的操作数与数据方向 | 盒指令内部算出的条件 |
 | 数据流 | `knowledge_network` 的 `Writes/Reads` | 这个网络读写了哪些变量（含数组元素下标） | 谁在别处也写它 |
 | 扫描时序 | `knowledge_variable_usage` 的 `Scan order` | 读到的是同拍还是上一拍；多个写入谁赢 | 跨块顺序（依赖调用链） |
+| 调用关系 | `knowledge_call_sites` | 谁调用它（含网络）、它调用谁、它有哪些实例 DB；"没人调用"会被写成事实而不是空列表 | 动态调用（间接/指针） |
 | 业务意图 | 网络标题、变量名、注释 | 这段在工艺上做什么 | 是否符合安全规范 |
 | 验证 | 仿真/在线监控 | 运行时的真实值 | — |
 
@@ -67,7 +68,12 @@
    - `read at N runs before write at M — it sees the PREVIOUS scan's value`：**读的是上一拍**；
    - `written at ... — the later network wins`：多处写，扫描序靠后者生效；
    - `never written in this database`：值来自 HMI/硬件/不在库里的块。
-5. 需要跨块时，先确认调用关系（`knowledge_query` 查 `CALLS` 边），再判断谁先执行。
+5. 需要跨块时，用 `knowledge_call_sites`（不要自己拼 `CALLS` 边的 SQL）：
+   - `Callers (n)` 给出调用点所在块与**网络号**；`Callees (n)` 是它调用的块；
+   - `Callers: none — … so as written it never runs` 是**结论**，随附证据与实例 DB 清单：
+     实例 DB 只说明配过实例，不说明有人执行它。**看到 0 个调用点不要怀疑图坏了**，先看这行；
+   - OB 的调用者为空是正常的（运行时调用它），答案会说明。
+   判断"谁先执行"还要结合调用链顺序；本工具只给静态边，不给执行顺序。
 
 ## 4. 三条红线
 

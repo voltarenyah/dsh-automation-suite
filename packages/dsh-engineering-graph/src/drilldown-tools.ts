@@ -22,9 +22,12 @@
 import { defineTool, type ToolDefinition } from '@deepseek-ai/dsh-tools'
 
 import {
+  blockInstancesStatement,
   blockNetworksStatement,
   blockPropertiesStatement,
   blockStatement,
+  calleesStatement,
+  callersStatement,
   chunkLogic,
   clampChars,
   clampRows,
@@ -489,6 +492,192 @@ function blockTool(dependencies: DrilldownDependencies): ToolDefinition {
     )
   },
 })
+}
+
+// ------------------------------------------------------------------ call sites
+
+const CALL_SITES_TOOL = 'knowledge_call_sites'
+
+/** One row of {@link callersStatement} or {@link calleesStatement}. */
+interface CallSite {
+  /** Kind of the other end (the caller for `callers`, the callee for `callees`). */
+  kind: string
+  name: string
+  /** 1-based network where the call sits, as text; null when the graph did not record it. */
+  network: number | null
+  /** That network's title, when it has one. */
+  title: string | null
+}
+
+/** `FB 098_Init_PLS — network 1 (G7 management)` */
+function callSiteLine(site: CallSite): string {
+  const where = site.network === null ? '' : ` — network ${site.network}`
+  const title = site.title === null || site.title.trim().length === 0 ? '' : ` (${site.title})`
+  return `${site.name} (${site.kind})${where}${title}`
+}
+
+/**
+ * A network index that arrives as text.
+ *
+ * Node properties are stored as `TEXT`, so the engine hands `networkIndex` back as the string `"5"`,
+ * which `intCell` (numbers only) would discard — leaving the line without its network.
+ */
+function networkIndexOf(row: readonly unknown[], index: number): number | null {
+  const value = row[index]
+  if (typeof value === 'number' && Number.isFinite(value)) return value
+  if (typeof value === 'string') {
+    const parsed = Number.parseInt(value, 10)
+    return Number.isFinite(parsed) ? parsed : null
+  }
+  return null
+}
+
+function callSitesTool(dependencies: DrilldownDependencies): ToolDefinition {
+  return defineTool({
+    name: CALL_SITES_TOOL,
+    description:
+      'Who calls this block, and which blocks it calls — with the network of each call site. Use it before ' +
+      "concluding that a block is dead or before porting logic into it: a 0-row answer here is stated as a " +
+      'fact ("nothing calls it, so it never runs") together with the evidence, not left as an empty list. ' +
+      'It also lists the block\'s instance DBs, which is the difference between "nobody calls it" and ' +
+      '"it does not exist": an instance DB records that an instantiation was configured and proves nothing ' +
+      'about execution. Call sites are read from the call instructions (block → network → instruction → callee), ' +
+      'so two call sites in one block are reported separately. OBs are entry points: the runtime calls them, ' +
+      'so their caller list is empty by nature. direction defaults to both. Fails with BLOCK_NOT_FOUND.',
+    parameters: {
+      block: {
+        type: 'string',
+        required: true,
+        description: "Exact block name, for example '171_PLS_Transfer'.",
+      },
+      direction: {
+        type: 'string',
+        enum: ['callers', 'callees', 'both'],
+        description: "'both' (default) answers who calls it and what it calls.",
+      },
+      db_path: DB_PATH_PARAMETER,
+    },
+    output: {
+      schema: localOutcomeSchema('Call sites of one block: its callers, its callees and its instance DBs.'),
+      render: (_args, value) => [{ type: 'text', text: renderLocalOutcome(value as unknown as LocalOutcome) }],
+    },
+    presentCall: (args) => ({ card: 'generic', title: `Call sites of ${args.block}`, kind: 'read', rawInput: args }),
+    async execute(args, exec) {
+      const tool = CALL_SITES_TOOL
+      const invalid = unusableValue(args.block, 'Block name')
+      if (invalid !== null) return asWireOutcome(refuse(tool, 'BLOCK_INVALID', invalid, 'Pass the exact block name.'))
+      const direction = args.direction ?? 'both'
+
+      return asWireOutcome(
+        await body(
+          tool,
+          exec.agent?.session?.header?.cwd,
+          async (dbPath) => {
+            const resolved = await resolveBlock(dependencies, dbPath, args.block, exec.signal)
+            if (!resolved.ok) return { ...resolved.outcome, tool }
+
+            const read = async (statement: string, which: 'callers' | 'callees'): Promise<CallSite[] | LocalOutcome> => {
+              const result = await runQuery(dependencies, dbPath, statement, 200, exec.signal)
+              if (refused(result)) return localFailure(tool, result.code, result.message, result.remediation)
+              return mapRows(result.rows, (row) => ({
+                kind: textCell(row, which === 'callers' ? 0 : 4) ?? '',
+                name: textCell(row, which === 'callers' ? 1 : 5) ?? '',
+                network: networkIndexOf(row, 2),
+                title: textCell(row, 3),
+              }))
+            }
+
+            const callers = direction === 'callees' ? null : await read(callersStatement(resolved.name), 'callers')
+            if (callers !== null && !Array.isArray(callers)) return callers
+            const callees = direction === 'callers' ? null : await read(calleesStatement(resolved.name), 'callees')
+            if (callees !== null && !Array.isArray(callees)) return callees
+
+            const instanceResult = await runQuery(
+              dependencies,
+              dbPath,
+              blockInstancesStatement(resolved.name),
+              40,
+              exec.signal,
+            )
+            if (refused(instanceResult)) {
+              return localFailure(tool, instanceResult.code, instanceResult.message, instanceResult.remediation)
+            }
+            const instances = mapRows(instanceResult.rows, (row) => textCell(row, 0) ?? '')
+
+            const details: string[] = []
+            const warnings: string[] = []
+
+            if (callers !== null) {
+              if (callers.length === 0) {
+                details.push(`Callers: none — nothing in this database calls ${resolved.name}, so as written it never runs.`)
+                if (resolved.kind === 'OB') {
+                  details.push(
+                    '  This is an OB: the runtime calls it (cycle/interrupt), so an empty caller list is expected.',
+                  )
+                } else if (instances.length > 0) {
+                  details.push(
+                    `  Evidence: no block —CONTAINS→ network —CONTAINS→ call instruction —CALLS→ ${resolved.name} chain exists.`,
+                  )
+                  details.push(
+                    `  ${instances.length} instance DB(s) exist (${instances.join(', ')}) — an instance DB records that an ` +
+                      'instantiation was configured; it does not execute anything.',
+                  )
+                } else {
+                  details.push(
+                    '  Evidence: no call instruction targets it, and it has no instance DB either — it is declared but ' +
+                      'nothing references it.',
+                  )
+                  warnings.push(
+                    `${resolved.name} has no callers and no instance DB: its logic is not part of the running program.`,
+                  )
+                }
+              } else {
+                details.push(`Callers (${callers.length}) — blocks that execute it:`)
+                for (const site of callers) details.push(`  ${callSiteLine(site)}`)
+              }
+            }
+
+            if (callees !== null) {
+              if (callees.length === 0) {
+                details.push(
+                  `Callees: none — ${resolved.name} calls no other block; its logic is instructions and coils only.`,
+                )
+                if (callers !== null && callers.length === 0 && resolved.kind !== 'OB') {
+                  details.push(
+                    '  Both lists are empty: this block is neither called nor calling. It is most likely a library/' +
+                      'unused block, or its call site lives in a block that is not in this database.',
+                  )
+                }
+              } else {
+                details.push(`Callees (${callees.length}) — blocks it executes:`)
+                for (const site of callees) details.push(`  ${callSiteLine(site)}`)
+              }
+            }
+
+            if (instances.length > 0) details.push(`Instances (${instances.length}): ${instances.join(', ')}`)
+
+            const parts: string[] = []
+            if (callers !== null) parts.push(`${callers.length} caller(s)`)
+            if (callees !== null) parts.push(`${callees.length} callee(s)`)
+            return localSuccess(
+              tool,
+              `${resolved.name} (${resolved.kind}): ${parts.join(', ')}.`,
+              details,
+              {
+                dbPath,
+                block: { id: resolved.id, kind: resolved.kind, name: resolved.name },
+                callers,
+                callees,
+                instances,
+              },
+              warnings,
+            )
+          },
+          args.db_path,
+        ),
+      )
+    },
+  })
 }
 
 // ------------------------------------------------------------------ network
@@ -1017,7 +1206,7 @@ function oneLine(value: string): string {
 }
 
 /** The names these tools register, in order; the registry and the tests share it. */
-export const DRILLDOWN_TOOL_NAMES = [SEARCH_TOOL, BLOCK_TOOL, NETWORK_TOOL, VARIABLE_TOOL] as const
+export const DRILLDOWN_TOOL_NAMES = [SEARCH_TOOL, BLOCK_TOOL, NETWORK_TOOL, VARIABLE_TOOL, CALL_SITES_TOOL] as const
 
 /** The subset `includeDrilldown: 'inspect'` registers: the two "what is in here" tools. */
 export const INSPECT_TOOL_NAMES = [BLOCK_TOOL, NETWORK_TOOL] as const
@@ -1034,6 +1223,12 @@ export const INSPECT_TOOL_NAMES = [BLOCK_TOOL, NETWORK_TOOL] as const
  * @param surface - `all` (default) or `inspect`.
  */
 export function drilldownToolDefinitions(dependencies: DrilldownDependencies, surface: 'all' | 'inspect' = 'all'): ToolDefinition[] {
-  const all = [searchTool(dependencies), blockTool(dependencies), networkTool(dependencies), variableTool(dependencies)]
+  const all = [
+    searchTool(dependencies),
+    blockTool(dependencies),
+    networkTool(dependencies),
+    variableTool(dependencies),
+    callSitesTool(dependencies),
+  ]
   return surface === 'inspect' ? all.filter((tool) => (INSPECT_TOOL_NAMES as readonly string[]).includes(tool.name)) : all
 }
