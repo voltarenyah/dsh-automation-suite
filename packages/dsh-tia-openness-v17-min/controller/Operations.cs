@@ -68,6 +68,12 @@ namespace TiaOpennessV17Min.Controller
 
         private const int DefaultMaxMessages = 200;
 
+        /// <summary>
+        /// Success/Information entries kept before the frame is cut. Warnings and errors
+        /// are never dropped by the cap; this bound only keeps a huge project's frame small.
+        /// </summary>
+        private const int MaxCollectedInformational = 2000;
+
         private readonly OpennessHost _host;
 
         public OpennessOperations(DiagnosticLog log)
@@ -1841,15 +1847,56 @@ List<string> categoryFilter = p.EnumList("categories", CategoryNames);
             int total = 0;
             foreach (CompilerResultMessage message in result.Messages)
             {
-                Flatten(message, 0, messages, ref total, maxMessages);
+                Flatten(message, 0, messages, ref total);
             }
+
+            // A compile of a real project reports hundreds of Success entries and one or
+            // two Warning/Error entries. Keeping the tree order and then cutting at
+            // max_messages hid every warning behind the successes (a session spent two
+            // compiles trying to read a single warning that way), so the diagnostics that
+            // matter are ordered first and the successes only fill what is left.
+            List<JsonObject> problems = new List<JsonObject>();
+            List<JsonObject> others = new List<JsonObject>();
+            int collected = 0;
+            foreach (JsonObject item in messages)
+            {
+                if (IsProblemLevel(item))
+                {
+                    problems.Add(item);
+                    continue;
+                }
+                // Bound the harmless side: a huge project must not turn into a huge frame.
+                if (collected >= MaxCollectedInformational) continue;
+                collected++;
+                others.Add(item);
+            }
+
+            List<JsonObject> listed = new List<JsonObject>();
+            foreach (JsonObject item in problems) listed.Add(item);
+            foreach (JsonObject item in others)
+            {
+                if (listed.Count >= maxMessages) break;
+                listed.Add(item);
+            }
+
+            JsonObject counts = new JsonObject();
+            Dictionary<string, int> levelCounts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (JsonObject item in messages)
+            {
+                string level = JsonObject.ReadString(item, "level", "Unknown");
+                int seen;
+                levelCounts.TryGetValue(level, out seen);
+                levelCounts[level] = seen + 1;
+            }
+            foreach (KeyValuePair<string, int> pair in levelCounts) counts.Add(pair.Key, pair.Value);
 
             data.Add("state", Convert.ToString(result.State));
             data.Add("errorCount", result.ErrorCount);
             data.Add("warningCount", result.WarningCount);
             data.Add("messageCount", total);
-            data.Add("messagesTruncated", total > messages.Count);
-            data.Add("messages", messages);
+            data.Add("messagesTruncated", total > listed.Count);
+            data.Add("messagesByLevel", counts);
+            data.Add("messages", listed);
             data.Add("durationMs", durationMs);
 
             changes.Add("compile", software.DisplayName, string.Equals(Convert.ToString(result.State), "Success", StringComparison.Ordinal)
@@ -1867,13 +1914,13 @@ List<string> categoryFilter = p.EnumList("categories", CategoryNames);
             return data;
         }
 
-        private static void Flatten(CompilerResultMessage message, int depth, List<JsonObject> target, ref int total, int maxMessages)
+        private static void Flatten(CompilerResultMessage message, int depth, List<JsonObject> target, ref int total)
         {
             total++;
 
             // A parent message repeats the aggregate counts of its children; the
             // depth-0 entry is the compile result itself. Leaf messages are what a
-            // reader needs, so the tree is flattened shallowest first and capped.
+            // reader needs.
             bool isLeaf = true;
             foreach (CompilerResultMessage child in message.Messages)
             {
@@ -1881,7 +1928,7 @@ List<string> categoryFilter = p.EnumList("categories", CategoryNames);
                 break;
             }
 
-            if (isLeaf && target.Count < maxMessages && depth > 0)
+            if (isLeaf && depth > 0)
             {
                 JsonObject item = new JsonObject();
                 item.Add("level", Convert.ToString(message.State));
@@ -1900,8 +1947,19 @@ List<string> categoryFilter = p.EnumList("categories", CategoryNames);
 
             foreach (CompilerResultMessage child in message.Messages)
             {
-                Flatten(child, depth + 1, target, ref total, maxMessages);
+                Flatten(child, depth + 1, target, ref total);
             }
+        }
+
+        /// <summary>
+        /// True for the levels a reader must see: everything that is not a plain
+        /// success or an informational note (Warning, Error, and any unknown level).
+        /// </summary>
+        private static bool IsProblemLevel(JsonObject item)
+        {
+            string level = JsonObject.ReadString(item, "level", "Unknown");
+            return !string.Equals(level, "Success", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(level, "Information", StringComparison.OrdinalIgnoreCase);
         }
 
         // ----------------------------------------------------------- CloseProject

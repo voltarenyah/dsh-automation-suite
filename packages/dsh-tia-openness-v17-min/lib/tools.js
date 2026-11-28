@@ -38,6 +38,27 @@ function text(value) {
 function numberOf(value) {
     return typeof value === 'number' ? value : undefined;
 }
+/** A compiler message level that carries no problem of its own. */
+function isHarmlessLevel(value) {
+    const level = typeof value === 'string' ? value.toLowerCase() : '';
+    return level === 'success' || level === 'information';
+}
+/** Sort key for the diagnostics of a compile: errors, then warnings, then the rest. */
+function severityRank(value) {
+    const level = typeof value === 'string' ? value.toLowerCase() : '';
+    if (level === 'error')
+        return 0;
+    if (level === 'warning')
+        return 1;
+    return 2;
+}
+/** One line of a compiler message: level, text, and the affected object. */
+function compileMessageLine(entry) {
+    const level = text(entry['level']) ?? '?';
+    const description = text(entry['description']) ?? '';
+    const path = text(entry['path']) ?? '';
+    return `  [${level}] ${description} ${path}`.trimEnd();
+}
 // ------------------------------------------------------------ import pre-check
 /** Upstream bound on files a pre-check reads, so one call cannot walk a whole disk. */
 const MAX_PRECHECK_FILES = 400;
@@ -281,16 +302,42 @@ function renderData(operation, data, verbose) {
             break;
         }
         case 'CompilePlc': {
-            lines.push(`Compile state: ${text(data['state']) ?? '?'}, errors: ${numberOf(data['errorCount']) ?? 0}, ` +
-                `warnings: ${numberOf(data['warningCount']) ?? 0}, messages: ${numberOf(data['messageCount']) ?? 0}`);
-            for (const item of list(data['messages']).slice(0, MAX_LISTED)) {
-                const entry = record(item);
-                if (entry === null)
-                    continue;
-                lines.push(`  [${text(entry['level']) ?? '?'}] ${text(entry['description']) ?? ''} ${text(entry['path']) ?? ''}`.trimEnd());
+            const errors = numberOf(data['errorCount']) ?? 0;
+            const warnings = numberOf(data['warningCount']) ?? 0;
+            lines.push(`Compile state: ${text(data['state']) ?? '?'}, errors: ${errors}, warnings: ${warnings}, ` +
+                `messages: ${numberOf(data['messageCount']) ?? 0}`);
+            const messages = list(data['messages'])
+                .map((item) => record(item))
+                .filter((entry) => entry !== null);
+            // Warnings and errors lead and are never cut. A real project compiles into hundreds
+            // of Success lines; listing the frame in order is what buried the single warning a
+            // session needed twice over (it re-ran the compile with a larger max_messages and
+            // still never saw the text).
+            const problems = messages
+                .filter((entry) => !isHarmlessLevel(entry['level']))
+                .sort((left, right) => severityRank(left['level']) - severityRank(right['level']));
+            const rest = messages.filter((entry) => isHarmlessLevel(entry['level']));
+            for (const entry of problems)
+                lines.push(compileMessageLine(entry));
+            const budget = Math.max(0, MAX_LISTED - problems.length);
+            for (const entry of rest.slice(0, budget))
+                lines.push(compileMessageLine(entry));
+            if (rest.length > budget) {
+                lines.push(`  … ${rest.length - budget} success/information message(s) not listed`);
+            }
+            if (problems.length === 0 && (errors > 0 || warnings > 0)) {
+                // The controller orders problems first, so reaching this means the frame was cut
+                // before the plugin saw them; say so instead of implying the compile was clean.
+                lines.push('  (the compiler reported problems but no message text arrived — re-run with verbose to see the payload)');
+            }
+            const byLevel = record(data['messagesByLevel']);
+            if (byLevel !== null) {
+                const parts = Object.entries(byLevel).map(([level, count]) => `${level} ${numberOf(count) ?? '?'}`);
+                if (parts.length > 0)
+                    lines.push(`  By level: ${parts.join(', ')}`);
             }
             if (data['messagesTruncated'] === true)
-                lines.push('  … message list truncated');
+                lines.push('  … message list truncated by max_messages');
             break;
         }
         case 'CloseProject': {
