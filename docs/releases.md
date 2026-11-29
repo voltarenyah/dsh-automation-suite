@@ -15,6 +15,7 @@
 
 | 版本 | 发布日期 | profile 名 | 主要变化 | 内容提交 | 远端 tag 现状 |
 |---|---|---|---|---|---|
+| **0.2.7** | 2026-11-29 | `dsh-automation-suite`（桌面固定 profile） | **插件 scope 统一**（`@automation-suite/*`，D39；旧 profile 必须重建）；**版本历史拆到 `@automation-suite/version-control`**（10 工具 / 54 测试；`project_commit` 在 TIA 关闭时可用，D41/D42）；**工程知识库 `kb/`**（`kb_*` 工具 + `scripts/kb.mjs`）；**LAD 接线视图 / `knowledge_call_sites`**；编译 error/warning 全部可见、导入前 Simatic ML 预检；`ui-brandmark` 下线、首页品牌移入桌面壳（D40）；测试 home 与发布 home 分离；16 个包 publish-ready | `df0f061` | ✅ `v0.2.7` → `df0f061` |
 | **0.2.6** | 2026-11-23 | `dsh-automation-suite`（桌面固定 profile） | **测试门禁修复**（`@automation-suite/dsh-tool-git` 适配 DSH 0.2.2 的 executor/批次 API，51/51）；共享 `plugin-runtime` 缓存改为同版本增量补齐，并行测试不再互删；**交接提交带 `Reference: handoff:<id>`**（导入提示 + leader/auditor 政策）；**源索引 `source/_dsh-engineering-context.json` 不再入库**（新工作区自动忽略，旧工作区需 `git rm --cached` 一次）；无运行时功能变化 | `482d64d` | ✅ `v0.2.6` → `482d64d` |
 | **0.2.5** | 2026-11-11 | `dsh-automation-suite`（桌面固定 profile） | **Plugins 页真正能装插件**（profile 保留 `tarballs/` + `pnpm-lock.yaml` + `file:` 规格，安装器按本机重写 `.modules.yaml`，doctor 硬检查）；**PLCSIM 工作区快照 + F-CPU 型号**（先扫描再创建、`Key facts`、证书规则）；**TIA 同步 `force` 跳过 checksum 快路径**、导出清单保留跳过项 + 原子覆盖；DSH 0.2.2 的 `agent-preset/invalid` 修复；D36 V17/V18 路线文档 | `5cde3e1` | ✅ `v0.2.5` → `5cde3e1` |
 | **0.2.4** | 2026-11-10 | `dsh-automation-suite`（桌面固定 profile） | **报告问题入口**（标题栏 `Application → 报告问题…` + 托盘 `Report issues`）；**最大化后任务栏可点**（`WM_GETMINMAXINFO` 钉到工作区，含副屏）；站点双语 | `cf0caa3` | ✅ `v0.2.4` → `cf0caa3` |
