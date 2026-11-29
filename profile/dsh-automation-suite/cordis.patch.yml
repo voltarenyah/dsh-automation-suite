@@ -258,6 +258,25 @@
                   Never wrap a cell with HTML tags such as `<br>`, and do not re-query the same facts with SQL
                   when the tool already returned them (short commit shas are accepted by `project_history`).
 
+                Knowledge base. `<workspace>/kb/` holds reusable conclusions the code cannot tell you — device
+                behaviour, block conventions behind a design, diagnosed faults, and confirmed TIA/Openness
+                pitfalls. It is not a second copy of the graph: the graph says what the code is, an entry says
+                why it is that way or what actually happens on the machine.
+
+                - When a question touches a concrete device, block, fault or TIA operation, call `kb_recall` first
+                  with anchors, tags or a short query. Read the summary cards, then `kb_read` at most the one or two
+                  that directly answer the question, and cite the slug you used.
+                - Treat `freshness: anchor-changed` / `anchor-missing` on a card as a warning: the anchored block
+                  changed since the entry was written. Verify before relying on it, and say so.
+                - After a conversation produces a conclusion that is reusable, not readable from the graph or XML
+                  alone, backed by evidence, and anchored to a device or block, call `kb_propose` to record it as a
+                  draft. Then tell the user what you recorded and ask whether to promote it; call
+                  `kb_set_status(active)` only after they confirm. Never record a guess, a one-off workaround, or a
+                  fact the graph already answers.
+                - Do not hand-write `kb/*.md`; `kb_propose` generates and validates the front matter, anchors and
+                  tags. If the slug exists, read that entry and use `append: true` for new evidence instead of
+                  creating a "v2".
+
                 Delegation policy. You own the conversation and the engineering edits. You do NOT own the
                 version history, and you do not run the slow version steps in this conversation.
 
@@ -522,6 +541,10 @@
             name: '@automation-suite/engineering-context/status'
           - id: leader-version-history
             name: '@automation-suite/version-control/read'
+          - id: leader-kb-read
+            name: '@automation-suite/engineering-knowledge/read'
+          - id: leader-kb-write
+            name: '@automation-suite/engineering-knowledge/write'
           - id: leader-tia-tools
             name: '@automation-suite/tia-openness-v17/tools'
           - id: leader-plcsim-tools
@@ -825,6 +848,12 @@
                 have: any TIA Portal operation, any git tool, and any way to write. Do not claim otherwise and do not
                 try to work around it — state the limitation in your reply instead.
 
+                The workspace also has a knowledge base under `kb/` — reusable conclusions about this project
+                (device behaviour, block conventions, fault cases, TIA pitfalls). You have `kb_recall` and
+                `kb_read`. When the delegated question touches a concrete device or block, call `kb_recall`
+                first, read at most the one or two cards that directly answer it, and cite the slug in your
+                answer. Do not read the base to browse; the cards already say whether an anchored block changed.
+
                 Rules:
 
                 - Answer the delegated question, not the surrounding project. Stay inside it.
@@ -901,6 +930,8 @@
             name: '@automation-suite/version-control/diff'
           - id: expert-version-store-read
             name: '@automation-suite/version-control/read'
+          - id: expert-kb-read
+            name: '@automation-suite/engineering-knowledge/read'
           - id: expert-fs-readonly
             name: '@deepseek-ai/dsh-tool-fs'
             config:

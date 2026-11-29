@@ -1648,3 +1648,61 @@ scope 下并重新整理名字。改前是两种身份（6 个 `@voltarenyah/*` 
 
 **未做**：工具面按工作流合并（10 → 7）与 TIA 那 39 个一起做；`git.ts` 单通道重构；
 真机"开工程 → sync → 关 TIA → commit"端到端（挪到 S2 之后一次做，见 D41）。
+
+---
+
+## D43 · 工程知识库（KB）独立成 `kb/`：结论资产、自动草稿、v1 锚点到块 ✅
+
+**决定**（2026-11-29，方案 [`knowledgebase-plan.md`](knowledgebase-plan.md) §9 的 Q1–Q7）：
+
+1. **目录独立**：知识库走 `<workspace>/kb/`，与 `notes/`（过程资产）分开。两者共用 front matter
+   字段名与 lint 思路，但结论资产要精、要可检索，过程笔记可以很多、可以丢。
+2. **写入**：满足四条判据（可复用 / 代码里读不出来 / 有依据 / 能挂锚点）就**自动写 `draft`**，
+   写完告诉用户；用户一句话确认后 `kb_set_status(active)`。`draft` 在检索里标 `[草稿]` 并降权。
+3. **锚点粒度**：v1 只启用 `dev:` 与 `block:`；`net:` / `sym:` / `hw:` 的语法先定下来、v1 不校验，v2 启用。
+4. **入 git**：`kb/**/*.md` 跟踪；`.dsh/kb/` 是派生索引，不入库（工作区现有的 `.dsh/` 规则已覆盖）。
+5. **不依赖自动注入**：v1 由模型主动调 `kb_recall` / `kb_read`，配 persona 规则；宿主是否有
+   "每轮前注入"扩展点尚未核实，不作为 v1 前提。
+6. **作用域**：一个 workspace 一个 `kb/`；跨工程只读聚合放 v2。
+7. **并发**：**不**把 `dsh-file-claim` 加进蓝图；保护降级为「只有 leader 写 + 写前重读合并」，
+   多会话写同一 slug 的最坏结果是后写者覆盖，由 `git diff` 发现。
+
+**格式**（P2 已按此实现校验）：front matter 扁平（`key: value`、内联列表，无嵌套/多行）；
+必填 `title` / `summary` / `kind` / `status` / `confidence` / `created` / `updated` / `tags` / `anchors`；
+`kind ∈ program-note | fault-case | device-note | tia-note`；`status ∈ draft | active | archived`；
+`confidence ∈ verified | observed | hypothesis`（`hypothesis` 必须 `draft`）；`## 结论` 必填，
+`confidence: verified` 时 `## 依据` 也必填；H1 必须等于 `title`；文件名 = 2–6 个小写 ASCII 词。
+
+**锚点与过期**：`block:<device>/<OB|FB|FC|DB|UDT>/<name>` 按 `_evidence.json` 的「**名字 + category**」
+匹配——账本的 `category` 只有 `blocks` / `types` / `tag_tables`，没有 OB/FB 粒度，所以 `OB/FB/FC/DB`
+都落到 `blocks`、`UDT` 落到 `types`；组路径不参与匹配（搬组不应让知识失效）。`fingerprints` 的值是对
+账本 `fingerprint` 映射的确定性摘要（按 id 排序后 `id=value\n` 逐行拼接，sha256 前 8 位十六进制，
+与 C# `FingerprintSignature` 的输入一致）。`freshness`（`fresh` / `anchor-changed` / `anchor-missing` /
+`unknown`）在**读取时计算**，不写进文件。
+
+**实现**：P2 = `scripts/kb.mjs`（零依赖、Node ≥ 22）：
+`check` 只校验；`index` 生成 `kb/INDEX.md` + `.dsh/kb/index.json`，校验失败时拒绝写入；
+`index --check` 比对两个派生文件，供 CI/提交前使用。**P3 已落地（2026-11-29）**：新包
+`@automation-suite/engineering-knowledge` 提供 `kb_recall` / `kb_read` / `kb_propose` /
+`kb_set_status` / `kb_reindex`；宿主行不注册工具，`/read` 挂 leader + expert、`/write` 只挂 leader（D23），
+persona 规则已写进 `preset-leader` 与 `preset-expert`。`kb_reindex` 在 `kb/` 缺失时先建骨架
+（README / `_vocab.yml` / 模板）。
+
+**验证**：`node --test scripts/test-kb.mjs` **22 项全通过**（front matter 解析与拒绝嵌套、锚点存在与墓碑、
+指纹新鲜度、词表与自由前缀、归档位置、取代链、文件名、CLI 退出码、索引幂等与 stale 检测）；
+新包 `node scripts/run-tests.mjs` **8 项全通过**（序列化往返、骨架引导、propose→recall→read、
+draft→active→archived、账本变更后 freshness、拒绝未知标签/缺失块/重名 slug 与 append、卡片排序）。
+
+**P1 试点**：在真实工程 workspace `…\dsh-automation-suite\0.2.6-pre\HF48e`（设备 `PEI_1`）建了
+`kb/` 骨架 + 4 条种子条目（图谱投影坑、定时器数组实例、串联线圈写目标、工程基线），
+`kb.mjs check` 0 error、`index --check` current。
+
+**对话级验收（2026-11-29，测试环境 3095，link 模式）**：在 HF48e 工作区开新会话，leader 按
+persona 规则先调 `kb_recall`（anchors=`block:PEI_1/FB/051_SingleServoControl`）拿到 3 张卡片，
+再调 `kb_read` 读 `single-servo-timer-array-instances` 的「结论」并引用首句；两次调用均成功，
+最终答复列出 3 个 slug、引用原文，并报告"没有调用失败"。会话标题「知识库定时器检索与引用」。
+
+**未做**：自动注入；`net:` / `sym:` / `hw:` 锚点校验；图谱 `kb_refs` 反查表。
+
+**重审条件**：多会话频繁写 `kb/` 时重议文件认领（Q7）；宿主提供每轮前注入扩展点时评估自动注入；
+P3 落包时把 `kb.mjs` 的校验逻辑搬进包（脚本保留为无需构建的验收口）。

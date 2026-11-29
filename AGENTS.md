@@ -155,7 +155,7 @@ pnpm run clean:build      # 清构建产物（只碰 lib/ dist/）
 ## 4. 测试与验收
 
 ```powershell
-pnpm test          # 全仓（2026-11-24 实测：全部通过，需先设 DOTNET_ROOT 见下）：TIA 121 项（120 通过 / 1 跳过）+ @automation-suite/dsh-tool-git 51 项 + engineering-context 133 项 + @automation-suite/version-control 54 项 + engineering-graph 128 项 + pdf-drawing 38 项 + plcsim-advanced 24 项 + ui-plc-source 47 项 + ui-tia-console 23 项 + ui-versions 15 项 + ui-hardware 9 项 + ui-prompt-guide 25 项 + ui-changes 48 项 + ui-project-dashboard 35 项 + tia-todo-bridge 18 项
+pnpm test          # 全仓（2026-11-24 实测：全部通过，需先设 DOTNET_ROOT 见下）：TIA 121 项（120 通过 / 1 跳过）+ @automation-suite/dsh-tool-git 51 项 + engineering-context 133 项 + @automation-suite/version-control 54 项 + engineering-graph 128 项 + pdf-drawing 38 项 + plcsim-advanced 24 项 + ui-plc-source 47 项 + ui-tia-console 23 项 + ui-versions 15 项 + ui-hardware 9 项 + ui-prompt-guide 25 项 + ui-changes 48 项 + ui-project-dashboard 35 项 + tia-todo-bridge 18 项 + engineering-knowledge 8 项
 pnpm -r build
 pnpm -r typecheck
 ```
@@ -169,6 +169,7 @@ pnpm -r typecheck
 | `@automation-suite/engineering-context` | `node:test` | `node scripts/run-tests.mjs`（**先构建再跑**，因为它不提交 `lib/`） |
 | `@automation-suite/version-control` | `node:test` | `node scripts/run-tests.mjs`（**先构建再跑**；历史/提交/差异 + 服务层真实 git 仓库；54 项） |
 | `@automation-suite/engineering-graph` | `node:test` | `node scripts/run-tests.mjs`（**先构建再跑**，同上） |
+| `@automation-suite/engineering-knowledge` | `node:test` | `node scripts/run-tests.mjs`（**先构建再跑**，同上；知识库格式/工具 8 项） |
 | `@automation-suite/pdf-drawing` | `node:test` | `node scripts/run-tests.mjs`（**先构建再跑**；PDF 索引/检索模型 + 字典，浏览器半侧靠真实图纸验收） |
 | `@automation-suite/plcsim-advanced` | `node:test` | `node --test --test-reporter=spec "test/*.test.mjs"`（纯协议与工具面，控制器不在时降级） |
 | `@automation-suite/ui-plc-source` | `node:test` | `node scripts/run-tests.mjs`（**先构建再跑**，同上；浏览器半侧是 `.jsx`，不进 `tsc`，靠这套纯模型单测 + 浏览器验收） |
@@ -233,7 +234,7 @@ profile 组合的端到端验收：
 dsh --profile dsh-automation-suite --dump-config
 ```
 
-预期结尾出现 **16 个插件行**（15 个本地插件 + 公共的 `dsh-opencode-go`），顺序与蓝图的
+预期结尾出现 **17 个插件行**（16 个本地插件 + 公共的 `dsh-opencode-go`），顺序与蓝图的
 `dsh.profile.bundles` 一致；其中 `engineering-context` 带 `disabled: true`（它的入口由 preset 分别挂载），`version-control` 的宿主行保持启用（提供 `versionControl` 服务）：
 
 ```yaml
@@ -253,6 +254,9 @@ dsh --profile dsh-automation-suite --dump-config
 # == @automation-suite/engineering-graph
 - id: engineering-graph
   name: '@automation-suite/engineering-graph'
+# == @automation-suite/engineering-knowledge
+- id: engineering-knowledge
+  name: '@automation-suite/engineering-knowledge'
 # == @automation-suite/pdf-drawing
 - id: pdf-drawing
   name: '@automation-suite/pdf-drawing'

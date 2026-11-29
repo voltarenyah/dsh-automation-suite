@@ -1,0 +1,14 @@
+# dsh-engineering-knowledge bundle layer: insert the plugin row when this
+# bundle is active.
+#
+# The package name is scoped, so the scalar MUST be quoted: `@` is a reserved
+# start character in YAML. It must match package.json's `name` byte for byte —
+# the loader treats this string as a module identifier (root AGENTS.md §1).
+#
+# This host row registers **no model tools**: a tool registered here would be
+# inherited by every agent, including subagents. The read tools live on `/read`
+# (leader + expert) and the writing tools on `/write` (leader only), following
+# D23: the tool surface is the permission boundary.
+- insert:
+    - id: engineering-knowledge
+      name: '@automation-suite/engineering-knowledge'
