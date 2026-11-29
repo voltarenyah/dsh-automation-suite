@@ -16,7 +16,7 @@
 //        [--repo voltarenyah/dsh-automation-suite] [--out dist/release]
 //        [--base-url <url>] [--no-pack] [--pnpm <path-to-pnpm.mjs>]
 //        [--dotnet <path-to-dotnet>] [--no-self-contained]
-//        [--min-dsh 0.2.1-rc.1] [--tested-dsh 0.2.1-rc.2]
+//        [--min-dsh 0.2.1-rc.1] [--tested-dsh 0.2.2-rc.3]
 //
 // --base-url overrides the asset URL prefix (default: the GitHub Release URL).
 // --no-pack reuses tarballs already present in <out>/<version>/assets.
@@ -343,7 +343,7 @@ const manifest = {
   repo,
   baseUrl,
   minDshVersion: args['min-dsh'] ?? '0.2.1-rc.1',
-  testedDshVersion: args['tested-dsh'] ?? '0.2.1-rc.2',
+  testedDshVersion: args['tested-dsh'] ?? '0.2.2-rc.3',
   engine: doSelfContained ? 'self-contained single-file win-x64' : 'framework-dependent (developer build)',
   doctor: 'doctor.ps1',
   generatedAt: new Date().toISOString(),

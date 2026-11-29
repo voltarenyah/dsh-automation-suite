@@ -495,8 +495,9 @@ node scripts/build-app-layer.mjs --version 0.2.0
    检查与 `doctor.ps1 -Json`，要求 `summary.fail = 0`；
 7. 写出 `manifest.json`（doctor 契约）与 `app-manifest.json`（commit、包版本、大小）。
 
-当前基线（0.2.6 实测，DSH 0.2.2-rc.1）：**16 个依赖、app layer 136.6 MiB（node_modules 102.7 MiB +
-tarballs 33.8 MiB）、`--dump-config` 2172 行 / 47 个 `# ==` 行、doctor 10 ok / 3 warn / 0 fail**。
+当前基线（0.2.7 实测，DSH 0.2.2-rc.3）：**17 个依赖、app layer 141.2 MiB（node_modules 106.2 MiB +
+tarballs 34.9 MiB）、`--dump-config` 2399 行 / 48 个 `# ==` 行、doctor 12 ok / 1 warn / 0 fail**
+（warn 是临时验证 home 没有模型凭据）。
 安装器仍**不需要 pnpm 去装 profile**（node_modules 已物化），只在重写元数据时调一次
 `pnpm store path` 来问「这台机器的 store 在哪」——因为 pnpm 可能因为硬链接不可用而从全局
 store 回落到项目内 `<cwd>/.pnpm-store/v11`，写死全局路径照样会撞 `ERR_PNPM_UNEXPECTED_STORE`。

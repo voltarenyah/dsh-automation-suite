@@ -6,48 +6,106 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/)；日期为本地日期；版本从
 GitHub Releases 与 git tag `v<version>` 对齐（发布流程见 [`docs/releases.md`](docs/releases.md)）。
 
-## [Unreleased]
+## [0.2.7] - 2026-11-29
 
-### Removed
+本版是插件 scope 统一（D39）后的第一个发行版：版本历史拆成独立的第③层插件，知识图谱按接线读 LAD，
+编译的问题不再被成功消息淹没，新增工程知识库（`kb/`）工具；桌面壳接管最后一处页内品牌。
 
-- **`@automation-suite/ui-brandmark` 下线（D40）**：首页 hero 的品牌不再由插件改。原实现要包装客户端的
-  `locale.translate`（非文档 API）才生效，DSH 一改名就静默失效，而它只交付 3 个视觉元素。现在由桌面壳
-  `desktop/DshSuite.Shell/BrandScript.js` 在 document-created 时注入（纯 DOM，与 `TitleBarScript.js`
-  同一条通道）：标题 `dsh-automation-suite`、徽标 `TIA-V17`、128 px 品牌图。**Web 版 profile 因此
-  不再有首页品牌**；可发布的包从 15 个减到 14 个。
+### Added
+
+- **`@automation-suite/version-control`（新插件，10 个工具，54 项单测）**：版本/提交/差异从
+  `engineering-context` 移到独立的第③层包，按权限拆成 `/record`（4 个写工具）、`/read`（5 个只读）、
+  `/diff`（1 个）。宿主行不注册模型工具，只提供 `versionControl` 服务；`create_engineering_project`
+  的基线提交改由 `planBaseline` / `recordBaseline` 完成，插件缺席时导入仍成功（fail-soft）。
+  `project_commit` 改为从磁盘解析设备，**TIA 关闭也能提交**（D41、D42）。
+- **`@automation-suite/engineering-knowledge`（新插件，8 项单测）**：`kb_recall` / `kb_read` 挂给
+  leader + expert，`kb_propose` / `kb_set_status` / `kb_reindex` 只给 leader；`scripts/kb.mjs`
+  （22 项测试）校验 front matter、设备锚点、标签、替代链与文件名，并重建 `kb/INDEX.md` 与
+  `.dsh/kb/index.json`。
+- **知识图谱的 LAD 接线视图**：`knowledge_network(view='ladder')` 从拓扑生成梯形图文本（AND/OR
+  路径、每个线圈一行、Box/Call 的引脚/实例/使能条件）；`knowledge_call_sites` 一次回答“谁调用这个块”
+  （含网络与实例 DB，0 行也给出解释）；`knowledge_variable_usage` 增加扫描顺序（本扫描 / 上一扫描 /
+  谁写入）。旧库没有 `ladderViewVersion` 时明确标 `STALE` 并要求重新 ingest。
+- **编译问题可见**：`compile_plc` 先列全部 error/warning（带 `messagesByLevel` 计数），只截断
+  Success/Information 尾部，并在“编译器报了问题但没有消息文本”时明说，而不是看起来干净。
+- **导入前本地检查**：`import_blocks` 在交给 TIA 前检查 Simatic ML（UId 十进制、共享 id 空间、
+  每个节点单源、引用可解析、定时器模板值），失败为 `xml_precheck_failed` 且不碰 TIA；干净的
+  dry run 带 `xmlPrecheck`，`validated` 不再是文件级空话。
+- **桌面壳接管首页品牌**：hero 标题、徽标与 128 px 品牌图由 `BrandScript.js` 在 document-created
+  注入（与标题栏同一条通道），不再包装 DSH 私有的 `locale.translate`；Web profile 因此不再改首页。
 
 ### Changed
 
-- **测试环境与桌面发布版的 DSH_HOME 彻底分开**：`scripts/start-env.ps1` 的默认 home 从
-  `%USERPROFILE%\dsh-automation-suite-home` 改为 `%USERPROFILE%\Documents\dsh-automation-suite-test`，
-  并拒绝把 `-DshHome` 指到安装器 `install.json` 记录的发布版 home + profile。起因是 2026-11-25 的
-  真机验收用同一个 home 重写了桌面 0.2.6 的 profile（发布包被换成仓库 `link:` 安装，图谱引擎变成
-  framework-dependent 的 net10 开发版），用户侧 `knowledge_ingest` 因此报 `engine_exited`。脚本现在
-  还会在存在 `%USERPROFILE%\.dotnet10` 时给 dsh 设 `DOTNET_ROOT`，让开发版引擎在只有 .NET 8 的
-  apphost 上也能启动（发布版引擎是 self-contained，不受影响）。同一个改动里 `-Reset` 从"递归删除
-  profile"改为"改名归档为 `<profile>.reset-<时间戳>`"：旧设置可恢复，脚本正文也不再含递归删除，
-  `dsh-delete-guard` 不会在正常启动时把整个脚本拦下。
-- **15 个插件统一到 npm 组织 `automation-suite` 的 scope 下，并重新整理名字**（D39）：`@voltarenyah/*`
-  与裸名 `dsh-*` 全部改为 `@automation-suite/<域名>`（`dsh-tool-git` 是例外，保留 `dsh-` 以对照上游 fork）。
-  两处语义变化：`dsh-tia-openness-v17-min` → `@automation-suite/tia-openness-v17`（去掉 `-min`，
-  与 V18 起的族内命名对齐）、`dsh-drawing` → `@automation-suite/pdf-drawing`。Loader id 同步收敛
-  （`tia-openness-v17-min` → `tia-openness-v17`、`drawing` → `pdf-drawing`、`project-dashboard` →
-  `ui-project-dashboard`），技能 provider 名改为 `tia-openness-v17`。
+- **全部插件迁到 `@automation-suite/*`（D39，破坏性）**：`@voltarenyah/*` 与裸名 `dsh-*` 全部改为
+  `@automation-suite/<域名>`（`dsh-tool-git` 是例外，保留 `dsh-` 以对照上游 fork）。四处语义变化：
+  `dsh-tia-openness-v17-min` → `tia-openness-v17`（去掉 `-min`）、`dsh-drawing` → `pdf-drawing`、
+  `dsh-ui-project-dashboard` 的 Loader id `project-dashboard` → `ui-project-dashboard`、skill provider
+  `tia-openness-v17-min` → `tia-openness-v17`。`package.json` 的 `name` 与 `cordis.patch.yml` 的
+  `insert[].name` 同步修改，蓝图的 `dependencies` / `dsh.profile.bundles` 与 preset 行一并更新；
+  15 个可发布包补 `publishConfig.access = "public"`。
 - **已物化的 profile 必须重建**：`~/.dsh/profiles/dsh-automation-suite` 与
-  `%USERPROFILE%\dsh-automation-suite-home` 里仍是旧包名依赖，`start-env.ps1 -Reset`（或 `cmd /c rmdir /s /q`
-  后重建）才会加载新包；日常 `desktop` profile 不受影响。按 id 落的设置/状态（如 project-dashboard 的
-  tags owner）会随 id 变化重新开始。
-- **发布就绪整理**：15 个包补 `repository` / `homepage` / `bugs`；12 个包补 `LICENSE`（原先只有
-  tool-git / plcsim / tia 有）；`dsh-ui-hardware` 补上 README（`files` 里写着它、但文件原先不存在）；
-  `files` 排除 `**/*.pdb`、`controller/bin/*.inuse-*`、`engine/bin/fixtures`，并删掉控制器遗留的
-  `TiaOpennessV17Min.Controller.exe.inuse-34948`；`clean:build` 后重建清掉了 tool-git 里陈旧的
-  `lib/runner-*.mjs` 共享块。
+  `%USERPROFILE%\dsh-automation-suite-home` 里仍是旧包名依赖，`start-env.ps1 -Reset`（或
+  `cmd /c rmdir /s /q` 后重建）才会加载新包；桌面安装器会替换固定 profile。按 Loader id 落的设置/状态
+  （如 project-dashboard 的 tags owner）会随 id 变化重新开始。
+- **`@automation-suite/ui-brandmark` 下线（D40）**：原实现要包装客户端的 `locale.translate`
+  （非文档 API）才生效，DSH 一改名就静默失效，而它只交付 3 个视觉元素。现在由桌面壳
+  `desktop/DshSuite.Shell/BrandScript.js` 在 document-created 时注入（纯 DOM）。**Web 版 profile
+  因此不再有首页品牌**；本地可发布包先减到 14，再由 `version-control` 与 `engineering-knowledge`
+  补到 16。
+- **测试环境与桌面发布版的 DSH_HOME 彻底分开**：`scripts/start-env.ps1` 的默认 home 从
+  `%USERPROFILE%\dsh-automation-suite-home` 改为
+  `%USERPROFILE%\Documents\dsh-automation-suite-test`，并拒绝把 `-DshHome` 指到安装器
+  `install.json` 记录的发布版 home + profile。起因是 2026-11-25 的真机验收用同一个 home 重写了桌面
+  0.2.6 的 profile（发布包被换成仓库 `link:` 安装，图谱引擎变成 framework-dependent 的 net10 开发版），
+  用户侧 `knowledge_ingest` 因此报 `engine_exited`。脚本现在还会在存在 `%USERPROFILE%\.dotnet10`
+  时给 dsh 设 `DOTNET_ROOT`，让开发版引擎在只有 .NET 8 的 apphost 上也能启动（发布版引擎是
+  self-contained，不受影响）。同一个改动里 `-Reset` 从“递归删除 profile”改为“改名归档为
+  `<profile>.reset-<时间戳>`”：旧设置可恢复，脚本正文也不再含递归删除。
+- **preset 工具面**：leader 9 / auditor 19 / expert 6。leader 不再持有三个版本写工具
+  （reindex / annotate / doc index），写面按 D30 归 auditor；`version-control` 宿主行保持启用，只提供
+  `versionControl` 服务。
+- **发布就绪整理**：16 个包全部带 `repository` / `homepage` / `bugs` 与 MIT `LICENSE`；补上
+  `ui-hardware` 缺失的 README；`files` 排除 `**/*.pdb`、`controller/bin/*.inuse-*`、
+  `engine/bin/fixtures`，并删掉控制器遗留的 `.inuse-34948`；`clean:build` 后重建清掉了 tool-git
+  里陈旧的 `lib/runner-*.mjs` 共享块。
 - **npm 权限已就绪，发布尚未执行**：本机 `yuanheng` 现为 `automation-suite` 组织的 owner
-  （`npm org ls automation-suite` → `{"yuanheng":"owner"}`），15 个包名在 registry 上仍全部空闲；
+  （`npm org ls automation-suite` → `{"yuanheng":"owner"}`），包名在 registry 上仍全部空闲；
   `npm publish --dry-run` 对 `ui-versions` 与 `tia-openness-v17` 均通过（public access）。
   **发布必须从 `scripts/build-distribution.mjs` 的 release 产物走**——graph 包的 `engine/bin`
   在工作树里是 framework-dependent 开发构建（含多 RID SQLite 原生库，解包 33 MB），发布物必须是
   self-contained 单文件。流程见 [`docs/releases.md`](docs/releases.md) §7。
+
+### Fixed
+
+- **LAD 投影不再丢接线信息**：Box 实例的数组下标（`S_IEC_Timer[0]` 与 `[1]` 不再压成同一个）、
+  串联链中间的线圈（原来一行都不渲染）、Box 的操作数与方向（`[Move Src -> Dst]`）、调用名取自
+  实例 DB、边沿指令保留内存位、参考图的符号节点保留数组下标。
+- **rung view 可达且说明正确**：expert persona 不再声称 LAD 接线缺失，leader persona 点明该用
+  ladder 视图的场景，记号图例随包发布，默认 logic 回复会提示存在另一视图。
+- **实机验收发现的三处“数据对但模型看不到”**：导入预检只在 `data` 里、旧 rung 视图没有 STALE
+  标记、`knowledge_call_sites` 不在主 agent 的 `inspect` 面上；`messageCount` 也不再按消息树节点
+  计数（`messageNodes` 保留树大小）。
+- **导入后 Versions 面板没有基线**：store 的 replay 分支现在会刷新 `versions-view.json`。
+
+### Verification
+
+- 全仓 `pnpm -r build`、`pnpm -r typecheck`、`pnpm -r test`（`DOTNET_ROOT=%USERPROFILE%\.dotnet10`）
+  全部 exit 0：TIA Openness 137（136 通过 / 1 跳过）、engineering-context 133、
+  engineering-graph 136、version-control 54、engineering-knowledge 8、drawing 38、
+  plcsim-advanced 24、ui-changes 48、ui-plc-source 47、ui-project-dashboard 35、ui-prompt-guide 25、
+  ui-tia-console 23、ui-versions 15、ui-hardware 9、tia-todo-bridge 18、`dsh-tool-git` 51。
+- `build-app-layer --version 0.2.7`：16 个 tarball、17 个依赖，app layer 141.2 MiB
+  （node_modules 106.2 MiB），离线 `--dump-config` 2399 行 / 48 个 `# ==` 行，
+  doctor 12 ok / 1 warn / 0 fail（唯一 warn 是临时验证 home 没有模型凭据；
+  `testedDshVersion` 已更正为 0.2.2-rc.3），图谱引擎 self-test OK。
+- `build-shell.ps1 -Version 0.2.7 -SmokeTest`：`{"ok": true, "navigation": "completed"}`（15.8 s）。
+- 安装器：`build-installer.ps1 -Version 0.2.7` 成功（约 112 MiB）；从 `C:\temp` 的字节一致副本
+  静默安装 exit 0，固定 profile / `install.json` / `current.txt`（`0.2.7`）写入、pnpm 元数据已归一化；
+  安装后的壳 `--smoke-test` 为 `ok=true navigation=completed`（14.8 s），doctor 13 ok / 0 warn / 0 fail。
+- 2026-11-29 三轮实机验收（Web UI）：坏 UId → `xml_precheck_failed` 并给出文件/网络/UId 且未发送；
+  编译把 warning 列在最前（`By level: Information 84, Success 8, Warning 1`）；干净 dry run 打印
+  `Pre-check:` 行；171[6] 的 ladder 视图带 Boxes 段与实例/引脚；`knowledge_call_sites` 由主 agent
+  直接回答。
 
 ## [0.2.6] - 2026-11-23
 
