@@ -499,6 +499,24 @@ Get-NetTCPConnection -State Listen -LocalPort 3095 -ErrorAction SilentlyContinue
 - 当前日常 GUI（3082）的会话在 `%USERPROFILE%\.dsh\sessions\**`；两套 home 互不可见，
   报 sessionID 时先问一句"哪个 app 里测的"最省事。
 
+### 自己跑真机验收（agent 也能做，2026-11-29 首次实施）
+
+需要证明"改动在真实 TIA + 真实工程上成立"（单测看不见渲染层与陈旧数据两类缺陷）时，照
+[`docs/real-machine-acceptance.md`](docs/real-machine-acceptance.md) 走：
+
+```powershell
+& $dsh --profile dsh-automation-suite --port 3095 --no-open     # 后台作业；先设 DSH_HOME 与 DOTNET_ROOT
+python scripts\acceptance\new-session.py --url "<token URL>" --workspace HF48e --prompt <文件>
+python scripts\acceptance\watch-turn.py --workspace-cwd <工作区目录>          # 取证：读日志里的工具原始返回
+```
+
+三条最容易被忽略的：**不要**加 `web` 子命令；提示词用 `fill()` 不用 `type()`（换行会提前发送）；
+观察器**不要**管道进 `Select-Object`（会缓冲到退出）。
+
+**收尾顺序不能反**：先 `close_project({save:false, close_portal:true, dry_run:false})`，再停宿主。
+工程开着就杀宿主会留下 `System\~PEData.1`，下一次 `open_project` 以 `EngineeringSecurityException`
+超时失败（实测白烧 498 s）；恢复是删那一个字面锁文件。
+
 ---
 
 ## 7. TIA 功能测试：统一源项目（只记路径，不复制）
