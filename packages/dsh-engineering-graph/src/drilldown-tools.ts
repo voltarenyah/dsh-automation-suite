@@ -794,8 +794,14 @@ function networkTool(dependencies: DrilldownDependencies): ToolDefinition {
           const tiaNetworkIndex = intCell(row, 10)
           const enclosingControl = textCell(row, 11)
           const ladderText = textCell(row, 12)
+          const ladderViewVersion = textCell(row, 13)
           const isRegion = (segmentKind ?? '').toLowerCase() === 'region'
           const wantsLadder = args.view === 'ladder' && ladderText !== null && ladderText.trim().length > 0
+          // A rung view is stored at ingest time, so a database built before the box section existed
+          // keeps serving text that can never show a call's pins. Say which it is: the notation is
+          // stale, not the network "without boxes".
+          const ladderNotationStale =
+            wantsLadder && (ladderViewVersion === null || ladderViewVersion.trim() === '' || ladderViewVersion.trim() !== '2')
 
           const accessResult = await runQuery(dependencies, dbPath, networkAccessStatement(networkId, HARD_ROWS + 1), HARD_ROWS + 1, exec.signal)
           if (refused(accessResult)) return localFailure(tool, accessResult.code, accessResult.message, accessResult.remediation)
@@ -833,6 +839,14 @@ function networkTool(dependencies: DrilldownDependencies): ToolDefinition {
               : `Rungs: characters ${ladderChunk.offset}–${ladderChunk.offset + ladderChunk.text.length} of ${renderCount(ladderChunk.totalChars)}`,
             ...(args.view === 'ladder' && !wantsLadder
               ? ['Ladder view: not available for this network (an SCL region, or a database built before the rung view existed); showing translated logic.']
+              : []),
+            ...(ladderNotationStale
+              ? [
+                  'Rung notation: STALE — this text was stored by an older engine (no ladderViewVersion marker), so it cannot ' +
+                    'contain the "Boxes (…)" section and a block call will look like a bare [name] in the condition. ' +
+                    'Re-run knowledge_ingest (or knowledge_update) to rebuild this database with the current notation; ' +
+                    "the network itself has not changed. Until then, view='logic' shows a call's arguments.",
+                ]
               : []),
           ]
           const fitted = fitDetails(lead, LEAD_CHARS)
@@ -1208,8 +1222,8 @@ function oneLine(value: string): string {
 /** The names these tools register, in order; the registry and the tests share it. */
 export const DRILLDOWN_TOOL_NAMES = [SEARCH_TOOL, BLOCK_TOOL, NETWORK_TOOL, VARIABLE_TOOL, CALL_SITES_TOOL] as const
 
-/** The subset `includeDrilldown: 'inspect'` registers: the two "what is in here" tools. */
-export const INSPECT_TOOL_NAMES = [BLOCK_TOOL, NETWORK_TOOL] as const
+/** The subset `includeDrilldown: 'inspect'` registers: the "what is in here" tools, plus call sites. */
+export const INSPECT_TOOL_NAMES = [BLOCK_TOOL, NETWORK_TOOL, CALL_SITES_TOOL] as const
 
 /**
  * Every drill-down tool, in registration order, for the requested surface.

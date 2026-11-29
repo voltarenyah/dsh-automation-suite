@@ -157,3 +157,14 @@
 - **决定**：新决策写入本文件；已有的 D17/D24/D27/D28 不迁移，两处并存。
 - **理由**：包内决策与包的代码同处，便于随包一起审阅；迁移既有编号会破坏大量源码注释与历史引用，代价大于收益。
 - **约束**：新决策若需要引用旧决策，直接写根文件编号（如 "见 D27"）；旧决策若被推翻，在根文件标注并在本文件记一条 `LAD-` 决策。
+
+**真机验收补充（2026-11-29）**：`knowledge_network(view='ladder')` 在 HF48e 的 `171_PLS_Transfer[6]` 上返回
+
+```
+  Boxes (instruction or call, with the operands on its pins):
+    G7_Management G7_Management_Instance  in: Ask, CI, …, G7_Name = 'PLS transfer', …  out: IP, BD
+    Return   <-  G7_Management_Instance.Ret
+```
+
+**发现并修掉的缺口：阶梯文本是 ingest 时算好存进属性表的**，所以升级引擎后旧库会继续提供没有 Boxes 段的旧文本。第一轮真机验收里模型据此写下"该网络没有盒子"——结论错，是数据旧。现在每条阶梯文本旁存 `ladderViewVersion`（当前 `2`）；读取时若该网络有 ladderText 却没有标记，`knowledge_network` 明确输出
+`Rung notation: STALE — … Re-run knowledge_ingest …`，把"重新建库"和"重新读"分开。HF48e 重建后：3667 条带版本标记、3979 个网络里 **2103 个**含 Boxes 段。

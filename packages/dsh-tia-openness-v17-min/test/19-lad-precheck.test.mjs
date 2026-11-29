@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
-import { createTestContext, loadToolsModule } from './helpers/harness.mjs'
+import { createTestContext, loadToolsModule, renderedText } from './helpers/harness.mjs'
 
 // The built module under test: the same one the tool body imports.
 const validator = await import('../lib/lad-validate.js')
@@ -211,6 +211,10 @@ test('import_blocks still sends a clean file and reports that the pre-check ran'
   assert.equal(value.ok, true)
   assert.equal(calls.length, 1)
   assert.deepEqual(value.data.xmlPrecheck, { files: 1, networks: 1, nodeIds: 16, problems: 0 })
+  // A payload only reachable in `data` is a payload the model never sees (D23), so the counts
+  // must also be rendered. The real-machine acceptance run caught exactly this omission.
+  const text = renderedText(byName['import_blocks'], { import_paths: [path], dry_run: true }, value)
+  assert.match(text, /Pre-check: 1 FlgNet network\(s\) in 1 file\(s\) — 0 structural problem\(s\)/)
 })
 
 test('precheck=false is the documented way past a report', async (t) => {

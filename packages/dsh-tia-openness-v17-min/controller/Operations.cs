@@ -1893,8 +1893,12 @@ List<string> categoryFilter = p.EnumList("categories", CategoryNames);
             data.Add("state", Convert.ToString(result.State));
             data.Add("errorCount", result.ErrorCount);
             data.Add("warningCount", result.WarningCount);
-            data.Add("messageCount", total);
-            data.Add("messagesTruncated", total > listed.Count);
+            // `messageCount` counts the messages a reader can act on (the leaves); `messageNodes`
+            // counts every node of TIA's tree, parents included. Reporting the node count as the
+            // message count made a real compile read "messages: 211" next to 93 listed messages.
+            data.Add("messageCount", messages.Count);
+            data.Add("messageNodes", total);
+            data.Add("messagesTruncated", messages.Count > listed.Count);
             data.Add("messagesByLevel", counts);
             data.Add("messages", listed);
             data.Add("durationMs", durationMs);

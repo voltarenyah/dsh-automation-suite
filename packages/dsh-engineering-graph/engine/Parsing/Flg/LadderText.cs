@@ -24,6 +24,15 @@ namespace EngineeringGraph.Engine;
 
 internal static class LadderText
 {
+    /// <summary>
+    /// The notation version stored next to every rung view.
+    ///
+    /// 2 = the box/call section (pins, instance, enable condition) exists. Databases ingested
+    /// before it carry no marker at all, and their stored text cannot show a call's pins — the
+    /// reader needs to know that a re-ingest, not a re-read, is what is missing.
+    /// </summary>
+    internal const string ViewVersion = "2";
+
     /// <summary>Rung text for every network of a block, keyed by CompileUnit id.</summary>
     internal static IReadOnlyDictionary<string, string> GetByCompileUnitId(string xml)
     {

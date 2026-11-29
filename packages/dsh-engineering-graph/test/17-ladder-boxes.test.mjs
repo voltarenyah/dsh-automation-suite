@@ -93,4 +93,21 @@ test('a box network renders its boxes with pins instead of only "(no coil)"', as
     !/\(no coil\).*\[TON/.test(text),
     `a box terminal must not also be listed as a "(no coil)" line: ${JSON.stringify(text)}`,
   )
+
+  // A rung view is stored at ingest time, so a database built before the box section keeps
+  // serving text without it. The reader must be told the notation is stale instead of concluding
+  // "this network has no boxes" — the real-machine run drew exactly that wrong conclusion.
+  // The engine's Query is read-only on purpose, so the marker is removed out of band.
+  const { DatabaseSync } = await import('node:sqlite')
+  const raw = new DatabaseSync(dbPath)
+  raw.exec("DELETE FROM graph_node_properties WHERE name = 'ladderViewVersion'")
+  raw.close()
+  const stale = await executeTool(
+    byName['knowledge_network'],
+    { block, index: 3, view: 'ladder', db_path: dbPath },
+    exec,
+  )
+  assert.equal(stale.ok, true, JSON.stringify(stale.error))
+  assert.match(stale.details.join('\n'), /Rung notation: STALE/)
+  assert.match(stale.details.join('\n'), /Re-run knowledge_ingest/)
 })

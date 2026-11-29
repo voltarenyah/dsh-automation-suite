@@ -63,11 +63,13 @@ export interface ToolsEntryConfig {
   includeIngest: boolean
   /**
    * How much of the drill-down surface is registered: `none` (the default),
-   * `inspect` (`knowledge_block` + `knowledge_network`, enough for a main agent
-   * to brief a delegation) or `all` (also `knowledge_search` and
-   * `knowledge_variable_usage`, the expert's investigation tools). The old
-   * booleans still work: `true` = `all`, `false` = `none`
-   * (docs/decisions.md D25).
+   * `inspect` (`knowledge_block`, `knowledge_network` and `knowledge_call_sites`
+   * — enough for a main agent to brief a delegation, including who calls what)
+   * or `all` (also `knowledge_search` and `knowledge_variable_usage`, the
+   * expert's investigation tools). The old booleans still work: `true` = `all`,
+   * `false` = `none` (docs/decisions.md D25, `knowledge_call_sites` added by
+   * LAD-13 because a main agent that cannot answer "who calls this" delegates a
+   * one-call question).
    */
   includeDrilldown: DrilldownSurface
 }

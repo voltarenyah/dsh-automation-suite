@@ -324,6 +324,10 @@ public static class TiaXmlSemanticGraphImporter
                 !string.IsNullOrWhiteSpace(ladderText))
             {
                 networkProperties["ladderText"] = ladderText;
+                // Which notation produced the text. A database built before the box section existed
+                // carries no marker, so the reader can say "re-ingest to get boxes" instead of
+                // silently serving a rung view that cannot show a call's pins.
+                networkProperties["ladderViewVersion"] = LadderText.ViewVersion;
             }
 
             if (networkLogicBySegmentKey.TryGetValue(network.LogicKey, out var logic))

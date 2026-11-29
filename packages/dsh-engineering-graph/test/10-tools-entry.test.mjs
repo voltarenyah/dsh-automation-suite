@@ -179,7 +179,7 @@ test('includeDrilldown accepts the three surface names and keeps the old boolean
 
 test('inspect registers the two reading tools after the shared four', () => {
   const { registered } = applyBoth({ includeDrilldown: 'inspect' })
-  assert.deepEqual(registered(), [...ALL_TOOLS, 'knowledge_block', 'knowledge_network'])
+  assert.deepEqual(registered(), [...ALL_TOOLS, 'knowledge_block', 'knowledge_network', 'knowledge_call_sites'])
 })
 
 test('all registers the whole reading surface, in registration order', () => {

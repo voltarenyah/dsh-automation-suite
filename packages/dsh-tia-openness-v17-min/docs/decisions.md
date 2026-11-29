@@ -1125,3 +1125,14 @@ UId 与改法。
 
 **待验**：控制器那半只在自检与 TS 渲染测试下验过；真实编译路径由下一次 TIA 真机运行确认。
 **回退**：`git revert 5e2e9d2 cf648c1`。
+
+**真机验收（2026-11-29，三轮，环境 = `dsh-automation-suite-test` + HF48e 工程）**
+
+跑法：启动测试环境 → Playwright 驱动 Web UI 新建会话发指令 → 读会话日志核对工具返回原文。三轮都通过 `session-6d83eae9` / `session-4ac422c4` / `session-49568770` 记录。
+
+- 预检拦截（坏 UId）：`xml_precheck_failed`，四条坐标齐全（`temp\verify\171_bad.xml` · CompileUnit B · network 1 · `<Wire UId="7F">`），`nothing was sent` —— **通过**。
+- 编译告警：`[Warning] Inputs or outputs are used that do not exist in the configured hardware.` 排在最前，`By level: Information 84, Success 8, Warning 1` —— **通过**。
+- 预检成功路径：第一轮**没有**任何 `Pre-check:` 行 —— 缺陷：`xmlPrecheck` 只写进了 `data`，而模型只看得到 renderer 的返回（D23 的同一课）。已补 renderer，第三轮返回 `Pre-check: 30 FlgNet network(s) in 1 file(s) — 0 structural problem(s) (486 UIds)` —— 修后**通过**。
+- 同批修正 `messageCount` 的语义：真机上一轮报 `messages: 211` 而实际只有 93 条叶子消息（211 是 TIA 消息树的全节点数）。现在 `messageCount` = 叶子数，新增 `messageNodes` = 全节点数。
+
+**运维教训**：不要在工程处于打开状态时直接杀掉宿主进程——TIA 会留下 `System\~PEData.1` 锁，下一次 `open_project` 以 `EngineeringSecurityException: The operation has timed out` 失败并耗掉 ~500 s。正确顺序是先 `close_project`（`close_portal=true`）再停宿主；已遗留时删掉那一个字面锁文件即可恢复（实测 44 s 重新打开成功）。

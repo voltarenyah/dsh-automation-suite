@@ -287,6 +287,16 @@ function renderData(operation, data, verbose) {
             if (data['dryRun'] !== true) {
                 lines.push(`Committed: ${data['committed'] === true ? 'yes' : 'no'}`);
             }
+            // The pre-check runs in this layer (before the controller), so its counts are not part of
+            // the controller frame. Rendering them is what makes a dry run's "validated" mean something:
+            // attaching them to `data` alone left them invisible, because the framework delivers only
+            // what this renderer returns (found by the real-machine acceptance run, 2026-11-29).
+            const precheck = record(data['xmlPrecheck']);
+            if (precheck !== null) {
+                lines.push(`Pre-check: ${numberOf(precheck['networks']) ?? 0} FlgNet network(s) in ` +
+                    `${numberOf(precheck['files']) ?? 0} file(s) — ${numberOf(precheck['problems']) ?? 0} structural problem(s) ` +
+                    `(${numberOf(precheck['nodeIds']) ?? 0} UIds). TIA was never asked to roll anything back.`);
+            }
             const verification = record(data['verification']);
             if (verification !== null) {
                 lines.push(`Read-back verification: ${verification['passed'] === true ? 'passed' : 'FAILED'} ` +
