@@ -834,7 +834,18 @@ export const SECTIONS = [
           '手册这一条只有读接口——"检测变化"靠调用方比对两次取到的 value，Openness 没有写入/改写指纹的 API；' +
           '标签表按手册不支持指纹。',
       },
-      'Generating/deleting blocks for user defined pages': { status: 'none', note: '未适配。' },
+      'Generating/deleting blocks for user defined pages': {
+        status: 'partial',
+        note:
+          '部分：AWP 的页面侧已完整落地（`./web` 行，纯 TS，不依赖控制器）——`web_page_check` 校验手册 §4.16 的' +
+          '全部编译期规则（UTF-8/charset/`]]>`/读取区外的 `:=`/注释内空格/大小写/未知命令/块闭合/64 KB 预算/' +
+          '片段切分），`web_tags_precheck` 从导出 XML 读块级 DBAccessibleFromWebserver 与成员级 ' +
+          'ExternalAccessible/Visible 判定"页面读不读得到"，`web_page_generate` 生成只读看板并自校验' +
+          '（src/web/awp.ts、src/web/access-check.ts、src/web/tools.ts、src/web-entry.ts）。' +
+          '**未适配的是控制器这一半**：`WebserverUserDefinedPages.GenerateBlocks` 仍未封装——参考工程 Web 服务器' +
+          '未激活且暂无真机可下载，生成物没有验收手段，所以按 docs/WEB-PAGES-PLAN.md §5 留到真机可验时再做。' +
+          '手册还允许删除这批块（STEP 7 的 "Delete data blocks"），Openness 侧同样未封装。',
+      },
       'Writing access for OB block priority attribute': {
         status: 'done',
         note: '已实现：set_block_attributes 的 attributes（通用 SetAttribute，手册示例即 SetAttribute("Priority", 14)）。',

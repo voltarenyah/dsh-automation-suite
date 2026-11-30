@@ -551,6 +551,11 @@
           # HMI 是"整屏 XML 读写 + 编译"的高危写面，与在线/硬件同口径（D31 第 2 条）。
           - id: leader-tia-hmi
             name: '@automation-suite/tia-openness-v17/hmi'
+          # AWP 用户页面（D45）走自己的 `./web` 行：只给 leader，不给 expert。
+          # 这一行**不持控制器**（`inject: ['tools']`），所以它在没有 TIA Portal 的会话里也能用；
+          # 页面只生成到磁盘，不生成 Web DB、不下载 —— 那两步仍是用户在 TIA 里的动作。
+          - id: leader-tia-web
+            name: '@automation-suite/tia-openness-v17/web'
           - id: leader-plcsim-tools
             name: '@automation-suite/plcsim-advanced/tools'
           - id: leader-git-tools

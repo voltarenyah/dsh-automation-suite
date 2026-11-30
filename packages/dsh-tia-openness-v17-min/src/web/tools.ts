@@ -1,0 +1,805 @@
+/**
+ * The AWP page tools: generation, validation and the web-access precheck.
+ *
+ * Why these three tools and not a controller operation. A user page fails in two places, and
+ * only one of them is TIA's. The other is the page itself: the CPU's compiler validates no
+ * HTML, silently ignores a mis-spaced AWP comment, and substitutes garbage for any `:=` outside
+ * a read-tag area — and a tag it cannot resolve renders as nothing at all, with no error in the
+ * browser, in TIA, or anywhere else. All three of those are decidable from text, so they are
+ * decided here, before a block is ever generated.
+ *
+ * That split is also what makes this row usable today: 5 of the reference project's 1154 blocks
+ * refuse web access and 479 export no flag at all, so "which tags may a page show" has a
+ * concrete answer that requires no controller, no download and no PLC.
+ *
+ * The controller-backed half — `WebserverUserDefinedPages.GenerateBlocks` — is deliberately not
+ * here yet: it needs a real Web-DB download to mean anything, and the reference project's web
+ * server is currently switched off.
+ *
+ * @module @automation-suite/tia-openness-v17/web/tools
+ */
+
+import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises'
+import { dirname, isAbsolute, join, resolve } from 'node:path'
+
+import type { Context } from '@deepseek-ai/cordis'
+import { defineTool, type InferValue, type JsonValue } from '@deepseek-ai/dsh-tools'
+
+import type { LogSink } from '../controller.js'
+import type { JsonRecord, ToolOutcome } from '../protocol.js'
+
+import {
+  AWP_LIMITS,
+  planFragments,
+  problemCounts,
+  renderDashboard,
+  validateAwp,
+  type AwpProblem,
+  type DashboardTag,
+} from './awp.js'
+import { findBlockers, readBlockAccess, summariseAccess, type BlockAccess } from './access-check.js'
+
+/** What this row needs from the host. Deliberately no controller: every tool here is local. */
+export interface WebToolDependencies {
+  verbose: boolean
+  log: LogSink
+}
+
+/** The canonical output envelope, identical to the PLC and HMI tools' so one renderer fits all. */
+const OUTCOME_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  description: 'Structured outcome of one AWP web-page operation.',
+  properties: {
+    ok: { type: 'boolean', required: true, description: 'True when the operation itself succeeded.' },
+    operation: { type: 'string', required: true, description: 'The operation that ran.' },
+    dryRun: { type: 'boolean', required: true, description: 'True when nothing was written to disk.' },
+    summary: { type: 'string', required: true, description: 'One-line human readable result.' },
+    data: { type: 'json', description: 'Report payload: pages, problems, blocks, tags.' },
+    changes: { type: 'array', required: true, items: { type: 'json' }, description: 'Files written.' },
+    diagnostics: { type: 'array', required: true, items: { type: 'json' }, description: 'Local diagnostics.' },
+    error: { type: 'json', description: 'Structured failure: code, message and details.' },
+    durationMs: { type: 'number', required: true, description: 'Time spent, in milliseconds.' },
+  },
+} as const
+
+type OutcomeValue = InferValue<typeof OUTCOME_SCHEMA>
+
+function asJson(value: unknown): JsonValue {
+  return value as JsonValue
+}
+
+function asJsonOutcome(outcome: ToolOutcome): OutcomeValue {
+  return {
+    ok: outcome.ok,
+    operation: outcome.operation,
+    dryRun: outcome.dryRun,
+    summary: outcome.summary,
+    data: asJson(outcome.data),
+    changes: outcome.changes.map((change) => asJson(change)),
+    diagnostics: outcome.diagnostics.map((entry) => asJson(entry)),
+    error: asJson(outcome.error),
+    durationMs: outcome.durationMs,
+  }
+}
+
+/** Builds a completed local outcome (nothing reached a controller, so `dryRun` is explicit). */
+function localOutcome(
+  operation: string,
+  started: number,
+  parts: {
+    ok: boolean
+    summary: string
+    data: JsonRecord | null
+    changes?: readonly JsonRecord[]
+    diagnostics?: readonly JsonRecord[]
+    error?: { code: string; message: string; details?: JsonRecord }
+    dryRun?: boolean
+  },
+): ToolOutcome {
+  return {
+    ok: parts.ok,
+    operation,
+    dryRun: parts.dryRun ?? false,
+    summary: parts.summary,
+    data: parts.data,
+    changes: parts.changes ?? [],
+    diagnostics: parts.diagnostics ?? [],
+    error: parts.error === undefined ? null : parts.error,
+    durationMs: Date.now() - started,
+  }
+}
+
+/**
+ * Resolves a caller-supplied path against the session working directory.
+ *
+ * The plugin process never runs in the workspace, so an unresolved relative path would silently
+ * address the controller's `bin/` directory. Measured on the PLC side, where the same mistake
+ * produced `…\controller\bin\hardware\…`.
+ */
+function sessionPath(value: string, exec: { agent?: { session?: { header?: { cwd?: unknown } } } }): string {
+  if (isAbsolute(value)) return value
+  const cwd = exec.agent?.session?.header?.cwd
+  const base = typeof cwd === 'string' && cwd.trim().length > 0 ? cwd.trim() : process.cwd()
+  return resolve(base, value)
+}
+
+/** A problem list as JSON rows a report can print one per line. */
+function problemsToRows(problems: readonly AwpProblem[]): JsonRecord[] {
+  return problems.map((problem) => ({
+    rule: problem.rule,
+    path: problem.path,
+    line: problem.line,
+    column: problem.column,
+    message: problem.message,
+  }))
+}
+
+/**
+ * Renders an outcome for the model.
+ *
+ * The generic renderer prints one line per top-level key and cuts nested JSON at 300 characters,
+ * which would swallow the per-file and per-block trees these tools return — a problem list is
+ * only useful if every problem is visible. So each tool renders its own summary lines, and the
+ * full payload stays in `data` for anything that wants it.
+ */
+function renderOutcome(value: OutcomeValue): { type: 'text'; text: string }[] {
+  const data = value.data as JsonRecord | null
+  const lines: string[] = [value.summary]
+
+  const problems = data?.['problems']
+  const pages = data?.['pages']
+  const blockers = data?.['blockers']
+  const fragments = data?.['fragments']
+
+  if (Array.isArray(pages)) {
+    for (const page of pages) {
+      if (typeof page !== 'object' || page === null) continue
+      const record = page as JsonRecord
+      const list = Array.isArray(record['problems']) ? (record['problems'] as JsonRecord[]) : []
+      if (list.length === 0) continue
+      lines.push(`  ${String(record['path'] ?? '')} (${String(record['bytes'] ?? '?')} bytes)`)
+      for (const problem of list) {
+        lines.push(`    L${String(problem['line'] ?? '?')}:${String(problem['column'] ?? '?')} [${String(problem['rule'] ?? '')}] ${String(problem['message'] ?? '')}`)
+      }
+    }
+  }
+
+  if (Array.isArray(problems)) {
+    for (const problem of problems) {
+      if (typeof problem !== 'object' || problem === null) continue
+      const record = problem as JsonRecord
+      lines.push(`  L${String(record['line'] ?? '?')}:${String(record['column'] ?? '?')} [${String(record['rule'] ?? '')}] ${String(record['message'] ?? '')}`)
+    }
+  }
+
+  if (Array.isArray(blockers)) {
+    for (const blocker of blockers) {
+      if (typeof blocker !== 'object' || blocker === null) continue
+      const record = blocker as JsonRecord
+      lines.push(`  [${String(record['reason'] ?? '')}] ${String(record['message'] ?? '')}`)
+    }
+  }
+
+  if (Array.isArray(fragments)) {
+    const sizes = fragments
+      .map((fragment) => (typeof fragment === 'object' && fragment !== null ? String((fragment as JsonRecord)['bytes'] ?? '?') : '?'))
+      .join(', ')
+    if (fragments.length > 1) lines.push(`  fragments: ${fragments.length} (bytes: ${sizes})`)
+  }
+
+  if (data !== null && typeof data['nextStep'] === 'string') lines.push(`  ${data['nextStep']}`)
+  const failure = value.error
+  if (failure !== null && typeof failure === 'object' && 'message' in failure) {
+    lines.push(`  error: ${String((failure as { message?: unknown }).message ?? '')}`)
+  }
+
+  return [{ type: 'text', text: lines.join('\n') }]
+}
+
+/**
+ * The bound on files one `web_page_check` call reads.
+ *
+ * A user-page directory is a handful of files, not a tree of exports; 200 is generous while
+ * still refusing "check the whole disk" by accident.
+ */
+const MAX_PAGES = 200
+
+/** Every `.html` / `.htm` under a directory, depth-first, bounded by {@link MAX_PAGES}. */
+async function collectPages(root: string): Promise<{ files: string[]; truncated: boolean }> {
+  const files: string[] = []
+  let truncated = false
+
+  const walk = async (directory: string): Promise<void> => {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      if (files.length >= MAX_PAGES) {
+        truncated = true
+        return
+      }
+      const full = join(directory, entry.name)
+      if (entry.isDirectory()) {
+        await walk(full)
+        continue
+      }
+      if (/\.html?$/iu.test(entry.name)) files.push(full)
+    }
+  }
+
+  await walk(root)
+  return { files, truncated }
+}
+
+/**
+ * Registers the three AWP tools.
+ *
+ * @returns the registered tool names, in registration order.
+ */
+export function registerWebTools(ctx: Context, dependencies: WebToolDependencies): string[] {
+  const { verbose } = dependencies
+  const registered: string[] = []
+
+  const register = (definition: { name: string; description: string }): void => {
+    ctx.tools.register({ ...definition, description: `${definition.description} ${WEB_BOUNDARY}` } as never)
+    registered.push(definition.name)
+  }
+
+  // ------------------------------------------------------------ web_page_check
+
+  register(
+    defineTool({
+      name: 'web_page_check',
+      description:
+        'Check user-page HTML against the rules the CPU enforces at compile time — the rules that are NOT reported ' +
+        'anywhere when broken. Reports, per file: the UTF-8 byte size against the 64 KB limit; a missing ' +
+        '"<meta charset=utf-8>"; the forbidden "]]>" sequence; every ":=" outside a read-tag area (the one that ' +
+        'silently corrupts a page carrying JavaScript); an AWP comment that lost the space after "<!--" or before ' +
+        '"-->"; an unknown or mis-cased AWP command name; an unclosed AWP_Start_Array/Start_Struct; and text that ' +
+        'cannot be encoded as UTF-8. Each problem carries file, line, column and one sentence of advice. Pass a ' +
+        'directory to walk every .html/.htm file under it (bounded at 200 files), or name files explicitly. ' +
+        'Purely local: no TIA Portal, no controller, no PLC.',
+      parameters: {
+        paths: {
+          type: 'array',
+          items: { type: 'string' },
+          required: true,
+          description: 'Files or directories to check. A relative path resolves against the session working directory.',
+        },
+        require_charset: {
+          type: 'boolean',
+          description:
+            'Require the "<meta charset=utf-8>" declaration (default true). Set false only when checking a ' +
+            'stylesheet or script where the declaration belongs in the page that includes it.',
+        },
+        fail_on_problems: {
+          type: 'boolean',
+          description: 'Return ok=false when any problem is found (default true). False makes this a pure report.',
+        },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => renderOutcome(value),
+      },
+      async execute(args, exec) {
+        const started = Date.now()
+        const operation = 'WebPageCheck'
+        const requireCharset = args.require_charset ?? true
+        const failOnProblems = args.fail_on_problems ?? true
+
+        const targets: string[] = []
+        const missing: string[] = []
+        for (const raw of args.paths) {
+          const resolved = sessionPath(raw, exec)
+          try {
+            const info = await stat(resolved)
+            if (info.isDirectory()) {
+              const found = await collectPages(resolved)
+              targets.push(...found.files)
+            } else {
+              targets.push(resolved)
+            }
+          } catch {
+            missing.push(raw)
+          }
+        }
+
+        if (targets.length === 0) {
+          return asJsonOutcome(
+            localOutcome(operation, started, {
+              ok: false,
+              summary: 'no page was checked: none of the given paths exists',
+              data: { missing },
+              error: {
+                code: 'no_pages',
+                message: `none of the given paths exists: ${args.paths.join(', ')}`,
+                details: { missing },
+              },
+            }),
+          )
+        }
+
+        const reports = []
+        const allProblems: AwpProblem[] = []
+        for (const target of targets) {
+          const text = await readFile(target, 'utf8')
+          const report = validateAwp({ path: target, text }, { requireCharset })
+          allProblems.push(...report.problems)
+          reports.push({ path: target, bytes: report.bytes, problems: problemsToRows(report.problems) })
+        }
+
+        const overLimit = reports.filter((report) => report.bytes > AWP_LIMITS.fragmentBytes).length
+        const ok = failOnProblems ? allProblems.length === 0 : true
+        const summary =
+          allProblems.length === 0
+            ? `${reports.length} page(s) pass every AWP rule; none is over ${AWP_LIMITS.fragmentBytes} bytes.`
+            : `${allProblems.length} problem(s) in ${reports.filter((report) => report.problems.length > 0).length} of ` +
+              `${reports.length} page(s): ${problemCounts(allProblems)}.`
+
+        return asJsonOutcome(
+          localOutcome(operation, started, {
+            ok,
+            summary,
+            data: {
+              pages: reports,
+              problemTotal: allProblems.length,
+              overLimit,
+              limitBytes: AWP_LIMITS.fragmentBytes,
+              ...(missing.length === 0 ? {} : { missing }),
+              verbose,
+            },
+            ...(ok
+              ? {}
+              : {
+                  error: {
+                    code: 'awp_problems',
+                    message: `${allProblems.length} AWP problem(s) found: ${problemCounts(allProblems)}`,
+                    details: { problemTotal: allProblems.length, overLimit },
+                  },
+                }),
+          }),
+        )
+      },
+    }),
+  )
+
+  // ------------------------------------------------------------ web_tags_precheck
+
+  register(
+    defineTool({
+      name: 'web_tags_precheck',
+      description:
+        'Answer "can a web page read these tags" from the block exports already in the workspace, before any page is ' +
+        'written. Reads each block\'s "Data block accessible from web server" flag and every member\'s ' +
+        'ExternalAccessible/ExternalVisible attributes, then reports one blocker per problem: a block that refuses ' +
+        'web access (named with its DB number and the exact checkbox to tick), a member that is not externally ' +
+        'accessible, a member that is accessible but not visible (so a monitoring page should not show it), or a ' +
+        'block missing from the exports (reported as unknown, never as allowed). Also lists the readable members of ' +
+        'the named blocks, so a page can be built from what is actually reachable. Outputs the survey for the whole ' +
+        'directory when block_names is omitted. Purely local: reads exported XML, needs no TIA Portal and no PLC.',
+      parameters: {
+        blocks_dir: {
+          type: 'string',
+          required: true,
+          description:
+            'Directory holding exported block XML (typically "source/<device>"). Relative paths resolve against ' +
+            'the session working directory.',
+        },
+        block_names: {
+          type: 'array',
+          items: { type: 'string' },
+          description:
+            'Only these blocks. Omit to survey every block in the directory — that is the cheap way to see which ' +
+            'blocks are closed to the web server.',
+        },
+        requests: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              block: { type: 'string', required: true, description: 'Block name.' },
+              path: { type: 'string', required: true, description: 'Member path inside the block, e.g. Temperature.BPI_Left.' },
+            },
+          },
+          description:
+            'Specific tags the page intends to read. Each is checked against the block flag and every member on its ' +
+            'path; omit to get the survey only.',
+        },
+        max_members: {
+          type: 'integer',
+          description: 'Maximum readable members listed per block (default 200). Totals stay real.',
+        },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => renderOutcome(value),
+      },
+      async execute(args, exec) {
+        const started = Date.now()
+        const operation = 'WebTagsPrecheck'
+        const directory = sessionPath(args.blocks_dir, exec)
+        const maxMembers = Math.max(1, args.max_members ?? 200)
+        const wanted = new Set(args.block_names ?? [])
+
+        let entries: string[]
+        try {
+          const info = await stat(directory)
+          if (!info.isDirectory()) {
+            return asJsonOutcome(
+              localOutcome(operation, started, {
+                ok: false,
+                summary: 'blocks_dir is a file, not a directory',
+                data: { blocksDir: directory },
+                error: { code: 'not_a_directory', message: `${directory} is not a directory` },
+              }),
+            )
+          }
+          entries = await readdir(directory)
+        } catch {
+          return asJsonOutcome(
+            localOutcome(operation, started, {
+              ok: false,
+              summary: 'blocks_dir does not exist',
+              data: { blocksDir: directory },
+              error: {
+                code: 'missing_directory',
+                message:
+                  `${directory} does not exist. Export the blocks first (export_blocks) or point blocks_dir at the ` +
+                  'device directory inside source/.',
+              },
+            }),
+          )
+        }
+
+        const blocks: BlockAccess[] = []
+        const unreadable: string[] = []
+        const walk = async (current: string): Promise<void> => {
+          for (const entry of await readdir(current, { withFileTypes: true })) {
+            const full = join(current, entry.name)
+            if (entry.isDirectory()) {
+              await walk(full)
+              continue
+            }
+            if (!entry.name.toLowerCase().endsWith('.xml')) continue
+            const text = await readFile(full, 'utf8').catch(() => null)
+            if (text === null) {
+              unreadable.push(full)
+              continue
+            }
+            if (!/<SW\.Blocks\./u.test(text)) continue
+            const block = readBlockAccess(text)
+            if (wanted.size > 0 && !wanted.has(block.name)) continue
+            blocks.push(block)
+          }
+        }
+        await walk(directory)
+
+        if (blocks.length === 0) {
+          return asJsonOutcome(
+            localOutcome(operation, started, {
+              ok: false,
+              summary: 'no block export was found',
+              data: { blocksDir: directory, scanned: entries.length },
+              error: {
+                code: 'no_blocks',
+                message: wanted.size === 0 ? `no block XML under ${directory}` : `none of ${[...wanted].join(', ')} was found`,
+              },
+            }),
+          )
+        }
+
+        const blockers = findBlockers(blocks, args.requests ?? [])
+        const rows = blocks.map((block) => {
+          const readable = block.members.filter((member) => member.accessible !== false && member.visible !== false)
+          return {
+            name: block.name,
+            number: block.number ?? null,
+            webAccessible: block.webAccessible ?? null,
+            opcUaAccessible: block.opcUaAccessible ?? null,
+            memoryLayout: block.memoryLayout ?? null,
+            memberTotal: block.members.length,
+            readableTotal: readable.length,
+            readable: readable.slice(0, maxMembers).map((member) => ({ path: member.path, datatype: member.datatype })),
+            truncated: readable.length > maxMembers,
+          }
+        })
+
+        const denied = blocks.filter((block) => block.webAccessible === false)
+        const ok = blockers.length === 0
+        const summary = ok
+          ? `${summariseAccess(blocks)}; ${args.requests === undefined ? 'no specific tags requested' : `all ${args.requests.length} requested tag(s) are readable`}.`
+          : `${blockers.length} blocker(s): ${denied.length} block(s) refuse web access. ${summariseAccess(blocks)}.`
+
+        return asJsonOutcome(
+          localOutcome(operation, started, {
+            ok,
+            summary,
+            data: {
+              blocksDir: directory,
+              blocks: rows,
+              blockers: blockers.map((blocker) => ({
+                block: blocker.block,
+                path: blocker.path,
+                reason: blocker.reason,
+                message: blocker.message,
+              })),
+              deniedCount: denied.length,
+              ...(unreadable.length === 0 ? {} : { unreadable }),
+              verbose,
+            },
+            ...(ok
+              ? {}
+              : {
+                  error: {
+                    code: 'web_access_blocked',
+                    message: `${blockers.length} reason(s) a page cannot read the requested tags`,
+                    details: { deniedCount: denied.length },
+                  },
+                }),
+          }),
+        )
+      },
+    }),
+  )
+
+  // ------------------------------------------------------------ web_page_generate
+
+  register(
+    defineTool({
+      name: 'web_page_generate',
+      description:
+        'Generate a self-contained AWP dashboard page from a tag list and write it to disk, validating it on the way ' +
+        'out. Every value is a server-side tag read (":=<tag>:"), so the page shows real numbers with no JavaScript ' +
+        'at all and carries no write path: it cannot change the PLC. Splits the page into AWP fragments when it ' +
+        'exceeds 64 KB and reports the byte budget per fragment. When blocks_dir is given, every tag is checked ' +
+        'against the exported block flags FIRST and generation refuses to emit a page whose tags the CPU would ' +
+        'silently refuse to resolve. Returns the written path, per-fragment byte sizes and the validation result. ' +
+        'Nothing is deployed: generating a page does not create the Web DBs, and the operator still downloads them.',
+      parameters: {
+        output_path: {
+          type: 'string',
+          required: true,
+          description:
+            'File to write. Relative paths resolve against the session working directory. A typical value is ' +
+            '"web/<page-name>.html"; the directory is created when missing.',
+        },
+        title: { type: 'string', required: true, description: 'Page heading and <title>.' },
+        tags: {
+          type: 'array',
+          required: true,
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              block: { type: 'string', description: 'Data block name, e.g. DB_CavityIO_A. Omit for a plain PLC tag.' },
+              path: { type: 'string', required: true, description: 'Member path inside the block, e.g. Temperature.BPI_Left.' },
+              label: { type: 'string', required: true, description: 'Human label shown next to the value.' },
+              unit: { type: 'string', description: 'Unit shown after the value, e.g. °C.' },
+            },
+          },
+          description: 'One entry per value on the page, in display order.',
+        },
+        blocks_dir: {
+          type: 'string',
+          description:
+            'Directory of exported block XML used to precheck the tags. Strongly recommended: without it a tag the ' +
+            'CPU cannot resolve renders as nothing and reports nothing.',
+        },
+        refresh_seconds: {
+          type: 'integer',
+          description:
+            'Auto-refresh period via <meta http-equiv="refresh">. Omit for no refresh. The CPU does NOT refresh ' +
+            'user pages on its own; the configured global update interval does not apply to them.',
+        },
+        nav: {
+          type: 'array',
+          items: {
+            type: 'object',
+            additionalProperties: false,
+            properties: {
+              label: { type: 'string', required: true, description: 'Link text.' },
+              href: { type: 'string', required: true, description: 'Relative link, e.g. alarm.html.' },
+            },
+          },
+          description: 'Header links to sibling pages in the same application directory.',
+        },
+        note: { type: 'string', description: 'Footer sentence, e.g. where the values come from.' },
+        dry_run: { type: 'boolean', description: 'Validate and report without writing the file (default false).' },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => renderOutcome(value),
+      },
+      async execute(args, exec) {
+        const started = Date.now()
+        const operation = 'WebPageGenerate'
+        const dryRun = args.dry_run ?? false
+        const target = sessionPath(args.output_path, exec)
+
+        const dashboardTags: DashboardTag[] = args.tags.map((tag) => ({
+          ...(tag.block === undefined ? {} : { db: tag.block }),
+          path: tag.path,
+          label: tag.label,
+          ...(tag.unit === undefined ? {} : { unit: tag.unit }),
+        }))
+
+        // 1. Precheck against the exports: a page whose tags the CPU will not resolve is worse
+        //    than no page, because it looks finished.
+        let blockers: readonly { block: string; path: string; reason: string; message: string }[] = []
+        if (args.blocks_dir !== undefined) {
+          const directory = sessionPath(args.blocks_dir, exec)
+          const blocks: BlockAccess[] = []
+          const walk = async (current: string): Promise<void> => {
+            for (const entry of await readdir(current, { withFileTypes: true })) {
+              const full = join(current, entry.name)
+              if (entry.isDirectory()) {
+                await walk(full)
+              } else if (entry.name.toLowerCase().endsWith('.xml')) {
+                const text = await readFile(full, 'utf8').catch(() => null)
+                if (text !== null && /<SW\.Blocks\./u.test(text)) blocks.push(readBlockAccess(text))
+              }
+            }
+          }
+          try {
+            await walk(directory)
+          } catch {
+            return asJsonOutcome(
+              localOutcome(operation, started, {
+                ok: false,
+                summary: 'blocks_dir does not exist, so the tags were not prechecked',
+                data: { blocksDir: directory },
+                error: { code: 'missing_directory', message: `${directory} does not exist` },
+              }),
+            )
+          }
+          blockers = findBlockers(
+            blocks,
+            dashboardTags.filter((tag) => tag.db !== undefined).map((tag) => ({ block: tag.db ?? '', path: tag.path })),
+          )
+          if (blockers.length > 0) {
+            return asJsonOutcome(
+              localOutcome(operation, started, {
+                ok: false,
+                dryRun: true,
+                summary: `the page was not generated: ${blockers.length} requested tag(s) cannot be read from a web page`,
+                data: { blockers: blockers.map((blocker) => ({ ...blocker })), checkedBlocks: blocks.length },
+                error: {
+                  code: 'web_access_blocked',
+                  message:
+                    `${blockers.length} requested tag(s) cannot be read from a web page, so the generated page would ` +
+                    'show blank cells with no error anywhere. Fix the block flags, or choose other tags.',
+                  details: { blockers: blockers.length },
+                },
+              }),
+            )
+          }
+        }
+
+        // 2. Render, then split: a page over 64 KB does not compile, and the split has to happen
+        //    at a boundary that never cuts a command or a tag reference.
+        let page: string
+        try {
+          page = renderDashboard({
+            title: args.title,
+            tags: dashboardTags,
+            ...(args.refresh_seconds === undefined ? {} : { refreshSeconds: args.refresh_seconds }),
+            ...(args.nav === undefined ? {} : { nav: args.nav }),
+            ...(args.note === undefined ? {} : { note: args.note }),
+          })
+        } catch (error) {
+          return asJsonOutcome(
+            localOutcome(operation, started, {
+              ok: false,
+              summary: 'the page could not be rendered',
+              data: null,
+              error: {
+                code: 'render_failed',
+                message: error instanceof Error ? error.message : String(error),
+              },
+            }),
+          )
+        }
+
+        const plan = planFragments(page, { prefix: 'part' })
+        if (plan.problems.length > 0) {
+          return asJsonOutcome(
+            localOutcome(operation, started, {
+              ok: false,
+              dryRun: true,
+              summary: `the page could not be split into fragments: ${plan.problems[0] ?? 'unknown reason'}`,
+              data: { totalBytes: plan.totalBytes, problems: [...plan.problems] },
+              error: {
+                code: 'fragment_failed',
+                message: plan.problems.join(' '),
+                details: { totalBytes: plan.totalBytes },
+              },
+            }),
+          )
+        }
+
+        const text = plan.fragments.map((fragment) => fragment.text).join('')
+        const report = validateAwp({ path: target, text })
+        const fragmentRows = plan.fragments.map((fragment) => ({
+          index: fragment.index,
+          name: fragment.name,
+          bytes: fragment.bytes,
+          withinLimit: fragment.bytes <= AWP_LIMITS.fragmentBytes,
+        }))
+
+        // 3. A generated page that fails its own validator is a bug, not a user error: report it
+        //    as such rather than writing a file that will not compile.
+        if (report.problems.length > 0) {
+          return asJsonOutcome(
+            localOutcome(operation, started, {
+              ok: false,
+              dryRun: true,
+              summary: `the generated page breaks ${report.problems.length} AWP rule(s); nothing was written`,
+              data: {
+                problems: problemsToRows(report.problems),
+                fragments: fragmentRows,
+                totalBytes: plan.totalBytes,
+              },
+              error: {
+                code: 'generated_page_invalid',
+                message: `the generated page breaks its own validator: ${problemCounts(report.problems)}`,
+                details: { problemTotal: report.problems.length },
+              },
+            }),
+          )
+        }
+
+        if (!dryRun) {
+          await mkdir(dirname(target), { recursive: true })
+          await writeFile(target, text, 'utf8')
+        }
+
+        const summary =
+          `${dryRun ? 'validated' : 'wrote'} ${target}: ${dashboardTags.length} value(s), ` +
+          `${plan.totalBytes} bytes, ${plan.fragments.length} fragment(s), ` +
+          `${args.refresh_seconds === undefined ? 'no auto-refresh' : `refreshes every ${args.refresh_seconds}s`}.`
+        const nextStep =
+          'The page exists on disk only. Deploying it needs the Web DB and fragment DB blocks generated and ' +
+          'downloaded by the operator, and the CPU web server switched on.'
+
+        return asJsonOutcome(
+          localOutcome(operation, started, {
+            ok: true,
+            dryRun,
+            summary,
+            data: {
+              path: target,
+              totalBytes: plan.totalBytes,
+              limitBytes: AWP_LIMITS.fragmentBytes,
+              fragmented: plan.fragmented,
+              fragments: fragmentRows,
+              tags: dashboardTags.map((tag) => ({
+                block: tag.db ?? null,
+                path: tag.path,
+                reference: `:=${tag.db === undefined ? `"${tag.path}"` : `"${tag.db}".${tag.path}`}:`,
+              })),
+              prechecked: args.blocks_dir !== undefined,
+              nextStep,
+              verbose,
+            },
+            ...(dryRun
+              ? {}
+              : { changes: [{ kind: 'file', path: target, bytes: plan.totalBytes } as JsonRecord] }),
+          }),
+        )
+      },
+    }),
+  )
+
+  return registered
+}
+
+/**
+ * Appended to every web tool description.
+ *
+ * The boundary paragraph exists because a model that has generated a page will otherwise say it
+ * is live: nothing here downloads a block, and the CPU does not refresh user pages by itself.
+ */
+const WEB_BOUNDARY =
+  'Boundary: these tools only generate and check files. They do not create the Web DB / fragment DB blocks, do ' +
+  'not download anything, and do not switch the CPU web server on — the operator does those in TIA Portal, and a ' +
+  'page is not reachable until they have. The CPU also does NOT auto-refresh user pages; only a ' +
+  '<meta http-equiv="refresh"> or a script refreshes them, unlike the built-in system pages.'

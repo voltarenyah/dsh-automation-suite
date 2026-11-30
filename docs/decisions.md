@@ -1751,3 +1751,46 @@ P3 落包时把 `kb.mjs` 的校验逻辑搬进包（脚本保留为无需构建�
 
 **重审条件**：HMI 能力要独立发版、出现第三方独立维护的 HMI 能力、或需要"装=知情同意"的物理隔离
 （后者要同时拆 C# 控制器，等于两个 Openness 客户端，与"一个 TIA 会话"直接冲突）。三条都来自 D31 原话。
+
+---
+
+## D45 · AWP 用户页面并入 V17 接口插件，先做不依赖控制器的页面侧 ✅
+
+**背景**：调研（[`research/s7-1500-webapp-v17.md`](research/s7-1500-webapp-v17.md)）确认 S7-1500 的自定义页面
+有三条路线，V17 这一代**只有 AWP（SFC 99 / Web DB）能用现成 Openness API 驱动**；WebApp 路线要自建 HTTP
+客户端，排到二期。用户 2026-11-30 定下两条前提：**① agent 可以调工具往工程里写块，不单独立项**；
+**② 参考工程 Web 服务器当前未激活，且今晚没有真机可下载验证渲染，先做不需要 TIA 实机下载的部分。**
+
+**决定**：
+
+1. **不新建插件**，AWP 是 `@automation-suite/tia-openness-v17` 的**第四个能力组**，加一个 `./web` 工具行
+   （D44 的同一套机制）。理由相同：能力边界在控制器，一个宿主只允许一个控制器/一个 TIA 会话。
+2. **`./web` 是唯一不 `inject` 控制器缝的工具行**（`inject: ['tools']`）。它的三件事——页面会不会被编译、
+   标签读不读得到、页面生成——全部可从文本判定，所以最需要它的会话恰恰可能是**没有 TIA Portal** 的那一个。
+3. **规则变成代码，不进 skill**。AWP 的失败**全部是静默的**：手册明写"STEP 7 不会对 HTML 语法进行任何验证"、
+   注释内少一个空格"编译器不会显示错误"、读取区外出现 `:=` 会把页面替换坏、标签解析不到就是空白。
+   一个写 300 个标签引用的模型读回自己的输出也验不出来 → `src/web/awp.ts`（29 项单测）。
+4. **标签可读性必须预检**，不是可选项。`src/web/access-check.ts` 从导出 XML 读块级
+   `DBAccessibleFromWebserver` 与成员级 `ExternalAccessible/Visible`。实测参考工程：**670 可读 / 5 拒绝 /
+   479 无标志**，而 5 个拒绝的正是最想上网页的 `DB_CavityStatus_A/B`(995/997) 与 `DB_CavityIO_A/B`(996/998)
+   加 `VocCommCTR`(951)。不预检的后果是"页面编译通过、下载成功、打开全空白，没有任何地方报错"。
+5. **生成器必须通过它自己的校验器**（生成 → 切片段 → `validateAwp` → 才写文件），这是没有真机时唯一可用
+   的闭环。
+6. **写工程那一半（`GenerateBlocks`）本轮不做**：参考工程 Web 服务器未激活、无真机可下载，生成物没有
+   验收手段。三个待验事实记在 [`packages/dsh-tia-openness-v17-min/docs/WEB-PAGES-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/WEB-PAGES-PLAN.md) §5.2
+   （服务器是否启用 / `Override` 是否先删后建 / 返回的块清单结构）。
+
+**后果**：
+
+- 覆盖矩阵里「Generating/deleting blocks for user defined pages」由 `none` 改成 **`partial`**，说明写清
+  "页面侧完整、控制器侧未做"及其原因；`matrix:check` 强制同步。
+- 新增动作照旧：`src/web/tools.ts` 的工具改动要 `npm run matrix:build`（已写进包内 `AGENTS.md` §1）。
+- `leader` 声明 `/web`，`expert` 不声明（2026-11-30 `dump-config` 实测：`leader-tia-web` 在
+  `preset-leader` 里、`preset-expert` 里没有）。
+- 生成的页面**只有 `:=` 读取区**：无 JavaScript、无表单、无 `AWP_In_Variable`，所以这一层**不存在写路径**。
+
+**边界（写进工具描述与 README §4.9）**：不生成 Web DB、不下载、不激活服务器；CPU 的全局自动更新
+（默认 10 s）**不作用于**用户页面；不支持绝对地址（手册示例与规则矛盾，报错而不是猜）；不支持二维数组。
+
+**重审条件**：用户有一台能下载的 PLC、能验证页面渲染，就启动 §5 的控制器操作；若"每次改页面都要用户
+下载"成为真实痛点，再评估二期的 WebApp 路线（自建 HTTP 客户端）。

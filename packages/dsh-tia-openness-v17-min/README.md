@@ -9,10 +9,12 @@
 > exclusive-access transaction and is read back for verification; the operations
 > whose preview carries information are dry-run by default.
 >
-> 插件由**三个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
-> 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 39 个 PLC 侧工具，HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，
-> **由 agent preset 决定要不要声明** —— 主 agent（leader）声明它、子 agent（expert）不声明，
-> 于是子 agent 看不到任何 TIA 工具。见 [§4.0](#40-两个-loader-行宿主行与-tools-行)。
+> 插件由**五个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
+> 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 39 个 PLC 侧工具，
+> HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，Web 行（`./web`,`src/web-entry.ts`）是 3 个 AWP
+> 页面工具（**唯一不依赖控制器的一行**），命令行（`./commands`）是 7 个 `/tia-…` 斜线指令。
+> 前述三条工具行**由 agent preset 决定要不要声明** —— 主 agent（leader）声明它们、子 agent（expert）
+> 都不声明，于是子 agent 看不到任何 TIA 工具。见 [§4.0](#40-五个-loader-行宿主行tools-hmiweb-与-commands)。
 
 ---
 
@@ -192,7 +194,7 @@ plugin_manager(action: "install_bundle", target: "C:\\Users\\Ansel\\dsh-automati
 
 ---
 
-### 4.0 四个 Loader 行：宿主行、`/tools` 行、`/hmi` 行与 `/commands` 行
+### 4.0 五个 Loader 行：宿主行、`/tools`、`/hmi`、`/web` 与 `/commands`
 
 DSH 按**声明作用域**决定工具对谁可见：一行里注册的工具属于该行的作用域。插件原来把全部工具
 和控制器放在同一行，于是它们落在**宿主（全局）平面**上 —— 任何 agent（包括被派生的子 agent）
@@ -204,6 +206,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 | 宿主行 | `.`（`lib/index.js`） | `tia-openness-v17` | `[]` | `ControllerProcess` + `ctx.effect` 的所有权、`engineeringAccess` 服务（只读公开缝）、`projectTextAccess` 服务（项目文本/语言/归档/保存的写缝）、`tiaOpennessRuntime`（本包另两行的内部缝）、bundled skill provider |
 | 工具行 | `./tools`（`lib/tools-entry.js`） | `tia-openness-v17-tools` | `['tools', 'tiaOpennessRuntime']` | 39 个模型可见工具（`src/tools.ts`） |
 | HMI 行 | `./hmi`（`lib/hmi-entry.js`） | `tia-openness-v17-hmi` | `['tools', 'tiaOpennessRuntime']` | 6 个经典 HMI 工具（`src/hmi/tools.ts`），见 [§4.8](#48-hmi-能力hmi-行) |
+| Web 行 | `./web`（`lib/web-entry.js`） | `tia-openness-v17-web` | **`['tools']`** | 3 个 AWP 用户页面工具（`src/web/tools.ts`）：页面校验、标签可读性预检、页面生成。**唯一不依赖控制器的工具行** —— 全是纯文本判定，没有 TIA Portal 也能用，见 [§4.9](#49-awp-用户页面web-行) |
 | 命令行 | `./commands`（`lib/commands-entry.js`） | `tia-openness-v17-commands` | `['commands', 'tiaOpennessRuntime']` | 7 个 `/tia-…` 斜线指令（`src/commands.ts`，复用工具的操作与渲染） |
 
 - **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明 `/tools` 与 `/hmi` → 保留 39 + 6 个工具；
@@ -212,6 +215,10 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 - **HMI 单独一行而不是塞进 `/tools`**：HMI 是"整屏 XML 读写 + 编译"的高危写面，与在线/硬件同口径
   （D31 第 2 条）；拆成独立行后"PLC only 的会话看不到任何 HMI 工具"是**声明层面**成立的，
   不是靠工具内部拒绝。
+- **Web 行不 `inject` 控制器缝**：它的三件事（页面会不会被编译、标签读不读得到、页面生成）全部可从
+  **文本**判定，所以最需要它的会话恰恰可能是没有 TIA Portal、或控制器启动失败的那一个。
+  等到 `GenerateBlocks`（写 Web DB）落地，再由那一个工具单独要缝，不必把整行绑上去。
+  这也让它成为"只给 `./web` 不给 PLC 写工具"的授权形态的基础。
 - **命令行独立于工具行**：它不注册任何工具，也不要求 `/tools` 行存在；一个只想给人用 `/tia-open`
   的 preset 可以只声明命令行。反过来，声明工具行不会让命令出现。
 - **宿主行没有工具，所以 `inject` 是空数组**；它唯一想等的 `skills` 是**可选**的，
@@ -219,6 +226,8 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 - **工具行与命令行不拥有任何配置**：所有配置（`controllerPath`、`requestTimeoutMs`、`verboseResults`…）
   都写进宿主行，两行都从 `tiaOpennessRuntime` 读回已经归一化的值。
 - **一个 composition 仍然只有一个控制器子进程 / 一个 TIA Portal 会话**，无论多少 agent 声明这些行。
+- **`leader` 声明 `/tools` + `/hmi` + `/web`；`expert` 一个都不声明**（2026-11-30 `dump-config` 实测：
+  `leader-tia-web` 出现在 `preset-leader` 里，`preset-expert` 里没有）。
 - **`inject` 让顺序安全**：工具行/命令行可以在 composition 里写在宿主行之前，loader 会等
   `tiaOpennessRuntime` 出现再调用它们的 `apply`。反过来，只声明它们而不声明宿主行，
   它们就一直等不到那个服务、什么也不注册。
@@ -227,7 +236,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 
 ## 4. 工具
 
-工具行（`./tools`）注册的 39 个 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
+工具行（`./tools`）注册的 39 个 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具、Web 行（`./web`）的 3 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
 每个工具对应控制器的一个白名单操作，参数与返回结构见
 [`docs/EXTENDED-SURFACE.md`](docs/EXTENDED-SURFACE.md)。
 
@@ -621,6 +630,95 @@ hmi_cross_check({})
 
 ---
 
+### 4.9 AWP 用户页面（`/web` 行）
+
+S7-1500 的用户自定义页面（AWP，Automation Web Programming）是**第四个能力组**，走独立的 `./web` 行
+（决策 **D45**）。方案见 [`docs/WEB-PAGES-PLAN.md`](docs/WEB-PAGES-PLAN.md)，能力事实见
+[`docs/research/s7-1500-webapp-v17.md`](../../../docs/research/s7-1500-webapp-v17.md)。
+
+#### 为什么规则必须变成代码
+
+AWP 的失败**全部是静默的**，三条都来自手册原文：
+
+- "STEP 7 不会对 HTML 语法进行任何验证"；
+- "`<!--` 之后的空格和 `-->` 之前的空格，对于命令的正确编译至关重要。疏漏空格字符可能导致编译器
+  无法生成正确代码。这种情况下，**编译器不会显示错误**"；
+- 读取区（`:="Var":`）之外出现 `:=` 时，CPU 会把到下一个 `:` 之间的内容当标签名替换掉——页面照常打开，值是错的。
+
+再加上"标签解析不到就渲染成空白，浏览器和 TIA 都不报错"。一个写 300 个变量引用的模型，
+**读回自己的输出也验不出来**，所以这一层必须是确定性函数，不是 skill 里的提醒。
+
+#### 何时用
+
+| 问题 | 工具 | 代价 |
+|---|---|---|
+| "这份 HTML 会被 CPU 编译吗、是我想要的意思吗？" | `web_page_check` | 纯静态，毫秒级 |
+| "网页能读到这些标签吗？" | `web_tags_precheck` | 读导出 XML，秒级（1154 文件约 1 s） |
+| "从这些变量生成一个看板" | `web_page_generate` | 纯静态 + 写本地文件 |
+
+#### 怎么用
+
+```text
+web_tags_precheck({ blocks_dir: 'source/Sino_PEI' })                       // 先看哪些块对网页关着
+web_page_generate({ output_path: 'web/alarm.html', title: '报警看板',
+                    tags: [{ block: 'ReadProgramAlarm_DB', path: 'AlarmText1', label: '报警 1' }],
+                    blocks_dir: 'source/Sino_PEI', refresh_seconds: 10 }) // 生成 + 自校验
+web_page_check({ paths: ['web/'] })                                        // 随时复查
+```
+
+生成的页面是**单文件、无 JavaScript、无表单、无外链**的只读看板：每个值是一个 `:=...:` 服务端替换，
+所以没有脚本也能显示真值，也**不存在任何写路径**。
+
+#### 结果怎么读
+
+- **`web_page_check`**：每文件 `{ path, bytes, problems[] }`，问题带 `rule` / `line` / `column` / 一句建议。
+  九条规则：`missing_charset`、`forbidden_cdata_end`（`]]>`）、`stray_assign`（读取区外的 `:=`）、
+  `unterminated_read`、`comment_spacing`、`command_case`、`unknown_command`、`unbalanced_block`、
+  `file_too_large`、`not_utf8`。
+- **`web_tags_precheck`**：每块 `{ name, number, webAccessible, opcUaAccessible, memoryLayout, memberTotal,
+  readableTotal, readable[] }`；`blockers[]` 是**按块去重**的拒绝理由 —— 一个块关着时 200 个标签只出
+  一条消息，因为要改的只是一个勾。块不在导出物里时报 `unknown`，**绝不当作允许**。
+- **`web_page_generate`**：`totalBytes` / `limitBytes` / `fragmented` / `fragments[]`（每片 `bytes` 与
+  `withinLimit`）/ `tags[].reference`（实际写进页面的 `:=...:` 形式）。`nextStep` 明确写着页面**只在磁盘上**。
+
+#### 参考工程实测（2026-11-30，`SWT2_PEI_1026_Night`，1154 个块导出）
+
+| 结果 | 数量 |
+|---|---|
+| 带 `DBAccessibleFromWebserver` 标志的块 | 675 |
+| 其中 `true` | **670** |
+| 其中 `false` | **5** |
+| 完全没有该标志的块 | 479 |
+
+5 个 `false` 的正是最想上网页的那几个：**951 `VocCommCTR`**、**995/997 `DB_CavityStatus_A/B`**、
+**996/998 `DB_CavityIO_A/B`**（19 路温度、5 路压力/速度、6 轴位置、配方版本、故障位）。
+
+**不做这个预检的后果**：生成一个"腔体温度看板"，编译通过、下载成功、打开后**全是空白**，
+没有任何地方报错。这就是 `web_tags_precheck` 存在的全部理由。
+
+#### 能力边界（不是"暂未实现"，是本切片不做）
+
+1. **不生成 Web DB / 片段 DB**：`WebserverUserDefinedPages.GenerateBlocks` 尚未封装
+   （覆盖矩阵里这条从 `none` 改成 `partial` 并写明原因）。参考工程 Web 服务器未激活、且当前无真机可下载，
+   生成物没有验收手段。
+2. **不下载、不激活 Web 服务器**：`web_page_generate` 只写本地文件。用户要在 TIA 里
+   "生成块 → 下载 → 激活 Web 服务器"，页面才打得开。
+3. **页面不会自己刷新**：CPU 的全局自动更新（默认 10 s）**不作用于**用户页面
+   （手册 §4.16 "User-defined pages are not updated automatically"）；要么 `<meta http-equiv="refresh">`，
+   要么页面自己用脚本轮询。
+4. **不支持绝对地址**：手册的 `:=%MW100:` 示例与它的"绝对地址用单引号"规则互相矛盾，
+   本模块**报错而不是猜**；只支持符号 DB 标签。
+5. **不支持二维数组**（手册明示），且生成的页面不做 `AWP_Start_Array` 遍历。
+6. **一个应用、多个页面**：AWP 每台 CPU 只有一个 application，所有页面共享它；页面数没有文档上限，
+   但总计 > 1 MB 会掉缓存性能，单文件建议 ≤ 512 KB。
+
+#### 仍未验收的部分（必须真机）
+
+页面在浏览器里**能不能渲染出值**、`AWP_Start_Fragment` 切分后 CPU 是否按片段拼接、
+同源 `fetch('/api/jsonrpc')` 在自签证书下能否通过 —— 这三条都要一台能下载的 PLC。
+
+---
+
 ## 5. 安全设计
 
 | 措施 | 实现 |
@@ -928,6 +1026,10 @@ scripts/knowledge/build-skills.mjs  知识库同步（联网重取上游）与�
   力表的创建与删除（V17 无相应 API，见限制 R15）。**HMI 已不再是"未实现"**：经典 HMI 的 L0/L1
   （盘点 / 导出 / 编译 / 静态校验 / 交叉检查）走独立的 `./hmi` 行，见 §4.8；它的**写方向**
   （导入、XML 手术、模板生成 = L2）仍未开工，前提见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
+  **AWP 用户页面同理分两半**：页面侧（校验 / 标签可读性预检 / 生成）已落地，走独立的 `./web` 行，
+  见 §4.9；**写工程那一半**（`WebserverUserDefinedPages.GenerateBlocks`，把页面编译成 Web DB + 片段 DB）
+  仍未封装 —— 参考工程 Web 服务器未激活且当前无真机可下载，生成物没有验收手段，
+  方案与三个待验事实见 [`docs/WEB-PAGES-PLAN.md`](docs/WEB-PAGES-PLAN.md) §5。
   完整的逐条覆盖情况见
   [`docs/coverage-matrix.html`](docs/coverage-matrix.html)（随代码自动重新生成）。
   页面顶部「能力主题」可按扩展主线一键筛选现有子集（如「在线与下载」，13 条能力；R/H 冗余站与

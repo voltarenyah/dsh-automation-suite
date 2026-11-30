@@ -16,7 +16,8 @@
   - `controller/*.cs` 里出现的 Openness 类型 / `using Siemens.Engineering…`
   - `controller/Protocol.cs` 的 `OperationCatalog` 白名单
   - `src/protocol.ts` 的 `OPERATIONS`
-  - `src/tools.ts` 的工具与参数（尤其是新增/收回某个控制器已具备的参数）
+  - `src/tools.ts`（PLC）、`src/hmi/tools.ts`（HMI）、`src/web/tools.ts`（AWP 页面）的工具与参数
+    （尤其是新增/收回某个控制器已具备的参数）
   - `README.md` §10「已知边界」里对能力范围的描述
 - 命令：
 

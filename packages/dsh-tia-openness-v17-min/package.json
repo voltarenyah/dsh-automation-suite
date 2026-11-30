@@ -34,7 +34,10 @@
     "./commands": {
       "default": "./lib/commands-entry.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./web": {
+      "default": "./lib/web-entry.js"
+    }
   },
   "files": [
     "lib",
