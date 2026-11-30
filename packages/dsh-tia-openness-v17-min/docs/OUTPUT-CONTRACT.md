@@ -267,4 +267,103 @@ if ($bad) { "哈希不一致: $($bad -join ', ')" } else { "全部 $($m.blocks.C
 * **清单里的时间戳**：Simatic ML 的 `<DocumentInfo><Created>` 每次导出都不同，用它做
   diff/git 时请忽略这一行（其余内容与 TIA 自己的导出逐字节一致，见
   [`EXPORT-COMPARISON.md`](EXPORT-COMPARISON.md)）。
-* **本插件不导出**：硬件组态、HMI、技术对象、在线数据——只做 PLC 程序对象（块/类型/标签表）。
+* **PLC 侧不导出**：硬件组态、HMI、技术对象、在线数据——`export_blocks` 只做 PLC 程序对象
+  （块/类型/标签表）。HMI 侧走独立的 `hmi_export`，见 §8。
+
+---
+
+## 8. HMI：目录、清单与复核（`hmi_export`，决策 D44）
+
+> 与 PLC 侧**同构的是清单格式**，不是文件夹名。HMI 侧多出画面类细分（`screens/popups/slideins/templates`），
+> 少 `blocks/ types/`。实测基线（2026-11-30）：全量 **406 文件 / 59,180,027 B（59.18 MB）/ 53.9 s**
+> （`SWT2_PEI_1026_Night`）；重跑同目录为 `exported=0 / skipped=406 / writtenBytes=0`。
+
+### 8.1 目录结构
+
+```
+<output_dir>/
+├── _manifest.json              # schemaVersion 1，见 §8.2
+├── faceplate_types.json        # { schemaVersion: 1, types: [...] }，给 hmi_validate 用
+├── screens/<用户组路径>/<name>.xml
+├── popups/<用户组路径>/<name>.xml
+├── slideins/<name>.xml
+├── templates/<用户组路径>/<name>.xml
+├── tag_tables/<用户组路径>/<name>.xml
+├── text_lists/<name>.xml
+├── graphic_lists/<name>.xml
+├── cycles/<name>.xml
+└── scripts/<name>.xml
+```
+
+- 画面四类各有**独立**的用户文件夹树，必须递归走 `Folders` 才拿全（实测 147 / 114 / 4 / 3）。
+- `screen_names` 只限定画面类；其余家族照常导出。
+- Openness 的 `Export` **不覆盖已存在的文件**，所以导出前先删同名目标；重跑同一目录时
+  内容一致的文件计 `skipped`，不重写。
+
+### 8.2 `_manifest.json`
+
+```jsonc
+{
+  "schemaVersion": 1,
+  "protocol": 1,
+  "generatedBy": "TiaOpennessV17Min.Controller",
+  "device": "HMI_1",
+  "software": "HMI_RT_1",
+  "exportOptions": "none",
+  "categories": ["screens", "tag_tables"],
+  "failureCount": 0,
+  "targets": [
+    {
+      "category": "screens",
+      "name": "0001_Start",
+      "group": "999_Bibliotheque/",
+      "file": "screens/999_Bibliotheque/0001_Start.xml",
+      "bytes": 1166874,
+      "sha256": "…",
+      "verified": true,
+      "screenNumber": 1,
+      "faceplateInstanceCount": 9
+    }
+  ],
+  "failures": [ { "category": "screens", "name": "…", "code": "export_failed", "message": "…" } ]
+}
+```
+
+**三个 HMI 特有字段的理由**（L2 直接依赖，详见 [`HMI-L2-PRECONDITIONS.md`](HMI-L2-PRECONDITIONS.md) §1.1）：
+
+| 字段 | 理由 |
+|---|---|
+| `screenNumber` | 派生新屏要分配未占用号；清单是唯一数据源。**注意**：`export_options: "none"` 的导出物里没有 `<Number>`，该字段由单独的 `WithDefaults` 读取补上；取不到时为 `null` |
+| `faceplateInstanceCount` | 面板实例只存在于画面 XML；本工程 336 个实例，这是"导出前后一致"唯一可断言的数 |
+| `group` | 用户文件夹路径；回落写文件时目录结构必须一致 |
+
+清单**不含** `generatedAt` / `outputDir` / 绝对路径——换机器、换目录不应产生 diff（与 §3 同一条规矩）。
+
+### 8.3 复核（独立于本插件）
+
+```powershell
+# 每个文件的 sha256 与 bytes 都能用清单独立核对
+$root = 'C:\…\Source\HMI_1'
+$manifest = Get-Content "$root\_manifest.json" -Raw | ConvertFrom-Json
+$bad = @()
+foreach ($t in $manifest.targets) {
+  $file = Join-Path $root $t.file
+  if (-not (Test-Path $file)) { $bad += "missing $($t.file)"; continue }
+  $hash = (Get-FileHash $file -Algorithm SHA256).Hash.ToLower()
+  if ($hash -ne ($t.sha256 -replace '^sha256:', '')) { $bad += "sha256 $($t.file)" }
+  if ((Get-Item $file).Length -ne $t.bytes) { $bad += "bytes $($t.file)" }
+}
+"targets=$($manifest.targets.Count) bad=$($bad.Count)"; $bad
+
+# 面板实例守恒：本工程应为 336
+($manifest.targets | Where-Object { $null -ne $_.faceplateInstanceCount } | Measure-Object -Property faceplateInstanceCount -Sum).Sum
+```
+
+### 8.4 边界
+
+- **没有导入**：`hmi_export` 只写文件；导入是 L2 的算子，且必须先生过 `hmi_validate`。
+- **没有下载**：`HmiTarget.GetService<DownloadProvider>()` 返回 `null`（V17 经典 HMI 不支持）。
+- **没有 Unified**：V17 程序集里 `HmiUnified` 类型数 = 0。
+- **对象模型读不到的东西**：面板实例类型（只在 XML 里）、屏号（`Screen.GetAttribute("Number")` 抛
+  `EngineeringNotSupportedException`）、集成连接（`hmi.Connections` 返回 0，只能从变量 XML 的
+  `<Connection>` 反推）。

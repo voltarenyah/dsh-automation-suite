@@ -3,14 +3,14 @@
 > DeepSeek Harness 插件：通过 TIA Portal V17 Openness 对 PLC 程序块做**最小化**读写
 > （导出 / 导入 Simatic ML、外部源生成块、编译验证）。
 >
-> A DeepSeek Harness plugin that exposes TIA Portal V17 Openness as 39 model-facing
+> A DeepSeek Harness plugin that exposes TIA Portal V17 Openness as 45 model-facing
 > tools backed by a whitelisted C# controller subprocess, including the project
 > library (types/versions and master copies). Every write runs in an
 > exclusive-access transaction and is read back for verification; the operations
 > whose preview carries information are dry-run by default.
 >
-> 插件由**两个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
-> 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）才是 39 个模型可见的工具，
+> 插件由**三个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
+> 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 39 个 PLC 侧工具，HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，
 > **由 agent preset 决定要不要声明** —— 主 agent（leader）声明它、子 agent（expert）不声明，
 > 于是子 agent 看不到任何 TIA 工具。见 [§4.0](#40-两个-loader-行宿主行与-tools-行)。
 
@@ -35,8 +35,8 @@
 │   • 注册 engineeringAccess 服务（公开缝）        │
 │   • 注册 tiaOpennessRuntime（本包工具行的内部缝）│
 │   • 注册知识库 skill provider                   │
-│  工具行 ('./tools'，按 preset 声明)：            │
-│   • 注册 39 个模型可见工具                       │
+│  工具行 ('./tools') 与 HMI 行 ('./hmi')：        │
+│   • 注册 39 + 6 个模型可见工具                   │
 │   • 请求串行化 / 超时 / 硬超时终止与重启         │
 │   • 结构化错误 → 结构化工具结果                  │
 └───────────────┬────────────────────────────────┘
@@ -46,7 +46,7 @@
 │  .NET Framework 4.8)                           │
 │   • 先注册程序集解析器，再加载                  │
 │     Siemens.Engineering.dll（V17）              │
-│   • 只执行 40 个白名单操作                      │
+│   • 只执行 46 个白名单操作                      │
 │   • 写入 = ExclusiveAccess + Transaction        │
 │   • 写后读回验证                                │
 │   • 返回结构化 JSON                             │
@@ -71,6 +71,7 @@
 | 真实 V17 项目上的导出→改→导入→编译 | ✅ **已验证（真实项目）**：237 块项目导出 234 个（3 个被 TIA 拒绝，逐块报告）、改 `HeaderVersion` 导入 override 进原组、写后验证 `passed/changed=True`、重新导出内容为新值、编译 `errors=0`。详见 §0.1 |
 | 第二个真实项目（`PEI_SinoARP_Master_V4.1.3`，1152 块，**正式项目**，设备在用户组里） | ✅ 导出 **1151/1152**（1 个 Safety F 块被拒绝并逐块报告），1152 文件 / 70.6 MB，22 个用户组目录层级与非 ASCII 组名（`Fonctions méthode`、`55_Cavité_STD`）均正确；`.ap17` 修改时间未变、无锁文件、无残留进程。该轮又修掉一个缺陷（设备分组 → 见 [REAL-RUN.md](docs/REAL-RUN.md) §D.6、[decisions.md](docs/decisions.md) D16） |
 | v0.2 新增的 20 个操作（工程数据 / PLC 数据 / F 相关） | ⏳ **已实现、编译通过、单测通过；尚未在真实 TIA Portal 项目上验证**。逐条测试项与执行方法见 [docs/VERIFICATION-PLAN.md](docs/VERIFICATION-PLAN.md)；接口契约见 [docs/EXTENDED-SURFACE.md](docs/EXTENDED-SURFACE.md) |
+| 经典 HMI 六个工具（`/hmi` 行，L0+L1） | ✅ **已在真实 `SWT2_PEI_1026_Night` 上逐工具实测（2026-11-30）**：`hmi_inventory` 34.4 s（含面板扫描）/ 27.0 s（纯元数据）→ 187 条计数与调研报告逐项一致；`hmi_export` 406 文件 / 59.18 MB / 53.9 s，清单 SHA-256 独立复核 406/406 通过，重跑 406 个全 `skipped` 且 `files: []`；`hmi_compile` 29.9 s / 0 错误 / 638 警告；`hmi_validate` 对 406 个导出文件 0.8 s / **0 问题**（L2 零误报门槛成立）；`hmi_cross_check` 0.5 s；`hmi_screen_detail` 单屏 6.8 s。详见 §4.8.5 |
 | 项目库 `project_library`（Types / Master copies） | ✅ **已在真实 SWT1/SWT2 副本验证**：browse、类型版本导出（含库包装层识别）、整库 `export`（SWT1 229 文件 / SWT2 406 文件，失败项逐条记录）、编辑后作为主副本发布、文件夹/主副本清理；主副本导出对不一致内容与 HMI 标签表分别返回结构化限制。详见 [docs/PROJECT-LIBRARY.md](docs/PROJECT-LIBRARY.md) §8 |
 
 > **关于验证范围**
@@ -191,7 +192,7 @@ plugin_manager(action: "install_bundle", target: "C:\\Users\\Ansel\\dsh-automati
 
 ---
 
-### 4.0 三个 Loader 行：宿主行、`/tools` 行与 `/commands` 行
+### 4.0 四个 Loader 行：宿主行、`/tools` 行、`/hmi` 行与 `/commands` 行
 
 DSH 按**声明作用域**决定工具对谁可见：一行里注册的工具属于该行的作用域。插件原来把全部工具
 和控制器放在同一行，于是它们落在**宿主（全局）平面**上 —— 任何 agent（包括被派生的子 agent）
@@ -202,11 +203,15 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 |---|---|---|---|---|
 | 宿主行 | `.`（`lib/index.js`） | `tia-openness-v17` | `[]` | `ControllerProcess` + `ctx.effect` 的所有权、`engineeringAccess` 服务（只读公开缝）、`projectTextAccess` 服务（项目文本/语言/归档/保存的写缝）、`tiaOpennessRuntime`（本包另两行的内部缝）、bundled skill provider |
 | 工具行 | `./tools`（`lib/tools-entry.js`） | `tia-openness-v17-tools` | `['tools', 'tiaOpennessRuntime']` | 39 个模型可见工具（`src/tools.ts`） |
+| HMI 行 | `./hmi`（`lib/hmi-entry.js`） | `tia-openness-v17-hmi` | `['tools', 'tiaOpennessRuntime']` | 6 个经典 HMI 工具（`src/hmi/tools.ts`），见 [§4.8](#48-hmi-能力hmi-行) |
 | 命令行 | `./commands`（`lib/commands-entry.js`） | `tia-openness-v17-commands` | `['commands', 'tiaOpennessRuntime']` | 7 个 `/tia-…` 斜线指令（`src/commands.ts`，复用工具的操作与渲染） |
 
-- **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明它 → 保留 39 个工具；
-  `expert` 不声明 → 一个 TIA 工具都没有。宿主行对所有 agent 都加载，因为控制器与会话是
+- **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明 `/tools` 与 `/hmi` → 保留 39 + 6 个工具；
+  `expert` 都不声明 → 一个 TIA 工具都没有。宿主行对所有 agent 都加载，因为控制器与会话是
   composition 级资源。
+- **HMI 单独一行而不是塞进 `/tools`**：HMI 是"整屏 XML 读写 + 编译"的高危写面，与在线/硬件同口径
+  （D31 第 2 条）；拆成独立行后"PLC only 的会话看不到任何 HMI 工具"是**声明层面**成立的，
+  不是靠工具内部拒绝。
 - **命令行独立于工具行**：它不注册任何工具，也不要求 `/tools` 行存在；一个只想给人用 `/tia-open`
   的 preset 可以只声明命令行。反过来，声明工具行不会让命令出现。
 - **宿主行没有工具，所以 `inject` 是空数组**；它唯一想等的 `skills` 是**可选**的，
@@ -222,7 +227,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 
 ## 4. 工具
 
-工具行注册的 39 个工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
+工具行（`./tools`）注册的 39 个 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
 每个工具对应控制器的一个白名单操作，参数与返回结构见
 [`docs/EXTENDED-SURFACE.md`](docs/EXTENDED-SURFACE.md)。
 
@@ -517,13 +522,105 @@ DSH 的斜线指令是**绕过模型**的直接执行面：命令行与结果都
 `library_type_version_publish_unsupported`，`details.uiSteps` 给出界面步骤，`details.fallback` 给出上面的主副本闭环。
 完整参数、错误码与实测限制见 [`docs/PROJECT-LIBRARY.md`](docs/PROJECT-LIBRARY.md)。
 
+### 4.8 HMI 能力（`/hmi` 行）
+
+经典 HMI 是**第三个能力组**（前两个是 PLC 基础、在线/硬件），走独立的 `./hmi` 行（决策 **D44**）。
+方案见 [`docs/HMI-PLAN.md`](docs/HMI-PLAN.md)，能力事实见
+[`docs/research/openness-hmi-v17.md`](../../../docs/research/openness-hmi-v17.md)。
+
+#### 何时用
+
+| 问题 | 工具 | 代价 |
+|---|---|---|
+| "这个工程的 HMI 有多大、画面怎么组织？" | `hmi_inventory` | 秒级；**面板实例计数要额外扫屏**（见下） |
+| "这张屏上有哪些控件、面板、绑了哪些变量？" | `hmi_screen_detail` | 单屏 0.1–1.2 MB |
+| "把 HMI 落盘/存档/比对" | `hmi_export` | 全量 **406 文件 / 59.18 MB / 53.9 s** |
+| "改完还编译得过吗？" | `hmi_compile` | 实测 29.9 s（其中编译本身 22.1 s） |
+| "这份导出的 XML 能不能导入？" | `hmi_validate` | 纯静态，秒级，不需要 TIA |
+| "画面引用的 PLC 变量还在吗？" | `hmi_cross_check` | 纯静态，读 `hmi_export` 的产物 |
+
+#### 怎么用
+
+一次典型的评审闭环（全部只读，不改工程）：
+
+```text
+hmi_inventory({ device_name: 'HMI_1' })                    // 先看规模与结构
+hmi_export({ output_dir: '<workspace>/source/HMI_1', dry_run: false })
+hmi_compile({})                                            // 基线：0 错误 / 638 警告
+hmi_validate({ files: ['<workspace>/source/HMI_1'], faceplate_types_file: '…/faceplate_types.json' })
+hmi_cross_check({ hmi_source_dir: '<workspace>/source/HMI_1' })
+```
+
+#### 结果怎么读
+
+- **`hmi_inventory`**：每台 HMI 设备一条，九个家族的 `{ total, items, truncated }`；`total` 是**真实总数**，
+  `items` 按 `max_items` 截断。`connections.total` 是 **0 且带一句解释**——集成连接不可枚举，这是事实不是故障。
+  `faceplateScan` 给出面板实例扫描的真实代价与结果（见"能力边界"）。
+- **`hmi_screen_detail`**：`controls`（按 `Hmi.Screen.*` 元素分组计数）、`faceplates`（对象名/类型名/接口绑定）、
+  `referencedTags`（去重后的变量名）、`warnings`（无法归类的元素）。**XML 留在 `output_dir`，不随结果返回**。
+- **`hmi_export`**：`_manifest.json` 的 `targets[]` 每项带 `bytes`/`sha256`/`verified`，画面类另有
+  `screenNumber` 与 `faceplateInstanceCount`。**面板实例守恒**（本工程 336）就是把这些数加起来核对；
+  独立复核命令见 [`docs/OUTPUT-CONTRACT.md`](docs/OUTPUT-CONTRACT.md) §8.3。
+- **`hmi_compile`**：`state`/`errorCount`/`warningCount`/`messages[]`；问题排在前、其余按 `max_messages` 截断，
+  `total` 与 `truncated` 一起给（638 条警告不能整批倒给模型）。
+- **`hmi_validate`**：每文件 `problems[] = { rule, line, column, message, suggestion }`；
+  **对 406 个正常导出物必须零报警**——误拦合法导入比没有预检更糟。文件数上限 2000，
+  超过就整批拒绝（`hmi_validate_too_many_files`），绝不"检查了一部分就说没问题"。
+- **`hmi_cross_check`**：`tag_binding`（HMI 变量 → PLC 变量）、`screen_references`（画面控件 → HMI 变量）、
+  `orphan_plc_tags`（PLC 有、HMI 没引用）。`connections.enumerable: false` 是事实陈述。
+
+#### 能力边界（不是"暂未实现"，是**做不到**）
+
+1. **没有下载**：`HmiTarget.GetService<DownloadProvider>()` 返回 **null**（V17 实测）。改完 HMI 只能在
+   TIA Portal 界面里自己下载。
+2. **不支持 WinCC Unified**：V17 程序集里 `HmiUnified` 类型数 = **0**。
+3. **不支持多用户项目、不支持 WinCC RT Professional**（手册明示 Openness 不覆盖）。
+4. **没有控件级对象模型**：一切编辑都是"整屏 XML 交换"；对象模型里连 `FaceplateInstance` 类型都没有。
+5. **屏号与面板实例只能从 XML 读**：`Screen.GetAttribute("Number")` 抛 `EngineeringNotSupportedException`；
+   `ExportOptions.None` 的导出**不含** `<Number>`，`WithDefaults` 才有。
+6. **面板实例计数要扫屏**：`hmi_inventory` 的 `faceplates` 项会把每张屏导出到一个复用临时文件
+   （`%TEMP%\TiaOpennessV17Min.HmiInventory.<pid>\`，用完删），所以它不是纯元数据；不想要这一项就把它
+   从 `include` 里去掉。`hmi_export` 的清单是**更便宜**的守恒口径（一次导出本来就要写文件）。
+7. **集成连接不可枚举**：`hmi.Connections` 返回 0，连接名只能从变量 XML 的 `<Connection>` 元素反推。
+8. **超时**：大工程导出/编译是分钟级，`requestTimeoutMs` 默认 300 s 够用；"1155 块 PLC + 147 屏 HMI"
+   这种规模建议调到 600 s。
+
+#### 4.8.5 真机实测（2026-11-30，`SWT2_PEI_1026_Night`，TP1200 Comfort / `HMI_1`）
+
+六个工具全部通过**真实工具定义**（挂载 `.` 行 + `/hmi` 行，走真实控制器子进程）跑了一遍，
+不是只测控制器、也不是 fixture。复核脚本：`scripts/acceptance/hmi-tools.mjs`。
+
+| 工具 | 耗时 | 关键结果 |
+|---|---|---|
+| `hmi_inventory`（含面板扫描） | 34.4 s / 27.0 s | 147 屏 / 114 弹窗 / 4 滑入 / 3 模板 / 13 表 / **1960** 变量 / 86 文本 / 2 图形 / 19 周期 / 18 脚本；**336 面板实例 over 142 屏**；`connections.total=0` 带解释；`typeIdentifier` 为空并附 warning（TIA 未报，不猜） |
+| `hmi_screen_detail`（`0001_Start`） | 6.8 s | 237 控件 / 9 面板 / 128 个 distinct 变量引用（209 occurrence）/ `rootObject=Hmi.Screen.Screen`；`ZZ_No_Such_Screen` 进 `missing` 且 `ok=true` |
+| `hmi_export` | 53.9 s | **406 文件 / 59,180,027 B**；清单 `sha256` 独立重算 **406/406 通过**；面板实例 `screens` 和 = **336**，四家族合计 393 |
+| `hmi_export` 重跑 | 52.6 s | `exported=0 / skipped=406 / writtenBytes=0`，`files: []`（内容签名比对生效，未重写一个字节） |
+| `hmi_compile` | 29.9 s（编译 22.1 s） | `state=Warning` / **0 错误 / 638 警告** / 642 条消息 / 1403 节点 |
+| `hmi_validate`（406 个导出物） | 0.8 s | **0 问题**，5/5 检查全跑，`faceplate_types` 有 55 个类型可比对 → L2 第一条门槛（零误报）成立 |
+| `hmi_cross_check` | 0.5 s | `HMI_Liaison_1` **1891** 变量（与调研报告一致）；HMI→PLC 95 绑定 / 1796 未匹配（**224/225 个 DB 有块导出**，是 DB 接口读取器的活）；画面→HMI 3055 次引用（1459 个 distinct 变量，268 屏）/ **348 个缺失**；545 个 PLC 变量无 HMI 引用 |
+
+判读要点（**这些数字与调研报告的差异已核对过，不是缺陷**）：
+
+- 导出文件数是 **406**（147+114+4+3+13+86+2+19+18），调研报告写的 385 少了 21 —— 以实测为准。
+- 编译警告 **638**，报告写 645；两次独立调用都得到 638/642 条，差异来自工程侧状态而非工具。
+- `HmiTarget.Connections` 返回 0，但连接名可反推为 `HMI_Liaison_1`，**带 `<Connection>` 的变量 1891 个**
+  （与调研报告一致）；其中能解析到全局 PLC 变量的只有 95 条 `<ControllerTag>`，其余 1796 条指向 DB 内部变量
+  —— PLC 变量表只装全局变量，所以这一大片是 DB 接口读取器的活（`notes` 里给了 224/225 个 DB 有块导出的证据）。
+- 这轮实测修掉三处只有真机才能暴露的缺陷：`rootObject` 曾把 `<Engineering>` 当对象根（现在 406/406 正确）、
+  `hmi_validate` 的 400 文件上限会把 406 个文件的树截断后报"没问题"（现在超限即拒绝）、
+  弹窗被无意义地探测屏号（现在只探屏）。
+
+本能力**全部只读**：六个工具没有一个写工程（`hmi_compile` 写的是编译状态，与 `compile_plc` 同口径）。
+导入与编辑算子属于 L2，前提清单见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
+
 ---
 
 ## 5. 安全设计
 
 | 措施 | 实现 |
 |---|---|
-| 操作白名单 | 控制器只接受 `controller/Protocol.cs` 的 `OperationCatalog` 里的 40 个操作名（v0.1 的 5 个 + v0.2 的 20 个 + F/版本取证 2 个 + 在线/下载/接管 6 个 + 硬件 5 个 + 块编辑器 1 个 + 项目库 1 个）；其它名字返回 `unsupported_operation`。插件侧 `src/protocol.ts` 的 `OPERATIONS` 是同一份列表（双重校验，互不信任），`npm run matrix:check` 逐条比对两者 |
+| 操作白名单 | 控制器只接受 `controller/Protocol.cs` 的 `OperationCatalog` 里的 46 个操作名（v0.1 的 5 个 + v0.2 的 20 个 + F/版本取证 2 个 + 在线/下载/接管 6 个 + 硬件 5 个 + 块编辑器 1 个 + 项目库 1 个 + 经典 HMI 6 个）；其它名字返回 `unsupported_operation`。插件侧 `src/protocol.ts` 的 `OPERATIONS` 是同一份列表（双重校验，互不信任），`npm run matrix:check` 逐条比对两者 |
 | 禁止任意代码 | 控制器不接受任何 C#/脚本片段，所有参数都是数据（路径、块名、枚举）；没有 `eval` / `Invoke` / `Create` 反射入口 |
 | 事务与回滚 | 写入使用 `TiaPortal.ExclusiveAccess()` + `ExclusiveAccess.Transaction(project, "...")`；**只有全部文件成功后**才调用 `CommitOnDispose()`，否则 dispose 即回滚，项目保持不变 |
 | 写后验证 | 见 4.3 |
@@ -821,8 +918,11 @@ scripts/knowledge/build-skills.mjs  知识库同步（联网重取上游）与�
   （`safety_status`/`set_safety_settings`/`safety_signatures`），v0.3 再加上硬件组态的**读**方向
   （`export_hardware_config`：工程级 CAx/AML 导出，见下一条）。仍未实现：硬件组态的网络与设备对象模型读取
   （子网/节点/IO 系统/端口互联/地址/通道）、硬件组态的导入与设备级 AML 导出、AML 解析、
-  在线会话与下载已接线（`adopt_open_project` / `online_targets` / `online_connect` / `online_status` / `online_disconnect` / `download`；V20+PLCSIM 已验证 adopt 后下载，V17 未实测）；上传/在线比较、**全局库（GlobalLibrary）与全局库归档**、多用户、HMI、OPC UA、工程图形删除、只读/UMAC 打开、
-  力表的创建与删除（V17 无相应 API，见限制 R15）。完整的逐条覆盖情况见
+  在线会话与下载已接线（`adopt_open_project` / `online_targets` / `online_connect` / `online_status` / `online_disconnect` / `download`；V20+PLCSIM 已验证 adopt 后下载，V17 未实测）；上传/在线比较、**全局库（GlobalLibrary）与全局库归档**、多用户、OPC UA、工程图形删除、只读/UMAC 打开、
+  力表的创建与删除（V17 无相应 API，见限制 R15）。**HMI 已不再是"未实现"**：经典 HMI 的 L0/L1
+  （盘点 / 导出 / 编译 / 静态校验 / 交叉检查）走独立的 `./hmi` 行，见 §4.8；它的**写方向**
+  （导入、XML 手术、模板生成 = L2）仍未开工，前提见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
+  完整的逐条覆盖情况见
   [`docs/coverage-matrix.html`](docs/coverage-matrix.html)（随代码自动重新生成）。
   页面顶部「能力主题」可按扩展主线一键筛选现有子集（如「在线与下载」，13 条能力；R/H 冗余站与
   PC System 已按 2026-10-24 口径显式排除并记在 `excluded` 里），

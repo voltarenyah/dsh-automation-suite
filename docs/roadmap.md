@@ -187,7 +187,7 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
 | **只有基础能力** | 大量 Openness 能力域没有对应工具 | 能力形态已定（D31）：不拆包、按行由 preset 装配；剩下的是"先做哪些能力" |
 | **软件版本只有 V17** | V16/V18+ 用户不可用 | 族内需要新成员，共享内核形态待定 → **A3** |
 | **文档未按能力逐条覆盖** | 模型不知道什么时候该用哪个工具、结果怎么读 | 现状是"知识库 + 工具 description"，不是覆盖手册的能力文档 |
-| **只有块 / UDT / 标签表** | 硬件组态、在线下载/上传、比较、库、多用户、HMI 均不可用 | v0.2 已补上工程数据、PLC 对象增删改与 F 相关；逐条覆盖见该包 `docs/coverage-matrix.html`（391 条能力条目） |
+| **只有块 / UDT / 标签表 / HMI 只读面** | 硬件组态、在线下载/上传、比较、库、多用户均不可用 | v0.2 已补上工程数据、PLC 对象增删改与 F 相关；经典 HMI 的 L0/L1（盘点/导出/编译/静态校验/交叉检查）随 `./hmi` 行落地（D44），写方向（L2）未开工；逐条覆盖见该包 `docs/coverage-matrix.html`（391 条能力条目） |
 | **v0.2 的 20 个操作尚未实测** | 真实 TIA 行为（归档取回、工程文本 xlsx 往返、软件单元、F 服务）未知 | 执行该包 `docs/VERIFICATION-PLAN.md` 后回填 `verification.md` 与 README §0 |
 | **真实项目里并非所有块都能导出** | ProDiag 语言块、Safety(F-) 块被 TIA 拒绝 | 控制器逐块报告并继续，不中断整批 |
 | **导入目标组要显式指定** | 位于用户组的块覆盖失败 | 需传 `target_group`；"导入后重新导出"要放在编译之后 |
@@ -434,9 +434,14 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
   族内多成员的形态已定 —— 一族多包、插件页 bundle 开关激活、同一时刻只一个、先到先占互斥（**D36**），
   做 V18 时照 [`tia-version-members.md`](tia-version-members.md) 执行；
 - **更多工程对象**：硬件组态、HMI、库、多用户、在线下载/上传与比较（按 D1 的维度分组，由 D31 决定装配）；
-  HMI 这一格已有实测口径：[`research/openness-hmi-v17.md`](research/openness-hmi-v17.md) ——
-  经典 HMI 是「整屏 XML 交换 + 编译」，**没有控件级对象模型、没有下载**；建议按 L0（只读盘点）/ L1（批量导出+编译）
-  / L2（模板生成，整屏粒度）分档，L3（逐控件编辑、下载、Unified）不做；WinCC Unified 在 V17 程序集里不存在；
+  **HMI 的 L0/L1 已实现**（`@automation-suite/tia-openness-v17` 的 `./hmi` 行，决策 **D44**）：
+  `hmi_inventory` / `hmi_screen_detail` / `hmi_export` / `hmi_compile` / `hmi_validate` / `hmi_cross_check`
+  六个只读工具，方案见 [`packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md)，
+  能力事实见 [`research/openness-hmi-v17.md`](research/openness-hmi-v17.md)。经典 HMI 是
+  「整屏 XML 交换 + 编译」，**没有控件级对象模型、没有下载**；L2（受控编辑：属性级 / 结构级 / 模板生成）
+  未开工，启动前提已经固定在
+  [`HMI-L2-PRECONDITIONS.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-L2-PRECONDITIONS.md)。
+  L3（逐控件编辑、下载、Unified）不做；WinCC Unified 在 V17 程序集里不存在；
 - **其它厂商的工程软件**：**当前只规划 Rockwell，其他厂商暂无计划**（D11）；
 - **仿真 / 运行态**：S7-PLCSIM Advanced 的接入评估与方案见 [`simulation-plcsim-advanced.md`](simulation-plcsim-advanced.md)（提案：独立插件 `@automation-suite/plcsim-advanced`；**全链路已跑通**：TIA V17 + PLCSIM V7 TCP/IP，`adopt_open_project` → `download` → RUN → 51 标签 → Bool 读写；**两次一次性人工前置**：工程 PLC 配子网/IP、TIA UI 接受首次证书——证书是**每台新虚拟设备一次**（新实例=新 MAC=新自签名证书），`resume` 同一快照则完全跳过；**后续快速复用**：首次成功后 `snapshot`，下次 `resume` 直接启动（无需 TIA/重下）；启动仿真前先 `simulation_instance(action="snapshots")` 扫描工作区 `<workspace>/.dsh/simulation/` 存档并问用户"用旧快照还是新建"，有存档时 `create` 需 `confirm_new=true` 才放行；存档根按会话工作区推导（0.2.5 前误取宿主进程 cwd）；Softbus 仅 V20 可用（V17 Openness 只枚举 TCP/IP）；**专项仿真项目（一个测试任务一个 TIA 工程）暂缓，原因与重启条件见 [`simulation-workspaces.md`](simulation-workspaces.md) §2；受管工程 + PLCSIM 快照的工作区存储、来源绑定（manifest v2）、stale 提示与 `snapshot_remove` 已落地（**D37**，方案见同文）；专项仿真项目未排期、未改状态**）；
 - **跨项目视角**：把多个项目的工程上下文放在一起比较与复用。

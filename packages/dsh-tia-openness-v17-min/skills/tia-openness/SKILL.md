@@ -5,9 +5,9 @@ description: Troubleshooting index for tia-openness-v17: project data, blocks/ty
 
 # TIA Portal Openness 知识库（路由 skill）
 
-本 skill 只是**索引**。真正的知识是 base directory 下 31 个上游 skill 的逐字副本
-（Siemens AG，仓库 `siemens/tia-portal-ai-extensions`，commit `b5c7041`，MIT —— 见同目录
-`UPSTREAM.json`）。本文件由本仓库维护，其余文件是上游原文，**不要手改**。
+本 skill 只是**索引**。知识本体是 base directory 下 31 个上游 skill 的逐字副本
+（Siemens AG `siemens/tia-portal-ai-extensions` @ `b5c7041`，MIT，见 `UPSTREAM.json`）。
+本文件由本仓库维护，其余文件是上游原文，**不要手改**。
 
 ## 谁说了算（别把两边搞混）
 
@@ -17,14 +17,14 @@ description: Troubleshooting index for tia-openness-v17: project data, blocks/ty
 | TIA Portal Openness 本身的语义（对象模型、事务、异常、性能、线程、License） | base directory 下的 `blocks/SKILL.md`、`engineering-objects/SKILL.md` 等上游文件 |
 
 ⚠️ **版本口径**：上游面向 TIA Portal **V21**（modular assemblies、`.s7dcl`/`.s7res`、LTS 链重启都是 V21
-语义），本插件只做 **V17** 的块级读写。凡上游提到 V21 专有 API 的段落，在 V17 上**不成立**；反过来，
-V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测或本包 `docs/` 为准，并明确说出这是推断。
+语义），本插件只做 **V17**。上游提到 V21 专有 API 的段落在 V17 上**不成立**；V17 的行为也不能从 V21
+文本直接推。判不准时以本机实测或本包 `docs/` 为准，并说明这是推断。
 
 ## 先读这两个
 
-- `openness-overview/SKILL.md` —— 上游自己的总索引（"该用哪个 skill"）。
-- `openness-base/SKILL.md` —— 所有 Openness 开发的共同前提：SDK DLL 用**注册表**定位（不要扫盘）、
-  `TypeIdentifier`、以及"命名空间不是全在 `Siemens.Engineering`"这个高频踩坑点。
+- `openness-overview/SKILL.md` —— 上游总索引（"该用哪个 skill"）。
+- `openness-base/SKILL.md` —— 共同前提：DLL 用**注册表**定位（不要扫盘）、`TypeIdentifier`，
+  以及"命名空间不是全在 `Siemens.Engineering`"这个高频坑。
 
 ## 症状 / 任务 → 该读哪个文件
 
@@ -38,7 +38,7 @@ V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测
 | 打开/关闭/attach 已运行实例、归档、项目生命周期 | `session-and-project/SKILL.md` |
 | 工程语言、工程注释（多语言文本）、工程历史、TIA Portal 设置项 | `engineering-objects/SKILL.md`、`session-and-project/SKILL.md` |
 | 块导出/导入/编译、块口令保护、InstanceDB/GlobalDB 接口成员、交叉引用 | `blocks/SKILL.md` |
-| 要在 TIA 里**打开**程序块编辑器（按名单批量把块显示出来） | 本包 `show_blocks_in_editor`（工具描述即契约）；底层是 `IShowable.ShowInEditor()`，**必须带界面**的 TIA Portal，无界面实例报 `editor_unavailable`，补救是 `close_project` 后 `with_window=true` 重开 |
+| 在 TIA 里**打开**程序块编辑器（按名单批量显示） | 本包 `show_blocks_in_editor`（描述即契约）；底层 `IShowable.ShowInEditor()`，需要**带界面**的 TIA，无界面实例报 `editor_unavailable`，补救是 `close_project` 后 `with_window=true` 重开 |
 | 块/UDT 的指纹（FingerprintProvider）与"变了什么" | `change-detection/SKILL.md` |
 | `PlcSoftware` 下的组层级（BlockGroup/TypeGroup/TagTableGroup/ExternalSourceGroup） | `software-hierarchy/SKILL.md` |
 | 独占访问与事务、属性读写、`GetService` 模式、对象树导航 | `engineering-objects/SKILL.md` |
@@ -58,11 +58,12 @@ V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测
 | V21 的 SIMATIC SD（`.s7dcl`/`.s7res`）导出/导入与按网络插入 | `simatic-sd/SKILL.md`（**V17 不适用，仅作对照**） |
 | SINAMICS 驱动对象/参数/报文/DCC/DriveCliq、PROFIsafe 调试 | `drive-objects/SKILL.md`、`parameters/SKILL.md`、`telegrams/SKILL.md`、`drive-control-charts/SKILL.md`、`networks-and-drivecliq/SKILL.md`、`safety-commissioning/SKILL.md` |
 | 工艺对象（TO，运动控制） | `technology-objects/SKILL.md` |
+| **经典 HMI**（画面/弹窗/滑入/模板、HMI 变量、文本/图形列表、周期、VB 脚本）的盘点、导出、编译、导入前校验、HMI↔PLC 交叉检查 | **走 `/hmi` 行，别用 PLC 工具**：`hmi_inventory`/`hmi_screen_detail`/`hmi_export`/`hmi_compile`/`hmi_validate`/`hmi_cross_check`。无下载、无 Unified、无控件级 API——全是整屏 XML |
 
 > 驱动、安全、在线下载、硬件组态这些上游章节回答的是「**Openness 能不能做**」，
-> 不是「**这个插件能不能做**」：本插件的 39 个工具覆盖工程生命周期与工程数据、PLC 块/类型/标签表/
+> 不是「**这个插件能不能做**」：本插件的 39 个 PLC 侧工具覆盖工程生命周期与工程数据、PLC 块/类型/标签表/
 > 变量/监视表/软件单元、F 相关服务、块编辑器的批量打开（`show_blocks_in_editor`），以及**硬件组态的只读导出**（`export_hardware_config`，
-> 输出一个 CAEX 2.15 的 AML 文件），边界以 `README.md` §10 与 `docs/EXTENDED-SURFACE.md` 为准。
+> 输出一个 CAEX 2.15 的 AML 文件）；另有 6 个经典 HMI 工具在 `/hmi` 行。边界以 `README.md` §10 为准。
 
 ## 项目库 / 库管控块（先读这个）
 
@@ -72,7 +73,7 @@ V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测
   `allow_library_managed_import=true` 重试；先读 `library{type,version,state}`，再让用户在
   “TIA UI check-in/edit/release”和“用户确认的 fork（去库元数据、改名、手工改调用方）”之间选。
 - fork 是单向分叉，不是库更新；Openness 不会自动重写 LAD/SCL 调用点。
-- `source/` 只有 PLC 软件树；只在 `library/` 的块不会进 `source/`，也不会被 ingest。
+- `source/` 只有 PLC 软件树；只在 `library/` 的块不进 `source/`，也不被 ingest。
 
 完整流程、实测损坏证据与模型标准动作见 `tia-openness/PROJECT-LIBRARY.md`。
 
@@ -97,19 +98,18 @@ V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测
 - 交付给用户的报告放工作区根或用户指定位置，**不要埋进 `temp/`**；
 - 同一个问题若反复出现（设备清单、槽位表、网络拓扑），那说明它该做成工具——提出来，别再重复写脚本。
 
-⚠️ 三个必须一起说出去的边界：
+⚠️ 必须一起说出去的边界：
 
-- **被跳过的设备在 `data.notInAml[]` 里已经给了**：名字、`kind`、原因，以及每个节点的
-  `address` / `subnetMask` / `pnDeviceName` / `subnet`——取自工程对象模型，**不是**从 AML 读的。
-  HMI 在 CAx 里没有类模型，它的 IP 只在这里出现；**不要去 AML 里找 HMI，永远找不到**。
+- **被跳过的设备在 `data.notInAml[]` 里**：名字、`kind`、原因，以及每个节点的
+  `address` / `subnetMask` / `pnDeviceName` / `subnet`——取自对象模型，**不是**从 AML 读的。
+  HMI 在 CAx 里没有类模型，它的 IP 只在这里出现；**别去 AML 里找 HMI**。
 - **AML 不是完整清单，但手册清单也不是可靠预测**：手册说 CAx 不导出驱动、除按键面板外的 HMI、
-  多 CPU 站、端口到端口连接、扩展机架连接、模拟量通道输出模式与量程、压缩地址；**实测 18 台设备只跳过了
-  1 台 HMI，17 台全在，含 GSDML 形式的驱动与第三方设备**。所以"丢了什么"看返回值 `logProblems[]`，
-  不要按类别假设。
-- **`allObjectsExported:false` 不等于失败**：文件仍然完整，只是若干对象被跳过。
-- 文件里**没有** MAC、厂商结构化参数、端口到端口物理连线——这三样别承诺。
+  多 CPU 站、端口到端口连接、扩展机架连接、模拟量通道输出模式与量程、压缩地址；**实测 18 台设备只跳过
+  1 台 HMI**。所以"丢了什么"看 `logProblems[]`，不要按类别假设。
+- **`allObjectsExported:false` 不等于失败**：文件完整，只是若干对象被跳过。
+- 文件里**没有** MAC、厂商结构化参数、端口到端口物理连线。
 
-设备/模块的**修改**（`PlugNew`、`ChangeType`、建子网）本插件没有，那时才去读上游那两个 skill。
+设备/模块的**修改**（`PlugNew`、`ChangeType`、建子网）本插件没有，那时读上游那两个 skill。
 
 ## 仿真（PLCSIM Advanced）与 F-CPU
 
@@ -135,7 +135,7 @@ V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测
   同名对象。它**不查块号**——TIA 在导入时自动分配块号，文件名前缀只是排序，**名字才是身份**。
 - 导入时传 `import_blocks(reference="<workspace>@<sha>")` 记出处；提交时
   `project_commit(reference=...)` 会追加 `Reference:` trailer。
-- 跨项目导入的失败几乎都来自语言集与依赖顺序，而不是"路径不允许"。
+- 跨项目导入的失败几乎都来自语言集与依赖顺序。
 
 ## 怎么读
 
@@ -144,5 +144,5 @@ V17 的行为也不能从 V21 文本直接推。判不准时以本机 V17 实测
 2. 文件 4–23 KB，**按需加载**：先只读症状对应的那一个；大文件用 `read` 的 `offset`/`limit` 分段读。
 3. 上游文件之间用相对链接互引（如 `../openness-testing/SKILL.md`），按同一 base 解析；
    frontmatter 的 `metadata.siemens-depends-on` 列出该主题的前置 skill，可顺着读。
-4. 引用上游结论时**标出处**（Siemens AG / `siemens/tia-portal-ai-extensions` / commit `b5c7041`），
-   不要把上游的 V21 结论说成是本插件在 V17 上实测过的结果。
+4. 引用上游结论时**标出处**（Siemens AG / `siemens/tia-portal-ai-extensions` / `b5c7041`），
+   别把上游的 V21 结论说成是 V17 实测结果。

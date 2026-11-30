@@ -318,6 +318,13 @@ dsh --profile dsh-automation-suite --dump-config
 > 只适合比政策层。把 `engineering-context` 与 `version-control` 两个 bundle patch 也加上时为 **2125**
 > （多出的 6 行 = 两个宿主行各 3 行）。**物化 profile 的那条没有重测**，下次 `start-env` 时确认。
 
+> 🔁 **2026-11-30 加入经典 HMI 的 `/hmi` 行后重测**（同宿主 0.2.2-rc.3，全新 `.scratch/dump-home`）：
+> `web` 仍是 **1236**；`web` + 本蓝图 patch 为 **2170**，去掉 `leader-tia-hmi` 那两行后是 **2168**
+> —— 所以**这一版多出的行里只有 2 行是 HMI 行**，其余 48–49 行的来源没有逐行核对（同一条命令在
+> 2026-11-25 记的是 2119）。按上一条的教训：**别拿 2170 去减 2119**，这两个数来自不同日期的不同
+> 工作树；要判断"某个插件行还在不在"，用 `--dump-config | Select-String '<行 id>'`。
+> 已验证 `leader-tia-hmi` 出现在 `preset-leader` 里、`preset-expert` 里没有。
+
 装 tarball 的验收链路：
 
 ```powershell
