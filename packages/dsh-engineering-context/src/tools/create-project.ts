@@ -47,6 +47,7 @@ import {
 import {
   evidencePathForDevice,
   handoffIgnoreRule,
+  hardwareLogIgnoreRule,
   knowledgeIgnoreRule,
   KNOWLEDGE_DIR_NAME,
   manifestPathForDevice,
@@ -399,6 +400,10 @@ function ignoreRules(config: PluginConfig): IgnoreRuleSpec[] {
     {
       rule: sourceIndexIgnoreRule(config),
       purpose: 'Source index: records this machine\'s absolute paths, a local hint rather than project identity.',
+    },
+    {
+      rule: hardwareLogIgnoreRule(),
+      purpose: 'Hardware export log: TIA console output beside the AML, changes on every export, not configuration.',
     },
   ]
 }

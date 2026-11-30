@@ -47,6 +47,19 @@
 ├── knowledge/                                ← **知识图谱库**（二进制；`*.db*` 不进 git，见 §6）
 │   └── <device>/<device>_knowledge.db         ← 图谱插件从上面那棵树做的**全量重建**（D25 / 发行版 D20）
 │
+├── hmi/                                      ← **经典 HMI 导出树**（文本，进 git；独立提交，见 §6.3）
+│   ├── _manifest.json                        ← 每个目标的 bytes / sha256 / verified / screenNumber
+│   ├── faceplate_types.json                  ← hmi_validate 的 faceplate_types 检查要它
+│   ├── screens/<用户组路径>/<屏名>.xml        ← 屏、弹窗、滑入、模板各占一族（popups/ slideins/ templates/）
+│   ├── popups/  slideins/  templates/
+│   ├── tag_tables/<表名>.xml
+│   ├── text_lists/  graphic_lists/  cycles/  scripts/
+│
+├── hardware/                                 ← **硬件组态导出**（`*.aml` 与人工笔记进 git；`*.log` 不进，见 §6.3）
+│   ├── globalHardware.aml                    ← 硬件组态的唯一文本快照（`hardware_inventory` 的默认落点）
+│   ├── globalHardware.log                    ← TIA 自己的控制台输出：每次导出都变，进 git 只是噪声
+│   └── *.md / *.py / *.txt                   ← 人写的分析与脚本，与 aml 同一个变更集
+│
 ├── handoff/                                  ← **交接包**（可见；不进 git，见 §6 / §8 / D30）
 │   └── <handoffId>/
 │       ├── <project>_<yyyyMMdd-HHmm>.zap17   ← 真正发给对方的 TIA 归档
@@ -263,11 +276,12 @@ assertInsideWith(config, workspaceRoot, candidate):
 | `source/**`（源文件树 + `_evidence.json` + `_manifest.json`） | **`tia/**`（整个目录）** | 工程是二进制，只在 TIA 里改；文本产物与账本才是可读、可 diff、可审阅的东西 |
 | `<workspace>/.gitignore` | **`knowledge/**/*.db*`（图谱库及其 SQLite 旁挂文件）** | 图谱库是 `source/` 的**全量重建派生品**、二进制且很大，重新导出即可再生 |
 | 每次 `project_sync` 的**一次提交**（路径限定 `source/<device>`） | **`.dsh/local/**`（锁 + STAGE）** | 临时状态：锁是进程间互斥，STAGE 是差异暂存；都不该出现在历史里 |
-| | **`handoff/**`（`.zap17` + 记录）** | 交付物是给对方带走的二进制；出处由 zip 内的 marker + git 提交保证，不靠这个目录 |
-| | **`source/_dsh-engineering-context.json`** | 本机提示：记录 `savedAs`、取回归档、设备目录等**绝对路径**，且 `handoff_import` 会重写它；工程归属可由 `source/<device>/_evidence.json` 与目录结构重建 |
+| **`hmi/**`（屏/弹窗/滑入/模板/变量表/文本表/图形表/周期/脚本 + `_manifest.json` + `faceplate_types.json`）** | **`handoff/**`（`.zap17` + 记录）** | 交付物是给对方带走的二进制；出处由 zip 内的 marker + git 提交保证，不靠这个目录 |
+| **`hardware/globalHardware.aml` 与同目录的人工笔记** | **`source/_dsh-engineering-context.json`** | 本机提示：记录 `savedAs`、取回归档、设备目录等**绝对路径**，且 `handoff_import` 会重写它；工程归属可由 `source/<device>/_evidence.json` 与目录结构重建 |
+| | **`hardware/*.log`** | TIA 自己的控制台输出：每次导出都变，对"组态改了什么"一个字都不说 |
 | | `**/*.ap17` | 工程文件本身 |
 
-**`.gitignore` 由本插件维护，但只追加**（`create_engineering_project` 写四条；`handoff_export` 对旧 workspace 补 `handoff/`。缺文件时创建并带注释头）：
+**`.gitignore` 由本插件维护，但只追加**（`create_engineering_project` 写六条；`handoff_export` 对旧 workspace 补 `handoff/`。缺文件时创建并带注释头）：
 
 ```gitignore
 # Written by @automation-suite/engineering-context (create_engineering_project).
@@ -283,11 +297,14 @@ assertInsideWith(config, workspaceRoot, candidate):
 # handoff_export appends that line on the first export.
 # source/_dsh-engineering-context.json is a local hint: it records this machine's
 # absolute paths, so it is rebuilt instead of versioned.
+# hardware/*.log is TIA's own export log: it changes on every export and says nothing
+# about the configuration, while the .aml beside it is versioned.
 tia/
 knowledge/**/*.db*
 .dsh/local/
 handoff/
 source/_dsh-engineering-context.json
+hardware/*.log
 ```
 
 自我约束：
@@ -305,6 +322,26 @@ source/_dsh-engineering-context.json
   与 `source/` 有同样的入库理由；
 - **`project_sync` 会提交，但只提交一个 device 目录**：`git add -- source/<device>` +
   `git commit -- source/<device>` 使用同一个 pathspec，所以 workspace 里其他被暂存的内容不会搭车；
+
+### 6.3 `hmi/` 与 `hardware/`：独立提交，但不是"版本"
+
+这两棵树与 `source/` 一样值得版本管理（它们是**文本**，一条屏的改动、一次硬件组态的调整都该能
+diff 出来），但它们**没有账本**：没有 `_evidence.json`，本插件也就无法说"这次提交对应哪个 PLC
+状态"。所以：
+
+- **一次 `project_commit` 只提交一个 `scope`**：`source`（默认）/ `hmi` / `hardware`。三者路径集互不
+  重叠，`git add` 与 `git commit` 用同一个 pathspec，所以一次调用绝不会把另一棵树搭进去；
+- **`hmi` / `hardware` 的提交不带 `Tia-*` trailer**：那三行描述的是 PLC 的账本状态，而这两棵树没有账本；
+  写上会让 `project_version_reindex`（按 `source/<device>/_evidence.json` 逐 commit 回放）为每次导出
+  插出一条 0 变更的伪版本行；
+- **它们不进版本库**（`versions.db`）：版本库索引的是"哪个对象变了"，而一次导出不改任何对象；
+- `hmi/` 由 `hmi_export` 的默认 `output_dir` 落到 `<workspace>/hmi`，`hardware/` 由
+  `hardware_inventory` 的默认落点 `<workspace>/hardware` —— 目录名写在代码里，不做配置，否则两个插件
+  会对"树在哪"各说一套，读取方只会静默看不到；
+- 不存在的目录是 `artifact_not_found`，附带"先跑那条导出命令"的下一步，而不是替你建一个空目录；
+- **多提交一次也好过混着提交**：源码改动与一次顺手做的导出在同一轮里出现是常态，混进一个 commit
+  之后既不能按树回退，也不能回答"这次程序改动是什么"。
+
 - **从不 `init`、从不 `push`、从不 `reset`/`--force`/改历史**：仓库不存在时
   `repository_not_found` 并让用户自己 `git init`（D13）。提交信息带四个 trailer：
   `Tia-Op: sync` / `Tia-Checksum` / `Tia-State` / `Tia-Manifest: rebuilt|updated`，
@@ -356,9 +393,13 @@ source/_dsh-engineering-context.json
 | `source/<device>/_evidence.json` | 接口插件的 `SyncScan`（本插件只提交） | ✅ | 可以，但下一次同步会退化成全量导出 |
 | `source/<device>/_manifest.json` | 同一次 `SyncScan`（增量合并） | ✅ | 可以（同上：强制一次全量导出，不会误删文件） |
 | `knowledge/<device>/<device>_knowledge.db`（及其 `-wal` / `-shm` / `-journal` 旁挂文件） | 图谱插件（经 `knowledgeGraph.ingestDevice`，本插件只触发） | ❌（`*.db*`） | 可以（全量重建即可，大工程分钟级） |
+| `<workspace>/hmi/**` | 接口插件的 `hmi_export`（默认落点；`hmi_screen_detail` 只写它自己的 `output_dir`） | ✅ | 可以（重新导出即可；导出后**由用户决定**是否提交） |
+| `<workspace>/hardware/globalHardware.aml` | 接口插件的 `hardware_inventory`（默认落点） | ✅ | 可以（重新导出即可） |
+| `<workspace>/hardware/*.log` | 同一次 `hardware_inventory`（TIA 的控制台输出） | ❌（`hardware/*.log`） | 可以（下一次导出会重写） |
+| `<workspace>/hardware/*.md`、`*.py`、`*.txt` | **人**（分析与脚本） | ✅ | 不要随手删：那是唯一不带导出时间戳的产物 |
 | `<workspace>/.dsh/local/lock.json` | `project_sync` / `project_status` 读、`project_sync` 写（TTL 15 min） | ❌（`.dsh/local/`） | 可以（进程真的不在了就删） |
 | `<workspace>/.dsh/local/stage/<id>/` | 接口插件的 `SyncScan` 写，`project_sync` 提升后删除 | ❌（`.dsh/local/`） | 可以（只是暂存） |
-| `<workspace>/.gitignore` | `create_engineering_project`（四条规则：`tia/`、`knowledge/**/*.db*`、`.dsh/`、`handoff/`）+ `handoff_export`（旧 workspace 补 `handoff/`） | ✅ | 可以（下次调用会重建缺的行） |
+| `<workspace>/.gitignore` | `create_engineering_project`（六条规则：`tia/`、`knowledge/**/*.db*`、`.dsh/`、`handoff/`、`source/_dsh-engineering-context.json`、`hardware/*.log`）+ `handoff_export`（旧 workspace 补 `handoff/`） | ✅ | 可以（下次调用会重建缺的行） |
 | `<workspace>/handoff/<id>/*.zap17` | 调用方经 `archive_project`（TIA）写出 | ❌（`handoff/`） | 可以（发出去后由用户决定） |
 | `<workspace>/handoff/<id>/{handoff.json,HANDOFF.txt,marker.json}` | `handoff_export` / `handoff_import` | ❌（`handoff/`） | 可以（丢的是本机记录，zip 里的 marker 仍在） |
 | `<workspace>/.dsh/local/handoff-backups/<id>/previous-tia/` | `handoff_import` 移动旧工程 | ❌（`.dsh/local/`） | **不要自动删**：它是导入失败/回滚的唯一副本 |

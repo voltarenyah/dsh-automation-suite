@@ -300,3 +300,25 @@ export function handoffDirectoryPath(config: PluginConfig, workspaceRoot: string
 export function handoffIgnoreRule(config: PluginConfig): string {
   return `${config.handoffDirName}/`
 }
+
+/**
+ * Directory holding the hardware configuration export, relative to the workspace.
+ *
+ * Not configurable, and deliberately so: `@automation-suite/tia-openness-v17`
+ * resolves `export_hardware_config`'s default here (`HARDWARE_DIR_NAME` in its
+ * `src/tools.ts`). A configurable spelling would let the two plugins disagree
+ * about where the AML is, and the readers would silently see nothing.
+ */
+export const HARDWARE_DIR_NAME = 'hardware'
+
+/**
+ * The `.gitignore` line that keeps the hardware export **log** out of git.
+ *
+ * The AML itself is versioned: it is the only textual snapshot of the hardware
+ * configuration, so a change to a module or an address is worth a diff. The log
+ * beside it is TIA's own console output — it changes on every export, says
+ * nothing about the configuration, and would turn each export into noise.
+ */
+export function hardwareLogIgnoreRule(): string {
+  return `${HARDWARE_DIR_NAME}/*.log`
+}

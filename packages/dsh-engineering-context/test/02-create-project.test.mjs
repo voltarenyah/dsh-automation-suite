@@ -951,9 +951,10 @@ test('an existing source tree is announced rather than silently skipped', async 
 })
 
 test('the ignore rules are created, appended or left alone — the file is never rewritten', async (t) => {
-  // Missing file: created with all five rules (the project TIA owns, the
+  // Missing file: created with all six rules (the project TIA owns, the
   // databases the graph plugin derives from the source tree, local state, the
-  // handoff packages directory, and the machine-local source index).
+  // handoff packages directory, the machine-local source index, and the hardware
+  // export log whose AML is versioned beside it).
   const fresh = await tempWorkspace(t)
   const freshOutcome = assertEnvelope(await executeTool(setup().tool, { dry_run: false }, fakeExec(fresh)))
   const created = await readFile(join(fresh, '.gitignore'), 'utf8')
@@ -962,6 +963,7 @@ test('the ignore rules are created, appended or left alone — the file is never
   assert.match(created, /^\.dsh\/$/mu)
   assert.match(created, /^handoff\/$/mu)
   assert.match(created, /^source\/_dsh-engineering-context\.json$/mu)
+  assert.match(created, /^hardware\/\*\.log$/mu)
   assert.equal(freshOutcome.data.ignore.action, 'created')
   assert.deepEqual(freshOutcome.data.ignore.added, [
     'tia/',
@@ -969,6 +971,7 @@ test('the ignore rules are created, appended or left alone — the file is never
     '.dsh/',
     'handoff/',
     'source/_dsh-engineering-context.json',
+    'hardware/*.log',
   ])
   assert.deepEqual(freshOutcome.data.ignore.rules, [
     { rule: 'tia/', present: false },
@@ -976,9 +979,10 @@ test('the ignore rules are created, appended or left alone — the file is never
     { rule: '.dsh/', present: false },
     { rule: 'handoff/', present: false },
     { rule: 'source/_dsh-engineering-context.json', present: false },
+    { rule: 'hardware/*.log', present: false },
   ])
 
-  // Existing file without the rules: the user's lines survive, all five rules are appended.
+  // Existing file without the rules: the user's lines survive, all six rules are appended.
   const existing = await tempWorkspace(t)
   await makeFile(join(existing, '.gitignore'), 'node_modules/\n*.log\n')
   const appendedOutcome = assertEnvelope(await executeTool(setup().tool, { dry_run: false }, fakeExec(existing)))
@@ -990,6 +994,7 @@ test('the ignore rules are created, appended or left alone — the file is never
   assert.match(appended, /^\.dsh\/$/mu)
   assert.match(appended, /^handoff\/$/mu)
   assert.match(appended, /^source\/_dsh-engineering-context\.json$/mu)
+  assert.match(appended, /^hardware\/\*\.log$/mu)
   assert.equal(appendedOutcome.data.ignore.action, 'appended')
 
   // Running twice must not append any rule twice, and the second run reports
@@ -1001,6 +1006,7 @@ test('the ignore rules are created, appended or left alone — the file is never
   assert.equal(twice.match(/^\.dsh\/$/gmu).length, 1)
   assert.equal(twice.match(/^handoff\/$/gmu).length, 1)
   assert.equal(twice.match(/^source\/_dsh-engineering-context\.json$/gmu).length, 1)
+  assert.equal(twice.match(/^hardware\/\*\.log$/gmu).length, 1)
   assert.equal(twiceOutcome.data.ignore.action, 'unchanged')
   assert.deepEqual(twiceOutcome.data.ignore.added, [])
 
@@ -1016,11 +1022,13 @@ test('the ignore rules are created, appended or left alone — the file is never
   assert.match(repaired, /^\.dsh\/$/mu)
   assert.match(repaired, /^handoff\/$/mu)
   assert.match(repaired, /^source\/_dsh-engineering-context\.json$/mu)
+  assert.match(repaired, /^hardware\/\*\.log$/mu)
   assert.deepEqual(halfOutcome.data.ignore.added, [
     'knowledge/**/*.db*',
     '.dsh/',
     'handoff/',
     'source/_dsh-engineering-context.json',
+    'hardware/*.log',
   ])
 
   // A workspace that already ignores the database without its SQLite side files
@@ -1035,6 +1043,7 @@ test('the ignore rules are created, appended or left alone — the file is never
     '.dsh/',
     'handoff/',
     'source/_dsh-engineering-context.json',
+    'hardware/*.log',
   ])
 })
 
