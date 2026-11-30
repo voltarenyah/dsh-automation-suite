@@ -1,0 +1,3 @@
+# Build output of the one-off Openness HMI probe. Not shipped, not built by pnpm.
+bin/
+obj/

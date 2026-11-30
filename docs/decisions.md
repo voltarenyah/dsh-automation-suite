@@ -1706,3 +1706,48 @@ persona 规则先调 `kb_recall`（anchors=`block:PEI_1/FB/051_SingleServoContro
 
 **重审条件**：多会话频繁写 `kb/` 时重议文件认领（Q7）；宿主提供每轮前注入扩展点时评估自动注入；
 P3 落包时把 `kb.mjs` 的校验逻辑搬进包（脚本保留为无需构建的验收口）。
+
+---
+
+## D44 · HMI 能力并入 V17 接口插件，按 L0/L1/L2 三档推进；L2 只留接口 ✅
+
+**背景**：调研（[`research/openness-hmi-v17.md`](research/openness-hmi-v17.md)）确认 Openness V17 对经典 HMI
+只有"整屏 XML 交换 + 编译"，没有控件级对象模型、没有下载、没有 Unified。用户 2026-11-30 定下范围：
+**只做 V17 经典 HMI；不做 WinCC Unified；不做多用户项目；面板实例（faceplate）按第一等公民对待。**
+
+**决定**：
+
+1. **不新建插件。** HMI 是 `@automation-suite/tia-openness-v17` 的**第三个能力组**（前两个是 PLC 基础、
+   在线/硬件），加一个 `./hmi` 工具行即可。四条理由见调研报告 §11.1，核心是**能力边界在控制器**：
+   一个宿主进程只允许一个控制器/一个 TIA 会话（D2 硬约束 1、D31），而控制器白名单只能由一个包拥有。
+2. **`./hmi` 是独立行，由 preset 装配**（D23/D31 的既有机制，不引入新机制）。不声明该行的 preset
+   看不到任何 HMI 工具，于是"PLC only"会话天然成立。
+3. **能力分三档**：
+   - **L0 只读盘点**：`hmi_inventory`（元数据）+ `hmi_screen_detail`（指定屏的 XML 视图）。零写入。
+   - **L1 批量导出 + 校验**：`hmi_export` / `hmi_compile` / `hmi_validate` / `hmi_cross_check`。
+   - **L2 受控编辑**（另立项）：属性级 / 结构级 / 模板生成三层，共用同一条
+     "导出 → XML 手术 → 导入前静态校验 → Import(Override) → 语义回读"管线。
+4. **本轮只做 L0 + L1，L2 只留接口与前提**。方案与切分见
+   [`packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md)。
+5. **对外能力声明的基线**是调研报告 §5「明确不能实现什么」：不下载、不改控件类型、不支持 Unified、
+   不支持 RT Professional、XML 格式版本绑定。工具描述与 README 都按这个口径写。
+
+**后果**：
+
+- 覆盖矩阵仍是**一份**，HMI 两章（§5.10 = 15 条 + §6.3 = 34 条，共 49 条叶子）逐条更新状态；
+  `matrix:check` 会强制同步。
+- HMI 工具**不进** `src/tools.ts`（它已 193 KB），进 `src/hmi/tools.ts`，符合 D31 第 4 条。
+- 新增能力的固定动作照旧：控制器新操作（TS/C# 双白名单 + 矩阵同步）+ `./hmi` 行 + preset 声明 + 文档。
+- **不为 HMI 扩 `engineeringAccess` 的通用透传**。下游要 HMI 数据就加**具名方法**
+  （如 `readHmiInventory`），不把控制器白名单暴露成公共 API。
+
+**未决（不阻塞 L0/L1）**：
+
+- **面板类型资产能否经项目库搬运**：`library` 模式实测未跑通（白名单问题），
+  用户判断"项目库里的块只能只读、不能改，faceplate 应该同理"是**合理推断但无实证**。
+  这是 L2 的启动前提，不是 L0/L1 的。
+- 派生属性配对表（`Line.Height←端点`、`IOField.FieldLength←FormatPattern`…）只能实测积累，
+  没有官方来源；L1 先建表并标明"未穷举"。
+
+**重审条件**：HMI 能力要独立发版、出现第三方独立维护的 HMI 能力、或需要"装=知情同意"的物理隔离
+（后者要同时拆 C# 控制器，等于两个 Openness 客户端，与"一个 TIA 会话"直接冲突）。三条都来自 D31 原话。

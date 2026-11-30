@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>probe</AssemblyName>
+    <RootNamespace>HmiProbe</RootNamespace>
+    <LangVersion>7.3</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <TiaPortalMajorVersion Condition="'$(TiaPortalMajorVersion)' == ''">17</TiaPortalMajorVersion>
+    <OpennessReferencePackageVersion Condition="'$(OpennessReferencePackageVersion)' == ''">17.0.1685432625</OpennessReferencePackageVersion>
+    <OpennessResolverPackageVersion Condition="'$(OpennessResolverPackageVersion)' == ''">1.1.1725480302</OpennessResolverPackageVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Siemens.Collaboration.Net.TiaPortal.Packages.Openness" Version="$(OpennessReferencePackageVersion)" />
+    <PackageReference Include="Siemens.Collaboration.Net.TiaPortal.Openness.Resolver" Version="$(OpennessResolverPackageVersion)" />
+    <PackageReference Include="Siemens.Collaboration.Net.OperatingSystem.Windows" Version="3.0.1725521661" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+</Project>
