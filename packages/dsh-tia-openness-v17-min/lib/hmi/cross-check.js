@@ -1158,8 +1158,9 @@ export async function runHmiCrossCheck(request) {
     const operation = 'HmiCrossCheck';
     const started = Date.now();
     if (typeof request.hmiSourceDir !== 'string' || request.hmiSourceDir.trim().length === 0) {
-        return localFailure(operation, 'invalid_params', "'hmi_source_dir' is required.", {
-            hint: 'Pass the output_dir a previous hmi_export wrote (the directory holding _manifest.json and tag_tables/).',
+        return localFailure(operation, 'invalid_params', "'hmi_source_dir' could not be resolved.", {
+            hint: 'The tool defaults it to <workspace>/hmi, which needs a session working directory. Either open a workspace ' +
+                'or pass the output_dir a previous hmi_export wrote (the directory holding _manifest.json and tag_tables/).',
         });
     }
     const given = request.hmiSourceDir.trim();

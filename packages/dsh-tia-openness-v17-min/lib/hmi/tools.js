@@ -27,7 +27,7 @@
 import { defineTool } from '@deepseek-ai/dsh-tools';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import { join, isAbsolute, dirname, extname } from 'node:path';
-import { changesOf, diagnosticsOf } from '../protocol.js';
+import { changesOf, diagnosticsOf, localFailure } from '../protocol.js';
 import { runHmiCrossCheck } from './cross-check.js';
 import { renderHmiInventory } from './inventory-render.js';
 import { mergeScreenDetails } from './screen-detail.js';
@@ -427,6 +427,36 @@ function hmiSessionCwd(exec) {
     return typeof cwd === 'string' && cwd.trim().length > 0 ? cwd.trim() : undefined;
 }
 /**
+ * The classic-HMI export tree of a workspace.
+ *
+ * `hmi/` is a first-class workspace directory, beside `source/`: its tree is
+ * versioned (see `project_commit({scope: 'hmi'})`) and `hmi_cross_check` finds it
+ * without being told. It is **not** a scratch location — `temp/` is the wrong
+ * place for the only textual snapshot of 147 screens.
+ */
+export const HMI_DIR_NAME = 'hmi';
+/**
+ * The directory an HMI export writes into, when the caller did not name one.
+ *
+ * A relative `output_dir` resolves against the session workspace, never against
+ * the controller's own process directory; an omitted one defaults to
+ * `<workspace>/hmi`, the versioned tree.
+ *
+ * @param explicit - the caller's `output_dir`, when it passed one.
+ * @param exec - the per-call execution context, for the workspace root.
+ * @returns the absolute directory, or `null` when neither is available.
+ */
+function hmiDirectory(explicit, exec) {
+    const workspace = hmiSessionCwd(exec);
+    if (typeof explicit === 'string' && explicit.trim().length > 0) {
+        const value = explicit.trim();
+        if (isAbsolute(value))
+            return value;
+        return workspace === undefined ? null : join(workspace, value);
+    }
+    return workspace === undefined ? null : join(workspace, HMI_DIR_NAME);
+}
+/**
  * The classic-HMI tools, one per controller operation.
  *
  * @returns the registered tool names, in registration order.
@@ -573,11 +603,16 @@ export function registerHmiTools(ctx, dependencies) {
             'target records bytes, sha256, a read-back `verified` flag, and — for screens — `screenNumber` and ' +
             '`faceplateInstanceCount`; the sum of the latter is how you assert that no faceplate was dropped (336 on the ' +
             'reference project). A second run into the same directory reports `skipped` instead of failing. ' +
-            '`faceplate_types.json` is written alongside for hmi_validate. dry_run defaults to true and exports nothing; ' +
-            'pass dry_run=false to write the files.',
+            '`faceplate_types.json` is written alongside for hmi_validate. The default output_dir is `<workspace>/hmi`, the ' +
+            'versioned tree (commit it with project_commit({scope: \'hmi\'})); use a scratch directory only for throwaway ' +
+            'experiments. dry_run defaults to true and exports nothing; pass dry_run=false to write the files.',
         parameters: {
             device_name: { type: 'string', description: 'HMI device name; omit for every HMI device (one call per device).' },
-            output_dir: { type: 'string', description: 'Export root. Required; a relative path resolves against the workspace.' },
+            output_dir: {
+                type: 'string',
+                description: 'Export root. Optional: defaults to `<workspace>/hmi`, the versioned tree. A relative path resolves against ' +
+                    'the workspace.',
+            },
             categories: {
                 type: 'array',
                 items: {
@@ -613,8 +648,19 @@ export function registerHmiTools(ctx, dependencies) {
             render: (_args, value) => [{ type: 'text', text: renderHmiValue(value, verbose) }],
         },
         async execute(args, exec) {
+            // The default tree is the versioned `<workspace>/hmi`, not a scratch directory;
+            // a relative `output_dir` belongs to the workspace, not to the controller's
+            // process directory. Both are resolved here and sent absolute.
+            const outputDir = hmiDirectory(args.output_dir, exec);
+            if (outputDir === null) {
+                // No workspace and no explicit directory: the tree has nowhere to go, and
+                // guessing the controller's process directory would scatter XML outside the
+                // project. Refused as data, with the one argument that fixes it.
+                return asJsonOutcome(localFailure('HmiExport', 'workspace_unavailable', 'This session has no working directory, so the default hmi/ tree cannot be resolved. ' +
+                    'Pass an absolute output_dir.', { parameter: 'output_dir' }));
+            }
             const params = {
-                output_dir: args.output_dir,
+                output_dir: outputDir,
                 categories: args.categories ?? ['screens', 'popups', 'slideins', 'templates', 'tag_tables', 'text_lists', 'graphic_lists', 'cycles', 'scripts'],
                 screen_kinds: args.screen_kinds ?? ['screens', 'popups', 'slideins', 'templates'],
                 write_manifest: args.write_manifest ?? true,
@@ -708,7 +754,10 @@ export function registerHmiTools(ctx, dependencies) {
             'API and are derived from the tag XML instead. Implemented locally in TypeScript (the controller operation of ' +
             'the same name stays a placeholder): pure file reading, so it runs in a session with no controller at all.',
         parameters: {
-            hmi_source_dir: { type: 'string', description: 'The directory hmi_export wrote (the one holding `_manifest.json`). Required.' },
+            hmi_source_dir: {
+                type: 'string',
+                description: 'The directory hmi_export wrote (the one holding `_manifest.json`). Optional: defaults to `<workspace>/hmi`.',
+            },
             device_name: { type: 'string', description: 'HMI device, when the export root holds more than one.' },
             plc_device_name: {
                 type: 'string',
@@ -729,8 +778,11 @@ export function registerHmiTools(ctx, dependencies) {
             // Static, local implementation (src/hmi/cross-check.ts): the whole check is XML
             // reading, so it must work without a controller and without TIA. The controller
             // operation `HmiCrossCheck` stays a `not_implemented` placeholder on purpose.
+            // The default tree is the versioned `<workspace>/hmi`, so the call needs no
+            // directory argument at all in a normal workspace.
+            const hmiSourceDir = args.hmi_source_dir ?? hmiDirectory(undefined, exec) ?? undefined;
             return asJsonOutcome(await runHmiCrossCheck({
-                hmiSourceDir: args.hmi_source_dir,
+                hmiSourceDir,
                 workspace: exec.agent?.session?.header?.cwd,
                 ...(args.device_name === undefined ? {} : { deviceName: args.device_name }),
                 ...(args.plc_device_name === undefined ? {} : { plcDeviceName: args.plc_device_name }),
