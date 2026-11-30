@@ -480,13 +480,13 @@ namespace TiaOpennessV17Min.Controller
                     return result;
                 }
                 result.Add("documentRoot", root.Name.LocalName);
-                XElement content = root;
-                foreach (XElement child in root.Elements())
-                {
-                    content = child;
-                    break;
-                }
-                result.Add("rootObject", content.Name.LocalName);
+                // A TIA XML export is <Document><Engineering/><DocumentInfo/><the object/>: the
+                // first child is the version marker, not the exported object. Measured on a real
+                // export 2026-11-30 — taking the first child recorded "Engineering" as the root
+                // object of all 406 files, which is exactly the false "verified" a read-back must
+                // not produce.
+                string objectName = HmiRootObjectOf(document);
+                result.AddIfPresent("rootObject", objectName);
                 result.Add("verified", true);
                 if (skipped) result.Add("skipped", true);
                 return result;

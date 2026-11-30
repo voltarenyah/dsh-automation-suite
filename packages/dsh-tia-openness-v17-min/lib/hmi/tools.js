@@ -125,8 +125,17 @@ function asJsonOutcome(outcome) {
  * and the validator can never drift apart.
  */
 const HMI_VALIDATE_CHECKS = [...HMI_RULES];
-/** Bound on files one `hmi_validate` call reads, so a directory cannot mean "the disk". */
-const MAX_HMI_VALIDATE_FILES = 400;
+/**
+ * Bound on files one `hmi_validate` call reads, so a directory cannot mean "the disk".
+ *
+ * 2000, not 400: a full classic-HMI export of the reference project is **406** files
+ * (147 screens + 114 pop-ups + 4 slide-ins + 3 templates + 13 tag tables + 86 text lists +
+ * 2 graphic lists + 19 cycles + 18 scripts), so a lower bound silently dropped six files
+ * of a perfectly normal tree — measured 2026-11-30. Reaching the bound is now a **failure**
+ * (see `collectHmiXmlFiles`), never a quiet partial pass: a pre-import gate that checked
+ * 95% of a tree and said "no problem found" is worse than no gate.
+ */
+const MAX_HMI_VALIDATE_FILES = 2000;
 /** Reported problems per call; `totalProblems` stays the real count. */
 const MAX_HMI_VALIDATE_PROBLEMS = 200;
 /** A caller path resolved against the session working directory when it is relative. */
@@ -144,9 +153,17 @@ function hmiResolvePath(root, path) {
  */
 async function collectHmiXmlFiles(paths, root) {
     const found = [];
+    let truncated = false;
     const visit = async (path, depth) => {
-        if (found.length >= MAX_HMI_VALIDATE_FILES || depth > 32)
+        if (truncated || depth > 32)
             return;
+        if (found.length >= MAX_HMI_VALIDATE_FILES) {
+            // Hitting the bound is reported, never absorbed: a gate that silently checked part of
+            // a tree and said "no problem found" is worse than no gate (2026-11-30, 406-file export
+            // against a 400-file cap).
+            truncated = true;
+            return;
+        }
         let info;
         try {
             info = await stat(path);
@@ -170,8 +187,11 @@ async function collectHmiXmlFiles(paths, root) {
         }
         entries.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
         for (const entry of entries) {
-            if (found.length >= MAX_HMI_VALIDATE_FILES)
+            if (found.length >= MAX_HMI_VALIDATE_FILES) {
+                // Same rule inside one directory: stop by reporting, not by going quiet.
+                truncated = true;
                 return;
+            }
             const child = join(path, entry.name);
             if (entry.isDirectory())
                 await visit(child, depth + 1);
@@ -181,7 +201,7 @@ async function collectHmiXmlFiles(paths, root) {
     };
     for (const path of paths)
         await visit(hmiResolvePath(root, path), 0);
-    return found;
+    return { files: found, truncated };
 }
 /** Reads `{ schemaVersion, types: [] }` (a bare array is accepted too) written by `hmi_export`. */
 function parseFaceplateTypes(body, file) {
@@ -245,10 +265,17 @@ async function validateHmiLocally(paths, checks, faceplateTypesFile, maxProblems
     if (requested.length === 0) {
         return localValidateFailure('hmi_validate_no_checks', `None of the requested checks is known. Allowed: ${HMI_RULES.join(', ')}.`, { checks: [...checks] }, started);
     }
-    const files = await collectHmiXmlFiles(paths, root);
+    const { files, truncated: filesTruncated } = await collectHmiXmlFiles(paths, root);
     if (files.length === 0) {
         return localValidateFailure('hmi_validate_no_files', `No .xml file was found under ${paths.map((path) => `"${path}"`).join(', ')}. hmi_validate reads exported ` +
             'Simatic ML XML, so point it at the files or the directory hmi_export wrote.', { files: [...paths] }, started);
+    }
+    if (filesTruncated) {
+        // Refuse rather than check part of a tree: whoever calls this is about to import.
+        return localValidateFailure('hmi_validate_too_many_files', `The files list expands to more than ${MAX_HMI_VALIDATE_FILES} XML files, so only the first ` +
+            `${MAX_HMI_VALIDATE_FILES} would have been read. Validating a part of a tree and reporting "no problem ` +
+            'found" would be a false pass, so nothing was validated. Narrow `files` (one family or one folder at a ' +
+            'time), or raise the bound in src/hmi/tools.ts if the corpus really is that large.', { files: [...paths], limit: MAX_HMI_VALIDATE_FILES }, started);
     }
     const read = [];
     const unreadable = [];

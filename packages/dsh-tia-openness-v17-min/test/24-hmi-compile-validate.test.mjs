@@ -475,21 +475,43 @@ test('the tool documents every parameter it accepts', async (t) => {
   assert.match(definition.description, /SKIPPED/)
 })
 
-test('a directory is bounded at 400 files, so one call cannot walk a disk', async (t) => {
-  // "Bounds are mandatory" (BRIEF §3.4): a tool that reads a caller-supplied directory
-  // must not be able to turn one call into an unbounded walk.
+test('a directory beyond the documented cap is refused, never partially checked', async (t) => {
+  // "Bounds are mandatory" (BRIEF §3.4): a tool that reads a caller-supplied directory must
+  // not walk a whole disk. The first version capped at 400 and reported success on the first
+  // 400 files — which a real 406-file export (2026-11-30) turned into "no problem found"
+  // while six files went unread. A pre-import gate must never pass on a partial tree.
   const dir = await mkdtemp(join(tmpdir(), 'hmi-validate-cap-'))
   t.after(async () => {
     await rm(dir, { recursive: true, force: true })
   })
   const sample = await readFile(join(FIXTURES, 'good', 'tag-table.xml'), 'utf8')
-  for (let index = 0; index < 405; index += 1) {
+  for (let index = 0; index < 2005; index += 1) {
+    await writeFile(join(dir, `table-${String(index).padStart(4, '0')}.xml`), sample, 'utf8')
+  }
+  const { byName } = await harness(t)
+  const value = await byName['hmi_validate'].execute({ files: [dir], checks: ['root_object'] }, {})
+  assert.equal(value.ok, false, 'a partial walk is a failure, not a pass')
+  assert.equal(value.error?.code, 'hmi_validate_too_many_files')
+  assert.match(value.summary, /more than 2000/)
+  assert.equal(value.data, null, 'nothing was validated, so there is no report to trust')
+})
+
+test('the cap clears a full classic-HMI export (406 files on the reference project)', async (t) => {
+  // The regression this pins: the reference export is 147 + 114 + 4 + 3 screens plus
+  // 13 + 86 + 2 + 19 + 18 other objects = 406 XML files, and a 400-file cap silently
+  // dropped six of them.
+  const dir = await mkdtemp(join(tmpdir(), 'hmi-validate-406-'))
+  t.after(async () => {
+    await rm(dir, { recursive: true, force: true })
+  })
+  const sample = await readFile(join(FIXTURES, 'good', 'tag-table.xml'), 'utf8')
+  for (let index = 0; index < 406; index += 1) {
     await writeFile(join(dir, `table-${String(index).padStart(3, '0')}.xml`), sample, 'utf8')
   }
   const { byName } = await harness(t)
   const value = await byName['hmi_validate'].execute({ files: [dir], checks: ['root_object'] }, {})
   assert.equal(value.ok, true)
-  assert.equal(value.data.filesChecked, 400, 'exactly the documented cap')
+  assert.equal(value.data.filesChecked, 406, 'every file of a normal export is read')
 })
 
 // ---------------------------------------------------- the controller half (#30, C#)
