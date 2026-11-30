@@ -719,8 +719,8 @@ export function registerHmiTools(ctx: Context, dependencies: HmiToolDependencies
       description:
         'Compile the HMI software (`ICompilable.Compile()`) and report state, error and warning counts, duration and ' +
         'the messages. Problems lead the list and the rest are cut at max_messages — the reference project reports ' +
-        '645 warnings, and shipping them whole would bury the one that matters. Baseline: 30.3 s, 0 errors, ' +
-        '645 warnings. Compiling writes TIA compile state, so dry_run is accepted but does not skip it (the same ' +
+        '638 warnings, and shipping them whole would bury the one that matters. Baseline: 29.9 s (compile 22.1 s), ' +
+        '0 errors, 638 warnings. Compiling writes TIA compile state, so dry_run is accepted but does not skip it (the same ' +
         'contract as compile_plc).',
       parameters: {
         device_name: { type: 'string', description: 'HMI device name; omit when the project has exactly one HMI.' },
@@ -754,7 +754,7 @@ export function registerHmiTools(ctx: Context, dependencies: HmiToolDependencies
         '`faceplate_types` (a FaceplateTypeName the project does not have) and `dependent_properties` (a derived ' +
         'property that contradicts its main property) — and reports each problem with a line, a message and an ' +
         'executable suggestion. It never modifies a file: fixing XML belongs to the L2 operators. Measured against ' +
-        '385 healthy exports, it must report nothing. Runs entirely in this process — no controller, no TIA — so it ' +
+        '406 healthy exports, it must report nothing. Runs entirely in this process — no controller, no TIA — so it ' +
         'works on a committed export tree or a fixture and returns the same envelope with dryRun true. The ' +
         '`faceplate_types` check needs `faceplate_types_file`; without it that check is reported as SKIPPED in ' +
         '`checksSkipped`, never as passed.',
