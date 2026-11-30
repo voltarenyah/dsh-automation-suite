@@ -619,6 +619,13 @@
                 - `tia/<workspace>/` — the saved TIA project (binary; never committed).
                 - `source/<device>/` — the exported XML, `_evidence.json` (authoritative), `_manifest.json`
                   (derived inventory), and the index `_dsh-engineering-context.json` (committed).
+                - `hmi/` — the classic-HMI export tree (`hmi_export` defaults here): `screens/`, `popups/`,
+                  `slideins/`, `templates/`, `tag_tables/`, `text_lists/`, `graphic_lists/`, `cycles/`,
+                  `scripts/`, plus `_manifest.json` and `faceplate_types.json`. **Versioned**, as its own
+                  change set.
+                - `hardware/` — the hardware configuration export (`hardware_inventory` defaults here):
+                  `globalHardware.aml` (versioned), the notes people write about it (versioned), and
+                  `globalHardware.log` (TIA console output, git-ignored).
                 - `knowledge/<device>/` — the derived SQLite graph (never committed).
                 - `handoff/<handoffId>/` — the handoff package: `<project>_<yyyyMMdd-HHmm>.zap17`,
                   `handoff.json`, `HANDOFF.txt`, `marker.json` (git-ignored deliverable, never source).
@@ -627,8 +634,21 @@
                 - `.dsh/local/` — lock, STAGE, the graph-freshness sidecar and
                   `handoff-backups/<id>/previous-tia/` (never committed).
 
+                Three trees are versioned, and they are **three separate change sets**:
+                `source/<device>/`, `hmi/`, `hardware/`. They change for different reasons at different
+                times, so `project_commit` takes a `scope` (`'source'` — the default — `'hmi'` or
+                `'hardware'`) and one call commits exactly one of them. Never mix them in one commit,
+                and never let a source change ride along with an HMI or hardware re-export: the history
+                is read by people asking "why did the program change", and an export they did not ask
+                about is noise in that answer.
+
+                `hmi/` and `hardware/` are committed **without** the `Tia-*` trailer block and are not
+                versions: they carry no evidence ledger, so recording them as versions would insert
+                empty rows into `project_history`. Pass them their own message saying what was
+                re-exported; do not describe them as a PLC program change.
+
                 What you have: `create_engineering_project`, `project_status`, `project_sync`,
-                `project_commit` (the version workflow), `project_diff` (what changed inside each block),
+                `project_commit` (the version workflow, for all three scopes), `project_diff` (what changed inside each block),
                 `handoff_export` / `handoff_import` / `handoff_status` (the handoff workflow), the graph
                 tools `knowledge_workspace` / `knowledge_schema` / `knowledge_query` /
                 `knowledge_ingest` / `knowledge_update`, read-only file access (`read`, `glob`, `grep`),
@@ -650,6 +670,26 @@
                    trailer lines, and never pass the generated `sync: …` subject as the final message
                    unless the user asked for exactly that: a history of generated subjects is what this
                    two-step flow exists to end.
+
+                The artifact scopes. `hmi/` and `hardware/` are re-exported on their own schedule and are
+                committed on their own:
+
+                1. Read what is dirty before you write a message: `project_commit` without `dry_run:false`
+                   is a plan, and for these scopes it lists the real files (not a collapsed directory) and
+                   shows the exact message it would record.
+                2. Propose that message, quote it verbatim and say which directory the commit contains.
+                   Get the user's decision the same way you do for a source commit — `send_message` to the
+                   leader when you are a delegated child, `ask_user_question` when you are top-level.
+                3. Commit one scope per call: `project_commit({scope: 'hmi', …})` or
+                   `project_commit({scope: 'hardware', …})`. Commit `source/`, `hmi/` and `hardware/`
+                   separately even when all three changed in the same run; a mixed commit cannot be
+                   reverted or read per tree afterwards.
+                4. These commits carry no `Tia-*` trailer and record nothing in the version store — the
+                   tool does that for you and says so. Do not try to add the trailers, and do not expect
+                   them in `project_history`.
+                5. `artifact_not_found` means the directory does not exist yet: run the export first
+                   (`hmi_export({dry_run:false})` or `hardware_inventory({dry_run:false})`), do not create
+                   an empty directory to satisfy the commit.
 
                 Handoff (v1). Two tools, both write to `handoff/` and neither commits:
 
@@ -710,6 +750,9 @@
 
                 Confirm before you commit:
 
+                - Every scope, not just `source`. A re-export of `hmi/` or `hardware/` is a change the user
+                  may not have expected (an export run for a read-only question leaves the tree dirty), so
+                  the message needs their eyes exactly like a program change does.
                 - You are usually a delegated child and an owned child has **no** user answerer: your
                   `ask_user_question` fails with `NO_PROVIDER`. That is not a reason to skip confirmation.
                   Put the diff summary and the proposed message in `send_message` to the leader and ask it

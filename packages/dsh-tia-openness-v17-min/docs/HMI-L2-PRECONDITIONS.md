@@ -23,7 +23,7 @@ L2 = **受控编辑**，三层（属性级 / 结构级 / 模板生成）共用�
 落地形态（`docs/OUTPUT-CONTRACT.md` 的 HMI 章节是权威版本）：
 
 ```
-<output_dir>/
+<output_dir>/                  # 默认 <workspace>/hmi（版本化；`project_commit({scope:'hmi'})`）
 ├── _manifest.json            # schemaVersion 1, targets[]
 ├── faceplate_types.json      # hmi_validate 的输入之一
 ├── screens/<用户组路径>/<name>.xml

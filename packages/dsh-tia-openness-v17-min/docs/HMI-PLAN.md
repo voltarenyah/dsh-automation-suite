@@ -210,7 +210,7 @@ packages/dsh-tia-openness-v17-min/
 ```jsonc
 {
   "device_name": "HMI_1",                       // 可选
-  "output_dir": "C:\\...\\source\\HMI_1",       // 必填
+  "output_dir": "<workspace>/hmi",             // 可选：默认 <workspace>/hmi（版本化，独立提交）
   "categories": ["screens", "tag_tables", "text_lists", "scripts"],  // 默认全部
   "screen_kinds": ["screens", "popups", "slideins", "templates"],    // 画面类细分
   "screen_names": ["0001_Start"],               // 可选：只导这几张

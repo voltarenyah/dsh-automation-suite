@@ -281,7 +281,7 @@ if ($bad) { "哈希不一致: $($bad -join ', ')" } else { "全部 $($m.blocks.C
 ### 8.1 目录结构
 
 ```
-<output_dir>/
+<output_dir>/                 # 默认 <workspace>/hmi
 ├── _manifest.json              # schemaVersion 1，见 §8.2
 ├── faceplate_types.json        # { schemaVersion: 1, types: [...] }，给 hmi_validate 用
 ├── screens/<用户组路径>/<name>.xml
@@ -294,6 +294,10 @@ if ($bad) { "哈希不一致: $($bad -join ', ')" } else { "全部 $($m.blocks.C
 ├── cycles/<name>.xml
 └── scripts/<name>.xml
 ```
+
+- **默认落点是 `<workspace>/hmi`**（`output_dir` 可省）。那棵树与 `source/` 并列、进 git，但
+  **独立提交**：`project_commit({ scope: 'hmi' })`，不带 `Tia-*` trailer、不写版本库（没有账本的
+  提交不是版本）。`temp/` 只放一次性试验。目录名写在两个插件的代码里，不做配置项。
 
 - 画面四类各有**独立**的用户文件夹树，必须递归走 `Folders` 才拿全（实测 147 / 114 / 4 / 3）。
 - `screen_names` 只限定画面类；其余家族照常导出。

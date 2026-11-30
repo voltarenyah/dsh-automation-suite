@@ -545,11 +545,16 @@ DSH 的斜线指令是**绕过模型**的直接执行面：命令行与结果都
 
 ```text
 hmi_inventory({ device_name: 'HMI_1' })                    // 先看规模与结构
-hmi_export({ output_dir: '<workspace>/source/HMI_1', dry_run: false })
+hmi_export({ dry_run: false })                             // 落到 <workspace>/hmi（默认）
 hmi_compile({})                                            // 基线：0 错误 / 638 警告
-hmi_validate({ files: ['<workspace>/source/HMI_1'], faceplate_types_file: '…/faceplate_types.json' })
-hmi_cross_check({ hmi_source_dir: '<workspace>/source/HMI_1' })
+hmi_validate({ files: ['<workspace>/hmi'], faceplate_types_file: '<workspace>/hmi/faceplate_types.json' })
+hmi_cross_check({})
 ```
+
+`hmi_export` 的默认落点是 **`<workspace>/hmi`**，不是 `temp/`、也不是 `source/`：那棵树
+是值得版本管理的文本产物，与 `source/` 并列但**独立提交**（`project_commit({ scope: 'hmi' })`，
+不带 `Tia-*` trailer、不进版本库）。`hmi_cross_check` 与 `hmi_validate` 的目录参数同样可省，
+默认就用那棵树。一次性的试验才传别的 `output_dir`。
 
 #### 结果怎么读
 
@@ -821,6 +826,7 @@ pnpm run link:runtime -- --force   # 无视缓存，按当前宿主版本重抽
 | `exclusive_access_failed` | v0.3：拿不到独占访问（另一个 Openness 客户端正占用 TIA Portal） |
 | `output_exists` | v0.3：目标 AML 已存在且 `overwrite=false` |
 | `scope_unavailable` | v0.3：会话没有工作目录，`export_hardware_config` 无法推导默认落盘位置（改传绝对 `output_dir`） |
+| `workspace_unavailable` | v0.4：会话没有工作目录，`hmi_export` 无法推导默认的 `<workspace>/hmi`（改传绝对 `output_dir`） |
 | `hardware_aml_not_found` / `invalid_aml` | v0.3：找不到 AML（先跑 `export_hardware_config`）/ 文件不是 CAEX 文档（根元素不是 `CAEXFile`，或没有 `InstanceHierarchy`） |
 | `device_not_found`（硬件读取） | v0.3：`device` 参数给的设备名不在 AML 里，`details.available` 列出全部设备名 |
 | `item_not_found` / `item_ambiguous` / `attribute_not_found` | v0.3：`hardware_parameters` 的设备项路径不存在 / 有多个同名项（`details.candidates`）/ 该对象不发布这个属性（`details.available` 给全部属性名） |
