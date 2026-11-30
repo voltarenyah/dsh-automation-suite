@@ -25,7 +25,13 @@
  * @module @automation-suite/tia-openness-v17/hmi/tools
  */
 import { defineTool } from '@deepseek-ai/dsh-tools';
+import { readFile, readdir, stat } from 'node:fs/promises';
+import { join, isAbsolute, dirname, extname } from 'node:path';
 import { changesOf, diagnosticsOf } from '../protocol.js';
+import { runHmiCrossCheck } from './cross-check.js';
+import { renderHmiInventory } from './inventory-render.js';
+import { mergeScreenDetails } from './screen-detail.js';
+import { HMI_RULES, validateHmiFiles } from './xml-validate.js';
 /** The controller payload is JSON by construction; this only satisfies the type system. */
 function asJson(value) {
     return value;
@@ -111,6 +117,265 @@ function asJsonOutcome(outcome) {
         durationMs: outcome.durationMs,
     };
 }
+// ------------------------------------------------------------ hmi_validate (local)
+/**
+ * The five checks `hmi_validate` can run, in the order the tool documents them.
+ *
+ * Derived from `HMI_RULES` (the authority in `xml-validate.ts`) so the tool default
+ * and the validator can never drift apart.
+ */
+const HMI_VALIDATE_CHECKS = [...HMI_RULES];
+/** Bound on files one `hmi_validate` call reads, so a directory cannot mean "the disk". */
+const MAX_HMI_VALIDATE_FILES = 400;
+/** Reported problems per call; `totalProblems` stays the real count. */
+const MAX_HMI_VALIDATE_PROBLEMS = 200;
+/** A caller path resolved against the session working directory when it is relative. */
+function hmiResolvePath(root, path) {
+    if (path === '' || isAbsolute(path))
+        return path;
+    return root === undefined ? path : join(root, path);
+}
+/**
+ * Expands the caller's `files` (files or directories) into the `.xml` files to read.
+ *
+ * A directory is walked recursively and sorted, so two runs over the same export tree
+ * report in the same order; the walk is capped at {@link MAX_HMI_VALIDATE_FILES} so one
+ * call can never walk a whole disk.
+ */
+async function collectHmiXmlFiles(paths, root) {
+    const found = [];
+    const visit = async (path, depth) => {
+        if (found.length >= MAX_HMI_VALIDATE_FILES || depth > 32)
+            return;
+        let info;
+        try {
+            info = await stat(path);
+        }
+        catch {
+            return; // A missing path is reported as "no file found", not as a crash.
+        }
+        if (info.isFile()) {
+            if (extname(path).toLowerCase() === '.xml')
+                found.push(path);
+            return;
+        }
+        if (!info.isDirectory())
+            return;
+        let entries;
+        try {
+            entries = await readdir(path, { withFileTypes: true });
+        }
+        catch {
+            return;
+        }
+        entries.sort((left, right) => (left.name < right.name ? -1 : left.name > right.name ? 1 : 0));
+        for (const entry of entries) {
+            if (found.length >= MAX_HMI_VALIDATE_FILES)
+                return;
+            const child = join(path, entry.name);
+            if (entry.isDirectory())
+                await visit(child, depth + 1);
+            else if (entry.isFile() && extname(entry.name).toLowerCase() === '.xml')
+                found.push(child);
+        }
+    };
+    for (const path of paths)
+        await visit(hmiResolvePath(root, path), 0);
+    return found;
+}
+/** Reads `{ schemaVersion, types: [] }` (a bare array is accepted too) written by `hmi_export`. */
+function parseFaceplateTypes(body, file) {
+    let parsed;
+    try {
+        parsed = JSON.parse(body);
+    }
+    catch (error) {
+        throw new Error(`${file} is not valid JSON: ${error.message}`);
+    }
+    if (Array.isArray(parsed))
+        return parsed.filter((entry) => typeof entry === 'string');
+    const container = record(parsed);
+    if (container === null)
+        throw new Error(`${file} must hold an object with a "types" array.`);
+    return list(container['types']).filter((entry) => typeof entry === 'string');
+}
+/**
+ * The screen numbers an `hmi_export` manifest records.
+ *
+ * Optional context: without it the `screen_number` check still compares the files of the
+ * batch among themselves. With it, a copied screen is caught even when the batch holds
+ * only the copy — which is the normal case, since the original lives in the project.
+ */
+function manifestScreenNumbers(body, file) {
+    let parsed;
+    try {
+        parsed = JSON.parse(body);
+    }
+    catch {
+        return [];
+    }
+    const container = record(parsed);
+    if (container === null)
+        return [];
+    const numbers = [];
+    for (const entry of list(container['targets'])) {
+        const row = record(entry);
+        if (row === null)
+            continue;
+        const number = numberOf(row['screenNumber']);
+        if (number === undefined)
+            continue;
+        const name = text(row['name']);
+        numbers.push(name === undefined ? { number, source: file } : { number, name, source: file });
+    }
+    return numbers;
+}
+/**
+ * Runs `hmi_validate` entirely in this process.
+ *
+ * <b>No controller call, by design.</b> The check has to work on a committed `source/`
+ * tree and inside a unit test, and a failed import is exactly what it exists to prevent —
+ * so it must not need an open project either. The envelope is the same {@link ToolOutcome}
+ * every other HMI tool returns, with `dryRun: true` because this tool never writes.
+ */
+async function validateHmiLocally(paths, checks, faceplateTypesFile, maxProblems, root) {
+    const started = Date.now();
+    const operation = 'HmiValidate';
+    const requested = HMI_RULES.filter((rule) => checks.includes(rule));
+    if (requested.length === 0) {
+        return localValidateFailure('hmi_validate_no_checks', `None of the requested checks is known. Allowed: ${HMI_RULES.join(', ')}.`, { checks: [...checks] }, started);
+    }
+    const files = await collectHmiXmlFiles(paths, root);
+    if (files.length === 0) {
+        return localValidateFailure('hmi_validate_no_files', `No .xml file was found under ${paths.map((path) => `"${path}"`).join(', ')}. hmi_validate reads exported ` +
+            'Simatic ML XML, so point it at the files or the directory hmi_export wrote.', { files: [...paths] }, started);
+    }
+    const read = [];
+    const unreadable = [];
+    for (const file of files) {
+        try {
+            read.push({ path: file, text: await readFile(file, 'utf8') });
+        }
+        catch (error) {
+            unreadable.push(`${file}: ${error.message}`);
+        }
+    }
+    let faceplateTypes = null;
+    let faceplateTypesSource = null;
+    const typesFile = faceplateTypesFile === undefined ? undefined : hmiResolvePath(root, faceplateTypesFile);
+    if (typesFile !== undefined) {
+        try {
+            faceplateTypes = parseFaceplateTypes(await readFile(typesFile, 'utf8'), typesFile);
+            faceplateTypesSource = typesFile;
+        }
+        catch (error) {
+            // A named-but-unreadable type list must fail: silently skipping would report a
+            // skipped check as a pass, which is the one thing this tool must never do.
+            return localValidateFailure('hmi_validate_faceplate_types_unreadable', `faceplate_types_file could not be read: ${error.message} The faceplate_types check cannot ` +
+                'be answered without it. Re-run hmi_export to rewrite faceplate_types.json, or drop the check.', { faceplate_types_file: typesFile }, started);
+        }
+    }
+    // Screen numbers already taken: a manifest beside the files, or beside the type list.
+    // A committed export tree is exactly this shape.
+    const knownScreenNumbers = [];
+    const manifestDirs = new Set();
+    for (const file of files)
+        manifestDirs.add(dirname(file));
+    if (typesFile !== undefined)
+        manifestDirs.add(dirname(typesFile));
+    for (const dir of manifestDirs) {
+        const manifest = join(dir, '_manifest.json');
+        try {
+            knownScreenNumbers.push(...manifestScreenNumbers(await readFile(manifest, 'utf8'), manifest));
+        }
+        catch {
+            // No manifest next to these files: the batch comparison still runs.
+        }
+    }
+    const report = validateHmiFiles(read, {
+        checks: requested,
+        faceplateTypes,
+        faceplateTypesSource,
+        knownScreenNumbers,
+        maxProblems: maxProblems > 0 ? maxProblems : MAX_HMI_VALIDATE_PROBLEMS,
+    });
+    report.unreadable += unreadable.length;
+    const ok = report.totalProblems === 0;
+    const ruleCounts = Object.entries(report.problemsByRule)
+        .map(([rule, count]) => `${rule}: ${count}`)
+        .join(', ');
+    const skippedNote = report.checksSkipped.length === 0
+        ? ''
+        : ` SKIPPED (not passed): ${report.checksSkipped.map((entry) => entry.rule).join(', ')} — see checksSkipped.`;
+    const data = {
+        filesChecked: report.files,
+        unreadable: report.unreadable,
+        problemCount: report.totalProblems,
+        problemsTruncated: report.truncated,
+        problemsByRule: report.problemsByRule,
+        checksRun: report.checksRun,
+        checksSkipped: report.checksSkipped.map((entry) => ({ rule: entry.rule, reason: entry.reason })),
+        rootObjects: report.rootObjects,
+        screenNumbers: {
+            screens: report.screenNumbers.screens,
+            withNumber: report.screenNumbers.withNumber,
+            withoutNumber: report.screenNumbers.withoutNumber,
+            duplicates: report.screenNumbers.duplicates,
+            knownSources: report.screenNumbers.sources,
+        },
+        faceplateInstances: report.faceplateInstances,
+        dependentObjects: { lines: report.dependentObjects.lines, ioFields: report.dependentObjects.ioFields },
+        problems: report.problems.map((problem) => ({
+            file: problem.file,
+            rule: problem.rule,
+            line: problem.line,
+            column: problem.column,
+            message: problem.message,
+            suggestion: problem.suggestion,
+        })),
+        notes: report.notes,
+    };
+    if (unreadable.length > 0)
+        data['unreadableFiles'] = unreadable;
+    if (faceplateTypesSource !== null)
+        data['faceplateTypesFile'] = faceplateTypesSource;
+    const summary = ok
+        ? `${operation}: ${report.files} file(s), ${report.checksRun.length} of ${HMI_RULES.length} check(s) ran, ` +
+            `no problem found.${skippedNote}`
+        : `${operation}: ${report.totalProblems} problem(s) in ${report.files} file(s) (${ruleCounts}). TIA would ` +
+            `reject the import; nothing was imported.${skippedNote}`;
+    return {
+        ok,
+        operation,
+        dryRun: true,
+        summary,
+        data,
+        changes: [],
+        diagnostics: [],
+        error: ok
+            ? null
+            : {
+                code: 'hmi_validate_problems',
+                message: `${report.totalProblems} pre-import problem(s): ${ruleCounts}. TIA would reject the import, so the ` +
+                    `files were not imported.${skippedNote}`,
+            },
+        durationMs: Date.now() - started,
+    };
+}
+/** A local `hmi_validate` failure: no controller was involved, so `dryRun` stays true. */
+function localValidateFailure(code, message, details, started) {
+    return {
+        ok: false,
+        operation: 'HmiValidate',
+        dryRun: true,
+        summary: `HmiValidate was not executed: ${message}`,
+        data: null,
+        changes: [],
+        diagnostics: [],
+        error: { code, message, details },
+        durationMs: Date.now() - started,
+    };
+}
 /**
  * Appended to every HMI tool description.
  *
@@ -122,6 +387,18 @@ const HMI_BOUNDARY = 'Classic HMI only (TIA Portal V17 WinCC Comfort/Basic/RT Ad
     '(`HmiTarget` exposes no `DownloadProvider` service), no WinCC Unified (the V17 assemblies contain ' +
     'zero `HmiUnified` types), no multi-user project support and no control-level object model: every ' +
     'HMI edit is whole-screen XML. Read-only; the plugin never writes into the project.';
+/**
+ * The session working directory, the one fact that ties a tool call to a workspace.
+ *
+ * The controller resolves a relative path against **its own** process directory
+ * (`<plugin>/controller/bin`), which is never the workspace — measured on the PLC side,
+ * where the same mistake produced `...\controller\bin\hardware\...`. So a relative
+ * `output_dir` is resolved here, exactly as `export_hardware_config` does it.
+ */
+function hmiSessionCwd(exec) {
+    const cwd = exec.agent?.session?.header?.cwd;
+    return typeof cwd === 'string' && cwd.trim().length > 0 ? cwd.trim() : undefined;
+}
 /**
  * The classic-HMI tools, one per controller operation.
  *
@@ -169,7 +446,13 @@ export function registerHmiTools(ctx, dependencies) {
         },
         output: {
             schema: OUTCOME_SCHEMA,
-            render: (_args, value) => [{ type: 'text', text: renderHmiValue(value, verbose) }],
+            // The generic renderer prints one line per top-level key and cuts a nested object at
+            // 300 characters of JSON — that would swallow `connections` (a 0 plus the sentence
+            // that says it is not a failure) and every family's `truncated` flag. Inventory is
+            // the one HMI tool whose payload is a per-family tree, so it renders itself.
+            render: (_args, value) => [
+                { type: 'text', text: renderHmiInventory(value, verbose) },
+            ],
         },
         async execute(args, exec) {
             const params = {};
@@ -213,15 +496,47 @@ export function registerHmiTools(ctx, dependencies) {
             render: (_args, value) => [{ type: 'text', text: renderHmiValue(value, verbose) }],
         },
         async execute(args, exec) {
+            const includeBindings = args.include_faceplate_bindings ?? true;
+            // A relative output_dir belongs to the workspace, not to the controller's process
+            // directory, so it is resolved here and always sent absolute.
+            const requested = typeof args.output_dir === 'string' ? args.output_dir.trim() : '';
+            const workspace = hmiSessionCwd(exec);
+            const outputDir = isAbsolute(requested) ? requested : workspace === undefined ? requested : join(workspace, requested);
             const params = {
                 screen_names: args.screen_names,
-                output_dir: args.output_dir,
-                include_faceplate_bindings: args.include_faceplate_bindings ?? true,
+                output_dir: outputDir,
+                include_faceplate_bindings: includeBindings,
                 max_screens: args.max_screens ?? 20,
             };
             if (args.device_name !== undefined)
                 params['device_name'] = args.device_name;
-            return asJsonOutcome(await runOperation(dependencies, 'HmiScreenDetail', params, exec.signal));
+            const outcome = await runOperation(dependencies, 'HmiScreenDetail', params, exec.signal);
+            if (!outcome.ok || outcome.data === null)
+                return asJsonOutcome(outcome);
+            // The controller owned everything that needs Openness (find, delete-then-export,
+            // read back and verify). The structural reading is pure text, so it happens here:
+            // that is what makes it testable against fixture XML with no TIA Portal.
+            const merged = mergeScreenDetails(outcome.data, { includeFaceplateBindings: includeBindings });
+            outcome.data['controlTotal'] = merged.controlTotal;
+            outcome.data['faceplateTotal'] = merged.faceplateTotal;
+            outcome.data['detailErrorCount'] = merged.unreadable.length;
+            if (merged.unreadable.length === 0)
+                return asJsonOutcome(outcome);
+            // `ToolOutcome` is readonly, so the extra diagnostic is a new outcome rather than a
+            // push into the controller's list.
+            outcome.data['detailErrors'] = merged.unreadable;
+            const enriched = {
+                ...outcome,
+                diagnostics: [
+                    ...outcome.diagnostics,
+                    {
+                        level: 'warning',
+                        message: `${merged.unreadable.length} exported screen(s) could not be parsed and carry detailError: ` +
+                            `${merged.unreadable.join(', ')}. Their XML is on disk in ${outputDir}.`,
+                    },
+                ],
+            };
+            return asJsonOutcome(enriched);
         },
     }));
     register(defineTool({
@@ -324,7 +639,10 @@ export function registerHmiTools(ctx, dependencies) {
             '`faceplate_types` (a FaceplateTypeName the project does not have) and `dependent_properties` (a derived ' +
             'property that contradicts its main property) — and reports each problem with a line, a message and an ' +
             'executable suggestion. It never modifies a file: fixing XML belongs to the L2 operators. Measured against ' +
-            '385 healthy exports, it must report nothing.',
+            '385 healthy exports, it must report nothing. Runs entirely in this process — no controller, no TIA — so it ' +
+            'works on a committed export tree or a fixture and returns the same envelope with dryRun true. The ' +
+            '`faceplate_types` check needs `faceplate_types_file`; without it that check is reported as SKIPPED in ' +
+            '`checksSkipped`, never as passed.',
         parameters: {
             files: { type: 'array', items: { type: 'string' }, description: 'XML files or directories to validate. Required.' },
             checks: {
@@ -340,17 +658,15 @@ export function registerHmiTools(ctx, dependencies) {
         },
         output: {
             schema: OUTCOME_SCHEMA,
-            render: (_args, value) => [{ type: 'text', text: renderHmiValue(value, verbose) }],
+            render: (_args, value) => [
+                { type: 'text', text: renderHmiValidateOutcome(value, verbose) },
+            ],
         },
         async execute(args, exec) {
-            const params = {
-                files: args.files,
-                checks: args.checks ?? ['root_object', 'unique_ids', 'screen_number', 'faceplate_types', 'dependent_properties'],
-                max_problems: args.max_problems ?? 200,
-            };
-            if (args.faceplate_types_file !== undefined)
-                params['faceplate_types_file'] = args.faceplate_types_file;
-            return asJsonOutcome(await runOperation(dependencies, 'HmiValidate', params, exec.signal));
+            // Local on purpose: the check must run offline and must not need an open
+            // project. The controller keeps a `HmiValidate` placeholder that answers
+            // `not_implemented`; this tool never routes there.
+            return asJsonOutcome(await validateHmiLocally(args.files ?? [], args.checks ?? [...HMI_VALIDATE_CHECKS], args.faceplate_types_file, args.max_problems ?? MAX_HMI_VALIDATE_PROBLEMS, exec.agent?.session?.header?.cwd));
         },
     }));
     register(defineTool({
@@ -362,7 +678,8 @@ export function registerHmiTools(ctx, dependencies) {
             'The PLC side is read from `<source>/<device>/tag_tables/*.xml`; when that tree is absent the call fails with ' +
             '`plc_tags_unavailable` and the exact export command to run instead of returning an empty result. The ' +
             '`connections` section reports `enumerable: false` as a fact — integrated connections are not exposed by the ' +
-            'API and are derived from the tag XML instead.',
+            'API and are derived from the tag XML instead. Implemented locally in TypeScript (the controller operation of ' +
+            'the same name stays a placeholder): pure file reading, so it runs in a session with no controller at all.',
         parameters: {
             hmi_source_dir: { type: 'string', description: 'The directory hmi_export wrote (the one holding `_manifest.json`). Required.' },
             device_name: { type: 'string', description: 'HMI device, when the export root holds more than one.' },
@@ -382,16 +699,17 @@ export function registerHmiTools(ctx, dependencies) {
             render: (_args, value) => [{ type: 'text', text: renderHmiValue(value, verbose) }],
         },
         async execute(args, exec) {
-            const params = {
-                hmi_source_dir: args.hmi_source_dir,
-                checks: args.checks ?? ['tag_binding', 'screen_references', 'orphan_plc_tags'],
-                max_items: args.max_items ?? 200,
-            };
-            if (args.device_name !== undefined)
-                params['device_name'] = args.device_name;
-            if (args.plc_device_name !== undefined)
-                params['plc_device_name'] = args.plc_device_name;
-            return asJsonOutcome(await runOperation(dependencies, 'HmiCrossCheck', params, exec.signal));
+            // Static, local implementation (src/hmi/cross-check.ts): the whole check is XML
+            // reading, so it must work without a controller and without TIA. The controller
+            // operation `HmiCrossCheck` stays a `not_implemented` placeholder on purpose.
+            return asJsonOutcome(await runHmiCrossCheck({
+                hmiSourceDir: args.hmi_source_dir,
+                workspace: exec.agent?.session?.header?.cwd,
+                ...(args.device_name === undefined ? {} : { deviceName: args.device_name }),
+                ...(args.plc_device_name === undefined ? {} : { plcDeviceName: args.plc_device_name }),
+                ...(args.checks === undefined ? {} : { checks: args.checks }),
+                ...(args.max_items === undefined ? {} : { maxItems: args.max_items }),
+            }));
         },
     }));
     return registered;
@@ -406,6 +724,114 @@ export function registerHmiTools(ctx, dependencies) {
  */
 function renderHmiValue(value, verbose) {
     return renderHmiOutcome(value, verbose);
+}
+/** Problems listed in the rendered text; `max_problems` bounds `data`, this bounds the view. */
+const MAX_RENDERED_VALIDATE_PROBLEMS = 20;
+/**
+ * The model-facing text of one `hmi_validate` outcome.
+ *
+ * A generic `key: value` dump renders `problems` as one long JSON blob, which is the
+ * one thing the model must read: a problem is only actionable with its rule, its
+ * `file:line`, its message and its suggestion. So each kept problem gets two lines,
+ * the counts lead, and the skipped checks are stated outright — a check that did not
+ * run must never look like a check that passed.
+ */
+export function renderHmiValidateOutcome(outcome, verbose) {
+    const header = outcome.ok
+        ? `${outcome.operation} succeeded (dry run — nothing was written).`
+        : `${outcome.operation} FAILED.`;
+    const parts = [header, outcome.summary];
+    const data = outcome.data;
+    if (data !== null) {
+        const files = numberOf(data['filesChecked']);
+        const problems = numberOf(data['problemCount']);
+        const counts = [];
+        if (files !== undefined)
+            counts.push(`${files} file(s)`);
+        if (problems !== undefined)
+            counts.push(`${problems} problem(s)`);
+        const ruleCounts = record(data['problemsByRule']);
+        if (ruleCounts !== null && Object.keys(ruleCounts).length > 0) {
+            counts.push(Object.entries(ruleCounts)
+                .map(([rule, count]) => `${rule}: ${renderScalar(count)}`)
+                .join(', '));
+        }
+        const checksRun = list(data['checksRun']);
+        if (checksRun.length > 0)
+            counts.push(`checks that ran: ${checksRun.map((rule) => renderScalar(rule)).join(', ')}`);
+        if (counts.length > 0)
+            parts.push(`  ${counts.join(' · ')}`);
+        // Skipped checks always print, whatever the verbosity: "not checked" is a fact the
+        // caller must see next to the verdict.
+        for (const entry of list(data['checksSkipped'])) {
+            const skipped = record(entry);
+            if (skipped === null)
+                continue;
+            const rule = text(skipped['rule']) ?? '?';
+            const reason = text(skipped['reason']) ?? '';
+            parts.push(`  SKIPPED ${rule} (not passed): ${reason}`);
+        }
+        const rootObjects = record(data['rootObjects']);
+        if (rootObjects !== null) {
+            const shapes = Object.entries(rootObjects)
+                .map(([root, count]) => `${root} ×${renderScalar(count)}`)
+                .join(', ');
+            if (shapes.length > 0)
+                parts.push(`  root objects: ${shapes}`);
+        }
+        const numbers = record(data['screenNumbers']);
+        if (numbers !== null) {
+            const screens = numberOf(numbers['screens']);
+            if (screens !== undefined && screens > 0) {
+                parts.push(`  screen numbers: ${renderScalar(numbers['withNumber'])} declared, ` +
+                    `${renderScalar(numbers['withoutNumber'])} without a <Number> (ExportOptions.None writes none), ` +
+                    `${renderScalar(numbers['duplicates'])} duplicate(s)`);
+            }
+        }
+        const problemsShown = list(data['problems']);
+        if (problemsShown.length > 0) {
+            const lines = [];
+            for (const entry of problemsShown.slice(0, MAX_RENDERED_VALIDATE_PROBLEMS)) {
+                const problem = record(entry);
+                if (problem === null)
+                    continue;
+                const rule = text(problem['rule']) ?? '?';
+                const file = text(problem['file']) ?? '?';
+                const line = numberOf(problem['line']);
+                const column = numberOf(problem['column']);
+                const where = line === undefined ? file : `${file}:${line}${column === undefined ? '' : `:${column}`}`;
+                lines.push(`  [${rule}] ${where}\n    ${text(problem['message']) ?? ''}`);
+                const suggestion = text(problem['suggestion']);
+                if (suggestion !== undefined)
+                    lines.push(`    → ${suggestion}`);
+            }
+            parts.push(`Problems:\n${lines.join('\n')}`);
+            if (data['problemsTruncated'] === true) {
+                parts.push(`  … the list was cut at ${problemsShown.length} of ${renderScalar(data['problemCount'])}; ` +
+                    're-run with a larger max_problems to see the rest.');
+            }
+        }
+        for (const note of list(data['notes']))
+            parts.push(`  note: ${renderScalar(note)}`);
+        if (verbose) {
+            const unreadable = list(data['unreadableFiles']);
+            for (const entry of unreadable)
+                parts.push(`  unreadable: ${renderScalar(entry)}`);
+        }
+    }
+    if (outcome.error !== null) {
+        const code = text(outcome.error['code']) ?? 'unknown_failure';
+        const message = text(outcome.error['message']) ?? '';
+        parts.push(`  error: ${code} — ${message}`);
+        const details = record(outcome.error['details']);
+        if (details !== null) {
+            for (const [key, value] of Object.entries(details))
+                parts.push(`    ${key}: ${renderScalar(value)}`);
+        }
+    }
+    if (outcome.durationMs > 0)
+        parts.push(`(${outcome.durationMs} ms, local — no controller was called)`);
+    return parts.filter((part) => part.length > 0).join('\n');
 }
 /** One `key: value` line, with lists and nested objects kept on one line and bounded. */
 function renderScalar(value) {
