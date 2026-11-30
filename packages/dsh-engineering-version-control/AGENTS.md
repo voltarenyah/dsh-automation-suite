@@ -28,6 +28,8 @@
 - **宿主行**（`.`, `src/index.ts`）：**不注册任何模型工具**，只 `ctx.provide('versionControl', …)`。
   违反这条的工具会被每个 agent（包括子 agent）继承。
 - `/record`（`record-entry.ts`）：`project_commit` / reindex / annotate / doc_index —— 只给 auditor。
+  `project_commit` 用 `scope` 选树：`source`（默认）/ `hmi` / `hardware`；后两者走
+  `src/artifacts.ts`，**不带 `Tia-*` trailer、不写版本库**（没有账本的提交不是版本）。
 - `/read`（`read-entry.ts`）：history / verify / doc_search / problem / query —— 只读，三个 preset 都有。
 - `/diff`（`diff-entry.ts`）：`project_diff` —— auditor + expert。
 - **读与写必须分在不同行**。合并工具可以，合并权限不行。

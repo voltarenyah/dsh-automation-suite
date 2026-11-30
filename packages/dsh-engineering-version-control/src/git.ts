@@ -82,9 +82,25 @@ export async function ensureRepository(root: string): Promise<string> {
   return result.stdout.trim()
 }
 
-/** The porcelain status lines of the given paths (untracked files included). */
-export async function statusPaths(root: string, paths: readonly string[]): Promise<string[]> {
-  const result = await runGit(root, ['status', '--porcelain', '--', ...paths])
+/**
+ * The porcelain status lines of the given paths (untracked files included).
+ *
+ * @param root - the repository root.
+ * @param paths - the pathspecs to limit the answer to.
+ * @param options - `untrackedAll` lists every untracked **file** instead of letting git
+ *   collapse a wholly untracked directory into one `dir/` line. The collapsed form is fine
+ *   for a count, but a commit plan has to quote real paths: `hmi/` says nothing about what
+ *   the caller is about to record, and a user confirming a message cannot see the tree.
+ */
+export async function statusPaths(
+  root: string,
+  paths: readonly string[],
+  options: { untrackedAll?: boolean } = {},
+): Promise<string[]> {
+  const args = ['status', '--porcelain']
+  if (options.untrackedAll === true) args.push('--untracked-files=all')
+  args.push('--', ...paths)
+  const result = await runGit(root, args)
   if (result.code !== 0) {
     throw new EngineeringContextError('git_failed', 'git status failed.', {
       root,
