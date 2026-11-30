@@ -1009,13 +1009,20 @@ namespace TiaOpennessV17Min.Controller
         }
 
         /// <summary>
-        /// Screens and pop-ups have a number; a template and a slide-in have none, so probing them
-        /// would cost one extra export for a value that cannot exist.
+        /// Only <b>screens</b> carry a <c>&lt;Number&gt;</c>; a pop-up, a template and a slide-in do not, so
+        /// probing them would cost one extra export per object for a value that cannot exist.
         /// </summary>
+        /// <remarks>
+        /// Measured 2026-11-30 on the reference project, which is why pop-ups were removed from this
+        /// list: 147 screens export <c>&lt;Number&gt;</c> under <c>WithDefaults</c> (and 122 of 268
+        /// screen-family files carry none under <c>None</c>), while a <c>WithDefaults</c> export of all
+        /// 114 pop-ups contains no <c>&lt;Number&gt;</c> element at all — the only "Number" substrings
+        /// in a pop-up are <c>BitNumber</c> of a control. Probing them produced 114 warnings and 114
+        /// throw-away exports per run.
+        /// </remarks>
         public static bool ScreenNumberIsMeaningful(string category)
         {
-            return string.Equals(category, CategoryScreens, StringComparison.Ordinal)
-                || string.Equals(category, CategoryPopups, StringComparison.Ordinal);
+            return string.Equals(category, CategoryScreens, StringComparison.Ordinal);
         }
 
         // ================================================================== dry run
@@ -1392,13 +1399,15 @@ namespace TiaOpennessV17Min.Controller
             OrderedDictionary stats = new OrderedDictionary();
             stats["resolved"] = resolved;
             stats["unresolved"] = unresolved;
-            stats["numberedTargets"] = CountCategory(plan, CategoryScreens) + CountCategory(plan, CategoryPopups);
+            stats["numberedTargets"] = CountCategory(plan, CategoryScreens);
             stats["source"] = string.Equals(exportOptionName, ExportOptionNone, StringComparison.Ordinal)
                 ? "exported <Number> element, else a throw-away WithDefaults probe"
                 : "exported <Number> element";
-            stats["note"] = "Screen and pop-up numbers are read from the exported <Number> element; "
-                + "ExportOptions.None omits it and the object model does not expose it, so those numbers come from a "
-                + "throw-away WithDefaults export of the same object. Templates and slide-ins have no number.";
+            stats["note"] = "Screen numbers are read from the exported <Number> element; ExportOptions.None omits it "
+                + "and the object model does not expose it (Screen.GetAttribute(\"Number\") throws), so under None the "
+                + "number comes from a throw-away WithDefaults export of the same screen. Only screens carry a number: "
+                + "pop-ups, templates and slide-ins have none (measured 2026-11-30 — a WithDefaults export of all 114 "
+                + "pop-ups contains no <Number>).";
             return stats;
         }
 

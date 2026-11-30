@@ -2,8 +2,10 @@
 <!--
   A pop-up screen export. Same document shell as a screen; the object element is
   Hmi.Screen.ScreenPopup, which is what the read-back checks against the plan's category.
-  It carries <Number> because pop-ups have one, and two faceplate instances so the
-  per-family breakdown can be asserted separately from the screens family.
+  It carries NO <Number>: measured 2026-11-30 on the reference project, a WithDefaults
+  export of all 114 pop-ups contains no <Number> element (the only "Number" substrings are
+  a control's BitNumber), while screens do get one. The two faceplate instances are there so
+  the per-family breakdown can be asserted separately from the screens family.
 -->
 <Document>
   <Engineering version="V17" />
@@ -14,7 +16,6 @@
     <AttributeList>
       <Height>200</Height>
       <Name>1000_Popup_Alarm</Name>
-      <Number>14000</Number>
       <Width>400</Width>
     </AttributeList>
     <ObjectList>

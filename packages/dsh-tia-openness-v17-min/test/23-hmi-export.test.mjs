@@ -170,6 +170,19 @@ test('the manifest has the schemaVersion 1 shape, relative paths and the three H
 
   // A template has no number at all; "0" would be a lie.
   const template = manifest.targets.find((target) => target.name === 'PC_Bandeaux')
+  // A pop-up carries no <Number> at all (measured 2026-11-30: the only "Number" substring in a
+  // WithDefaults pop-up export is a control's BitNumber, across all 114 pop-ups), so the number
+  // stays null AND no WithDefaults probe is attempted for it. Before that gate existed, every
+  // pop-up cost one throw-away export plus a warning.
+  const popup = manifest.targets.find((target) => target.name === '1000_Popup_Alarm')
+  assert.equal(popup.category, 'popups')
+  assert.equal(popup.screenNumber, null, 'a pop-up has no number, and null is not 0')
+  assert.equal(popup.faceplateInstanceCount, 2)
+  const diagnostics = result.diagnostics.map((entry) => entry.message).join('\n')
+  assert.ok(
+    !/1000_Popup_Alarm[\s\S]{0,80}(probe|carried no <Number>)/.test(diagnostics),
+    `a pop-up must not be probed for a number it cannot have: ${diagnostics}`,
+  )
   assert.equal(template.screenNumber, null)
   assert.equal(template.faceplateInstanceCount, 0)
 
