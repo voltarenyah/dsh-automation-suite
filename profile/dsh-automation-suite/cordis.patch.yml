@@ -547,6 +547,10 @@
             name: '@automation-suite/engineering-knowledge/write'
           - id: leader-tia-tools
             name: '@automation-suite/tia-openness-v17/tools'
+          # 经典 HMI（D44）走自己的 `./hmi` 行：只给 leader，不给 expert。
+          # HMI 是"整屏 XML 读写 + 编译"的高危写面，与在线/硬件同口径（D31 第 2 条）。
+          - id: leader-tia-hmi
+            name: '@automation-suite/tia-openness-v17/hmi'
           - id: leader-plcsim-tools
             name: '@automation-suite/plcsim-advanced/tools'
           - id: leader-git-tools

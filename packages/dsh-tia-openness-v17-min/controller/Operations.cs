@@ -226,6 +226,24 @@ namespace TiaOpennessV17Min.Controller
                 case OperationCatalog.ProjectLibrary:
                     return ProjectLibrary(parameters, log, changes, progress);
 
+                // Classic HMI (OperationsHmi*.cs). Two manual chapters share this family:
+                // "Functions for accessing the data of an HMI device" (inventory, compile) and
+                // "Importing/exporting data of an HMI device" (export). The edit side is out of
+                // scope in this slice; `HmiValidate` and `HmiCrossCheck` are pure file readers and
+                // need no open project.
+                case OperationCatalog.HmiInventory:
+                    return HmiInventory(parameters, log, changes, progress);
+                case OperationCatalog.HmiScreenDetail:
+                    return HmiScreenDetail(parameters, log, changes, progress);
+                case OperationCatalog.HmiExport:
+                    return HmiExport(parameters, log, changes, progress);
+                case OperationCatalog.HmiCompile:
+                    return HmiCompile(parameters, log, changes, progress);
+                case OperationCatalog.HmiValidate:
+                    return HmiValidate(parameters, log, changes, progress);
+                case OperationCatalog.HmiCrossCheck:
+                    return HmiCrossCheck(parameters, log, changes, progress);
+
                 // Hardware configuration: CAx/AML export (read-only, needs a project)
                 // and the two file-only readers that parse the export (need none).
                 case OperationCatalog.ExportHardwareConfig:

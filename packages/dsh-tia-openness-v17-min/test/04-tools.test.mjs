@@ -396,18 +396,33 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
   // model must not drive a fingerprint comparison or a checksum read by hand.
   const serviceOnly = ['PlcChecksum', 'SyncScan']
 
+  // Classic HMI (D44) is a separate Loader row (`./hmi`), so its tools are not in
+  // this row's registry: the six HMI operations belong to that row's one tool
+  // each, and `21-hmi-row.test.mjs` pins that mapping.
+  const otherRows = [
+    'HmiInventory',
+    'HmiScreenDetail',
+    'HmiExport',
+    'HmiCompile',
+    'HmiValidate',
+    'HmiCrossCheck',
+  ]
+
   const toolNames = context.definitions.map((definition) => definition.name)
   // `controller_status` is answered by the plugin itself and never reaches the
   // controller, so it is the one tool without a matching operation.
   assert.deepEqual(toolNames.filter((name) => name === 'controller_status'), ['controller_status'])
   assert.equal(
     toolNames.length - 1,
-    WHITELIST.length - serviceOnly.length,
-    'one tool per whitelisted operation, except the service-only operations',
+    WHITELIST.length - serviceOnly.length - otherRows.length,
+    'one tool per whitelisted operation, except the service-only operations and the HMI row',
   )
 
   for (const operation of serviceOnly) {
     assert.ok(WHITELIST.includes(operation), `the service-only operation ${operation} must stay whitelisted`)
+  }
+  for (const operation of otherRows) {
+    assert.ok(WHITELIST.includes(operation), `the HMI operation ${operation} must stay whitelisted`)
   }
 
   for (const name of toolNames) {
@@ -418,7 +433,7 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
     )
   }
   for (const operation of WHITELIST) {
-    if (serviceOnly.includes(operation)) continue
+    if (serviceOnly.includes(operation) || otherRows.includes(operation)) continue
     const expectedTool = operation.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase()
     assert.ok(toolNames.includes(expectedTool), `the operation ${operation} has no tool named ${expectedTool}`)
   }

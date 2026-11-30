@@ -160,6 +160,7 @@ namespace TiaOpennessV17Min.Controller
                 "PlcChecksum", "SyncScan",
                 "ShowBlocksInEditor",
                 "ProjectLibrary",
+                "HmiInventory", "HmiScreenDetail", "HmiExport", "HmiCompile", "HmiValidate", "HmiCrossCheck",
             };
             RequireEqual(expected.Length.ToString(), all.Count.ToString(), "the whitelist size");
             for (int i = 0; i < expected.Length; i++)

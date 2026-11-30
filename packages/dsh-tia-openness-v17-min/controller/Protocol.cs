@@ -104,6 +104,18 @@ namespace TiaOpennessV17Min.Controller
         // copies, including the export/import round trip and the instance side.
         public const string ProjectLibrary = "ProjectLibrary";
 
+        // Classic HMI (OperationsHmi*.cs). Two manual chapters share this family:
+        // "Functions for accessing the data of an HMI device" (inventory, compile)
+        // and "Importing/exporting data of an HMI device" (export). The edit side
+        // is out of scope in this slice; `HmiValidate` and `HmiCrossCheck` are pure
+        // file readers and need no project at all.
+        public const string HmiInventory = "HmiInventory";
+        public const string HmiScreenDetail = "HmiScreenDetail";
+        public const string HmiExport = "HmiExport";
+        public const string HmiCompile = "HmiCompile";
+        public const string HmiValidate = "HmiValidate";
+        public const string HmiCrossCheck = "HmiCrossCheck";
+
         private static readonly string[] Names =
         {
             OpenProject, ExportBlocks, ImportBlocks, CompilePlc, CloseProject,
@@ -117,6 +129,7 @@ namespace TiaOpennessV17Min.Controller
             PlcChecksum, SyncScan,
             ShowBlocksInEditor,
             ProjectLibrary,
+            HmiInventory, HmiScreenDetail, HmiExport, HmiCompile, HmiValidate, HmiCrossCheck,
         };
 
         /// <summary>The whitelist in declaration order; used by diagnostics and the self test.</summary>

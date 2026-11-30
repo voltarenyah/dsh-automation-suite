@@ -706,7 +706,30 @@ export const SECTIONS = [
     pre: ['D'],
     reject: ['R3', 'R9'],
     default: 'none',
-    note: 'HMI（WinCC）数据面：画面、模板、周期、文本/图形列表、连接、标签、VB 脚本。控制器对 Hmi.* 命名空间 0 引用。',
+    note:
+      'HMI（WinCC）数据面：画面、模板、周期、文本/图形列表、连接、标签、VB 脚本。**已并入本插件**（决策 D44），' +
+      '能力写成 `./hmi` 工具行、算子进 `controller/OperationsHmi*.cs`；本页状态随 #28–#31 逐条更新，' +
+      '方案见 `docs/HMI-PLAN.md`。',
+    leaves: {
+      'Enumerating tags of an HMI tag table': {
+        status: 'partial',
+        note: '部分：`hmi_inventory`（#28）枚举 HMI 变量表与变量计数；变量级属性尚未单独暴露。',
+      },
+      'Deleting a cycle': { status: 'none', note: '未适配：删周期属 L2 以后的写面，本轮不做。' },
+      'Deleting a text list': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting a graphic list': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting a connection': { status: 'none', note: '未适配：集成连接不可枚举（见下），删除更不在本轮。' },
+      'Creating user-defined screen folders': { status: 'none', note: '未适配：建文件夹属写面。' },
+      'Deleting a screen from a folder': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting a screen template from a folder': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting all screens from a folder': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Creating user-defined folders for HMI tags': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting an individual tag from an HMI tag table': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting a tag table from a folder': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Creating user-defined script folders': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting a VB script from a folder': { status: 'none', note: '未适配：写面不在本轮范围。' },
+      'Deleting a user-defined folder of an HMI device': { status: 'none', note: '未适配：写面不在本轮范围。' },
+    },
   },
 
   // ------------------------------------------------------------ PLC
@@ -1237,7 +1260,73 @@ export const SECTIONS = [
     pre: ['D'],
     reject: ['R3', 'R9'],
     default: 'none',
-    note: 'HMI 侧导入导出（画面、模板、永久区域、弹出/滑入画面、文本/图形列表、连接、周期、标签、VB 脚本）；全部未适配。',
+    note:
+      'HMI 侧导入导出（画面、模板、永久区域、弹出/滑入画面、文本/图形列表、连接、周期、标签、VB 脚本）。' +
+      '导出侧自 #29 起落进 `hmi_export`（整屏 XML + 清单 + 读回校验）；导入侧仍是 L2，本轮不做。',
+    leaves: {
+      'Overview of exportable screen objects': {
+        status: 'partial',
+        note: '部分：`hmi_export` 递归导出四类画面家族，导出范围以清单为准。',
+      },
+      'Exporting all screens of an HMI device': {
+        status: 'done',
+        note: '已实现：`hmi_export`（#29），整屏 XML + `_manifest.json`（屏号/面板实例数/SHA-256）。',
+      },
+      'Exporting a screen from a screen folder': { status: 'done', note: '已实现：`hmi_export` 按用户文件夹递归落盘。' },
+      'Exporting all screen templates of an HMI device': { status: 'done', note: '已实现：画面模板家族同样走 `hmi_export`。' },
+      'Exporting screen templates from a folder': { status: 'done', note: '已实现：模板用户文件夹递归导出。' },
+      'Exporting a pop-up screen': { status: 'done', note: '已实现：弹窗家族独立落盘。' },
+      'Exporting a slide-in screen': { status: 'done', note: '已实现：滑入画面家族独立落盘。' },
+      'Exporting a screen with a faceplate instance': {
+        status: 'done',
+        note: '已实现：整屏导出不丢面板实例，清单里 `faceplateInstanceCount` 之和可断言守恒。',
+      },
+      'Exporting permanent areas': { status: 'none', note: '未适配：全局画面/永久区域尚未走 `hmi_export`。' },
+      'Exporting cycles': { status: 'done', note: '已实现：`hmi_export` 的 `cycles` 分类。' },
+      'Exporting HMI tag tables': { status: 'done', note: '已实现：`hmi_export` 的 `tag_tables` 分类。' },
+      'Exporting an individual tag from an HMI tag table': {
+        status: 'none',
+        note: '未适配：单变量导出未暴露（表级导出覆盖了评审需要）。',
+      },
+      'Exporting VB scripts': { status: 'done', note: '已实现：`hmi_export` 的 `scripts` 分类。' },
+      'Exporting VB scripts from a folder': { status: 'done', note: '已实现：脚本用户文件夹递归导出。' },
+      'Exporting text lists from an HMI device': { status: 'done', note: '已实现：`hmi_export` 的 `text_lists` 分类。' },
+      'Exporting graphic lists': { status: 'done', note: '已实现：`hmi_export` 的 `graphic_lists` 分类。' },
+      'Exporting connections': {
+        status: 'none',
+        note: '不可枚举，从变量 XML 反推：`hmi.Connections` 实测返回 0（集成连接不暴露给 API），' +
+          '连接名由 `hmi_cross_check` 从 `<Connection>` 元素聚合。',
+      },
+      'Importing screens to an HMI device': { status: 'none', note: '未适配：导入是 L2，本轮只建静态预检。' },
+      'Importing permanent areas': { status: 'none', note: '未适配：L2。' },
+      'Importing screen templates': { status: 'none', note: '未适配：L2。' },
+      'Importing a pop-up screen': { status: 'none', note: '未适配：L2。' },
+      'Importing a slide-in screen': { status: 'none', note: '未适配：L2。' },
+      'Importing a screen with a faceplate instance': { status: 'none', note: '未适配：L2。' },
+      'Importing cycles': { status: 'none', note: '未适配：L2。' },
+      'Importing HMI tag table': { status: 'none', note: '未适配：L2。' },
+      'Importing an individual tag into an HMI tag table': { status: 'none', note: '未适配：L2。' },
+      'Special considerations for the export/import of HMI tags': {
+        status: 'partial',
+        note: '部分：`hmi_validate` 的 `root_object` 检查覆盖"单变量 XML 拿去导表"这一类。',
+      },
+      'Importing VB scripts': { status: 'none', note: '未适配：L2。' },
+      'Importing a text list into an HMI device': { status: 'none', note: '未适配：L2。' },
+      'Importing a graphic list': { status: 'none', note: '未适配：L2。' },
+      'Importing connections': { status: 'none', note: '未适配：集成连接不支持导出/导入（REFUSALS.R3）。' },
+      'Structure of an XML file': {
+        status: 'partial',
+        note: '部分：`hmi_validate`（#30）解析根对象、ID 唯一性、屏号、面板类型与派生属性五类结构。',
+      },
+      'Structure of the data for importing/exporting': {
+        status: 'partial',
+        note: '部分：清单契约见 `docs/OUTPUT-CONTRACT.md` 的 HMI 章节与 `_manifest.json`。',
+      },
+      'Advanced XML formats for export/import of text lists': {
+        status: 'none',
+        note: '未适配：高级文本列表格式本轮不涉及。',
+      },
+    },
   },
   {
     path: ['Export/import', 'Export/Import Watch & Force Table'],
@@ -1453,5 +1542,36 @@ export const SCOPES = [
       { title: 'Downloading PLCs of R/H System', reason: '冗余站下载（RHDownloadProvider），同上' },
       { title: 'Downloading PC System', reason: 'PC 站（WinCC 等）下载，不是 PLC 下载' },
     ],
+  },
+  {
+    id: 'hmi-classic',
+    label: '经典 HMI',
+    summary:
+      'TIA Portal V17 经典 HMI（Comfort / Basic / RT Advanced）：只读盘点 → 批量导出 → 编译校验 → 受控编辑。' +
+      '能力形态是「整屏 XML 交换」，不是控件级对象模型；没有下载（`HmiTarget` 没有 `DownloadProvider`）、' +
+      '没有 Unified（V17 程序集里 `HmiUnified` 类型数 = 0）、没有多用户、没有 WinCC RT Professional。' +
+      '方案见 `packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`，决策 D44。',
+    section: ['TIA Portal Openness API', 'Functions for accessing the data of an HMI device'],
+    groups: [
+      { label: '画面', titles: ['Creating user-defined screen folders', 'Deleting a screen from a folder'] },
+      { label: '模板', titles: ['Deleting a screen template from a folder'] },
+      { label: '批量删除', titles: ['Deleting all screens from a folder'] },
+      { label: '周期', titles: ['Deleting a cycle'] },
+      { label: '文本列表', titles: ['Deleting a text list'] },
+      { label: '图形列表', titles: ['Deleting a graphic list'] },
+      { label: '连接', titles: ['Deleting a connection'] },
+      {
+        label: '变量表',
+        titles: [
+          'Creating user-defined folders for HMI tags',
+          'Enumerating tags of an HMI tag table',
+          'Deleting an individual tag from an HMI tag table',
+          'Deleting a tag table from a folder',
+        ],
+      },
+      { label: 'VB 脚本', titles: ['Creating user-defined script folders', 'Deleting a VB script from a folder'] },
+      { label: '用户文件夹', titles: ['Deleting a user-defined folder of an HMI device'] },
+    ],
+    excluded: [],
   },
 ]

@@ -70,6 +70,33 @@ export const OPERATIONS = [
      * master copies, instance creation and update, and library housekeeping.
      */
     'ProjectLibrary',
+    /**
+     * Classic HMI (`./hmi` row, decision D44). Two manual chapters share the
+     * family: "Functions for accessing the data of an HMI device" (`HmiInventory`,
+     * `HmiCompile`) and "Importing/exporting data of an HMI device" (`HmiExport`).
+     * `HmiValidate` and `HmiCrossCheck` are pure file readers: they never open TIA
+     * and therefore also work in a session that has no project open.
+     */
+    'HmiInventory',
+    /**
+     * One screen at a time: control counts by element, faceplate instances with
+     * their interface bindings, and the HMI tags the screen references. Exports the
+     * requested screens into the `output_dir` the caller passes first (Openness
+     * `Export` never overwrites), then parses them.
+     */
+    'HmiScreenDetail',
+    /**
+     * Batch export of screens/pop-ups/slide-ins/templates/tag tables/text lists/
+     * graphic lists/scripts into one directory tree plus `_manifest.json`
+     * (`targets`, including `screenNumber` and `faceplateInstanceCount`).
+     */
+    'HmiExport',
+    /** `ICompilable.Compile()` on an HMI target: state, error/warning counts, messages. */
+    'HmiCompile',
+    /** Static pre-import validation of HMI XML files: the five checks of issue #30. No project needed. */
+    'HmiValidate',
+    /** HMI tag ↔ PLC tag cross check, derived from exported XML. No project needed. */
+    'HmiCrossCheck',
 ];
 export const OPERATION_SET = new Set(OPERATIONS);
 export function isOperation(value) {
