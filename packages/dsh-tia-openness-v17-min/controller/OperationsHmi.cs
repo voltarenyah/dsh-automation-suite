@@ -507,7 +507,17 @@ namespace TiaOpennessV17Min.Controller
         {
             XElement root = document.Root;
             if (root == null) return null;
-            foreach (XElement child in root.Elements()) return child.Name.LocalName;
+            // A TIA XML export is <Document><Engineering/><DocumentInfo/><the object/>. The object is
+            // therefore the first child that is neither of the two document-level elements.
+            // Measured on a real export 2026-11-30: root children were
+            // Engineering | DocumentInfo | Hmi.Screen.Screen.
+            foreach (XElement child in root.Elements())
+            {
+                string name = child.Name.LocalName;
+                if (string.Equals(name, "Engineering", StringComparison.Ordinal)) continue;
+                if (string.Equals(name, "DocumentInfo", StringComparison.Ordinal)) continue;
+                return name;
+            }
             return root.Name.LocalName;
         }
 

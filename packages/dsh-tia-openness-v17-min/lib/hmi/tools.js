@@ -138,21 +138,25 @@ export function registerHmiTools(ctx, dependencies) {
         name: 'hmi_inventory',
         description: 'Read-only inventory of the classic HMI in the open project: per HMI device, the panel type identifier and ' +
             'the counts of screens, pop-ups, slide-ins, screen templates, tag tables with their tag totals, text lists, ' +
-            'graphic lists, cycles and VB scripts, plus the faceplate-instance total. Metadata only — it never exports ' +
-            'an XML file, which is why it answers "how big is this HMI" in seconds instead of 52 s / 59 MB. ' +
-            'Use include to narrow the families, max_items to bound each listing (truncation only, no offset) and ' +
-            'recursive=false to skip user sub-folders. `connections.total` is 0 by fact, not by failure: integrated ' +
-            'connections are not enumerable through the API, so the names must be derived from exported tag XML ' +
-            '(hmi_cross_check). A project with no HMI device returns `devices: []` plus an explanation instead of an error.',
+            'graphic lists, cycles and VB scripts. Counts come from the object model and never touch the project. The one ' +
+            'costly number is the faceplate total: faceplate instances exist only inside screen XML (the object model has ' +
+            'no faceplate instance type), so they are counted by exporting each screen to one reused temporary file — ' +
+            'seconds per hundred screens, reported in `faceplateScan`. Drop `faceplates` from include to skip that scan ' +
+            'and get a pure-metadata answer. Use include to narrow the families, max_items to bound each listing ' +
+            '(truncation only, no offset) and recursive=false to skip user sub-folders. `connections.total` is 0 by ' +
+            'fact, not by failure: integrated connections are not enumerable through the API, so the names must be ' +
+            'derived from exported tag XML (hmi_cross_check). A project with no HMI device returns `devices: []` plus ' +
+            'an explanation instead of an error.',
         parameters: {
             device_name: { type: 'string', description: 'Only this HMI device; omit for every HMI device in the project.' },
             include: {
                 type: 'array',
                 items: {
                     type: 'string',
-                    enum: ['screens', 'popups', 'slideins', 'templates', 'tags', 'text_lists', 'graphics', 'cycles', 'scripts'],
+                    enum: ['screens', 'popups', 'slideins', 'templates', 'tags', 'text_lists', 'graphics', 'cycles', 'scripts', 'faceplates'],
                 },
-                description: 'Which families to report (default: all of them).',
+                description: "Which families to report (default: all of them, including the faceplate scan). Drop 'faceplates' to skip " +
+                    'the screen-XML scan.',
             },
             recursive: {
                 type: 'boolean',
@@ -171,8 +175,9 @@ export function registerHmiTools(ctx, dependencies) {
             const params = {};
             if (args.device_name !== undefined)
                 params['device_name'] = args.device_name;
-            if (args.include !== undefined)
-                params['include'] = args.include;
+            params['include'] = args.include ?? [
+                'screens', 'popups', 'slideins', 'templates', 'tags', 'text_lists', 'graphics', 'cycles', 'scripts', 'faceplates',
+            ];
             params['recursive'] = args.recursive ?? true;
             params['max_items'] = args.max_items ?? 1000;
             return asJsonOutcome(await runOperation(dependencies, 'HmiInventory', params, exec.signal));
@@ -249,6 +254,10 @@ export function registerHmiTools(ctx, dependencies) {
                 items: { type: 'string' },
                 description: 'Export only these screens by name; the other families are unaffected.',
             },
+            max_items: {
+                type: 'integer',
+                description: 'Maximum targets/failures listed in the result (default 1000). `total` and `truncated` stay truthful.',
+            },
             write_manifest: { type: 'boolean', description: 'Write `_manifest.json` (default true).' },
             export_options: {
                 type: 'string',
@@ -267,6 +276,7 @@ export function registerHmiTools(ctx, dependencies) {
                 categories: args.categories ?? ['screens', 'popups', 'slideins', 'templates', 'tag_tables', 'text_lists', 'graphic_lists', 'cycles', 'scripts'],
                 screen_kinds: args.screen_kinds ?? ['screens', 'popups', 'slideins', 'templates'],
                 write_manifest: args.write_manifest ?? true,
+                max_items: args.max_items ?? 1000,
                 export_options: args.export_options ?? 'none',
                 dry_run: args.dry_run ?? true,
             };
