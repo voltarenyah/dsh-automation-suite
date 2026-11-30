@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T04:30:08.5372284Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Advanced</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.Screen.Screen ID="0">
+    <AttributeList>
+      <ActiveLayer>9</ActiveLayer>
+      <BackColor>58, 120, 120</BackColor>
+      <GridColor>0, 0, 0</GridColor>
+      <Height>480</Height>
+      <Name>0002_Faceplate</Name>
+      <Number>2</Number>
+      <Visible>true</Visible>
+      <Width>800</Width>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Screen.ScreenLayer ID="A" CompositionName="Layers">
+        <AttributeList>
+          <Index>0</Index>
+          <Name />
+          <VisibleES>false</VisibleES>
+        </AttributeList>
+        <ObjectList>
+          <Hmi.Screen.FaceplateInstance ID="118" CompositionName="ScreenItems">
+            <AttributeList>
+              <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@Divers@$@HMI_Does_Not_Exist V 9.9.9</FaceplateTypeName>
+              <Height>22</Height>
+              <Left>285</Left>
+              <ObjectName>HMI_Ghost_1</ObjectName>
+              <Resizing>KeepRatio</Resizing>
+              <TabIndex>-1</TabIndex>
+              <Top>396</Top>
+              <Width>128</Width>
+            </AttributeList>
+          </Hmi.Screen.FaceplateInstance>
+        </ObjectList>
+      </Hmi.Screen.ScreenLayer>
+    </ObjectList>
+  </Hmi.Screen.Screen>
+</Document>

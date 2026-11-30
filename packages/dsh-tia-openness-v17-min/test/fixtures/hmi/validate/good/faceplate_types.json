@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "types": [
+    "999_Bibliotheque@$@Fonctions Procede@$@Divers@$@HMI_H_M_S V 2.5.1",
+    "999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0",
+    "999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Control V 2.5.0",
+    "999_Bibliotheque@$@IHM_Ecrans@$@Bandeau_Sup_Defaut V 2.5.0"
+  ]
+}

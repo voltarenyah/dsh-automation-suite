@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T04:30:08.5372284Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Advanced</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <!--
+    Three shapes that must stay silent, each measured on a real export:
+
+    1. A Line whose nested RangeAppearanceAnimation/Range carries its own
+       <Height>. Only the Line's own first <AttributeList> may be read
+       (research report 3.10-D), so the nested 999 must never be compared to
+       the Line's endpoints.
+    2. A Line with <Height> omitted entirely. "Missing = default value", never
+       zero (report 3.10-C), so the endpoints alone are not a contradiction.
+    3. An IOField whose FormatPattern is a numeric mask ("999.9") with
+       FieldLength 5 — 44 such IOFields exist in the reference project and their
+       FieldLength is the pattern's length, not its '?' count (0).
+  -->
+  <Hmi.Screen.Screen ID="0">
+    <AttributeList>
+      <ActiveLayer>9</ActiveLayer>
+      <BackColor>58, 120, 120</BackColor>
+      <GridColor>0, 0, 0</GridColor>
+      <Height>480</Height>
+      <Name>0005_Default_Shapes</Name>
+      <Number>5</Number>
+      <Visible>true</Visible>
+      <Width>800</Width>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Screen.ScreenLayer ID="A" CompositionName="Layers">
+        <AttributeList>
+          <Index>0</Index>
+          <Name />
+          <VisibleES>false</VisibleES>
+        </AttributeList>
+        <ObjectList>
+          <Hmi.Screen.Line ID="62" CompositionName="ScreenItems">
+            <AttributeList>
+              <Color>0, 255, 0</Color>
+              <EndLeft>558</EndLeft>
+              <EndTop>380</EndTop>
+              <Height>126</Height>
+              <Left>242</Left>
+              <LineWidth>5</LineWidth>
+              <ObjectName>Ligne_2</ObjectName>
+              <StartLeft>242</StartLeft>
+              <StartTop>254</StartTop>
+              <Top>254</Top>
+              <Width>316</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.RangeAppearanceAnimation ID="63" CompositionName="Animations">
+                <AttributeList>
+                  <Name>RangeAppearanceAnimation</Name>
+                </AttributeList>
+                <ObjectList>
+                  <Hmi.Dynamic.Range ID="67" CompositionName="RangeValues">
+                    <AttributeList>
+                      <BackColor>255, 0, 0</BackColor>
+                      <Height>999</Height>
+                      <Left>0</Left>
+                      <Width>1</Width>
+                    </AttributeList>
+                  </Hmi.Dynamic.Range>
+                </ObjectList>
+              </Hmi.Dynamic.RangeAppearanceAnimation>
+            </ObjectList>
+          </Hmi.Screen.Line>
+          <Hmi.Screen.Line ID="69" CompositionName="ScreenItems">
+            <AttributeList>
+              <Color>0, 255, 0</Color>
+              <EndLeft>600</EndLeft>
+              <EndTop>100</EndTop>
+              <Left>100</Left>
+              <LineWidth>3</LineWidth>
+              <ObjectName>Ligne_3</ObjectName>
+              <StartLeft>100</StartLeft>
+              <StartTop>100</StartTop>
+              <Top>100</Top>
+              <Width>500</Width>
+            </AttributeList>
+          </Hmi.Screen.Line>
+          <Hmi.Screen.IOField ID="F3" CompositionName="ScreenItems">
+            <AttributeList>
+              <DataFormat>Decimal</DataFormat>
+              <FieldLength>5</FieldLength>
+              <FormatPattern>999.9</FormatPattern>
+              <Height>34</Height>
+              <Left>252</Left>
+              <Mode>Input</Mode>
+              <ObjectName>Champ d'E/S_3</ObjectName>
+              <TabIndex>-1</TabIndex>
+              <Top>200</Top>
+              <Width>120</Width>
+            </AttributeList>
+          </Hmi.Screen.IOField>
+          <Hmi.Screen.IOField ID="A5" CompositionName="ScreenItems">
+            <AttributeList>
+              <DataFormat>String</DataFormat>
+              <FieldLength>8</FieldLength>
+              <FormatPattern>????????</FormatPattern>
+              <Height>34</Height>
+              <Left>252</Left>
+              <Mode>Output</Mode>
+              <ObjectName>Champ d'E/S_4</ObjectName>
+              <TabIndex>-1</TabIndex>
+              <Top>240</Top>
+              <Width>120</Width>
+            </AttributeList>
+          </Hmi.Screen.IOField>
+        </ObjectList>
+      </Hmi.Screen.ScreenLayer>
+    </ObjectList>
+  </Hmi.Screen.Screen>
+</Document>

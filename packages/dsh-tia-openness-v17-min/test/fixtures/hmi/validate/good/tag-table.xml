@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T04:28:49.4649229Z</Created>
+    <ExportSetting>None</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Advanced</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.Tag.TagTable ID="0">
+    <AttributeList>
+      <Name>Default tag table</Name>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Tag.Tag ID="1" CompositionName="Tags">
+        <AttributeList>
+          <Name>Cav_A_Run</Name>
+          <Connection>HMI_Liaison_1</Connection>
+          <DataType>Bool</DataType>
+        </AttributeList>
+        <LinkList>
+          <ControllerTag TargetID="@OpenLink">
+            <Name>DB_Cav_A.Run</Name>
+          </ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="2" CompositionName="Tags">
+        <AttributeList>
+          <Name>Cav_A_Level</Name>
+          <Connection>HMI_Liaison_1</Connection>
+          <DataType>Real</DataType>
+        </AttributeList>
+        <LinkList>
+          <ControllerTag TargetID="@OpenLink">
+            <Name>DB_Cav_A.Level</Name>
+          </ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+    </ObjectList>
+  </Hmi.Tag.TagTable>
+</Document>

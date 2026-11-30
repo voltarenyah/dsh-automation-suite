@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T04:30:08.5372284Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Advanced</DisplayName>
+        <DisplayVersion>V17 Update 7</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <Hmi.Screen.Screen ID="0">
+    <AttributeList>
+      <ActiveLayer>9</ActiveLayer>
+      <BackColor>58, 120, 120</BackColor>
+      <GridColor>0, 0, 0</GridColor>
+      <Height>480</Height>
+      <Name>0001_Start</Name>
+      <Number>1</Number>
+      <Visible>true</Visible>
+      <Width>800</Width>
+    </AttributeList>
+    <LinkList>
+      <Template TargetID="@OpenLink">
+        <Name>PC_Bandeaux</Name>
+      </Template>
+    </LinkList>
+    <ObjectList>
+      <MultilingualText ID="2" CompositionName="HelpText">
+        <ObjectList>
+          <MultilingualTextItem ID="3" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-GB</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <Hmi.Screen.ScreenLayer ID="A" CompositionName="Layers">
+        <AttributeList>
+          <Index>0</Index>
+          <Name />
+          <VisibleES>false</VisibleES>
+        </AttributeList>
+        <ObjectList>
+          <Hmi.Screen.Rectangle ID="B" CompositionName="ScreenItems">
+            <AttributeList>
+              <BackColor>200, 200, 200</BackColor>
+              <BorderColor>24, 28, 49</BorderColor>
+              <Height>38</Height>
+              <Left>180</Left>
+              <ObjectName>Rectangle_15</ObjectName>
+              <RoundCornerHeight>0</RoundCornerHeight>
+              <RoundCornerWidth>0</RoundCornerWidth>
+              <Top>82</Top>
+              <Width>440</Width>
+            </AttributeList>
+          </Hmi.Screen.Rectangle>
+          <Hmi.Screen.Button ID="C" CompositionName="ScreenItems">
+            <AttributeList>
+              <BackColor>61, 61, 61</BackColor>
+              <BorderColor>255, 255, 255</BorderColor>
+              <Height>51</Height>
+              <Left>620</Left>
+              <ObjectName>Bouton_1</ObjectName>
+              <TabIndex>0</TabIndex>
+              <Top>24</Top>
+              <Width>120</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.RangeAppearanceAnimation ID="D" CompositionName="Animations">
+                <AttributeList>
+                  <Name>RangeAppearanceAnimation</Name>
+                </AttributeList>
+                <ObjectList>
+                  <Hmi.Dynamic.Range ID="E" CompositionName="RangeValues">
+                    <AttributeList>
+                      <BackColor>255, 0, 0</BackColor>
+                      <ForeColor>0, 0, 0</ForeColor>
+                    </AttributeList>
+                  </Hmi.Dynamic.Range>
+                </ObjectList>
+              </Hmi.Dynamic.RangeAppearanceAnimation>
+            </ObjectList>
+          </Hmi.Screen.Button>
+          <Hmi.Screen.Line ID="62" CompositionName="ScreenItems">
+            <AttributeList>
+              <Color>0, 255, 0</Color>
+              <EndLeft>558</EndLeft>
+              <EndTop>380</EndTop>
+              <Height>126</Height>
+              <Left>242</Left>
+              <LineWidth>5</LineWidth>
+              <ObjectName>Ligne_2</ObjectName>
+              <StartLeft>242</StartLeft>
+              <StartTop>254</StartTop>
+              <Top>254</Top>
+              <UseDesignColorSchema>false</UseDesignColorSchema>
+              <Width>316</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.RangeAppearanceAnimation ID="63" CompositionName="Animations">
+                <AttributeList>
+                  <Name>RangeAppearanceAnimation</Name>
+                </AttributeList>
+                <ObjectList>
+                  <Hmi.Dynamic.Range ID="67" CompositionName="RangeValues">
+                    <AttributeList>
+                      <BackColor>255, 0, 0</BackColor>
+                    </AttributeList>
+                  </Hmi.Dynamic.Range>
+                </ObjectList>
+              </Hmi.Dynamic.RangeAppearanceAnimation>
+            </ObjectList>
+          </Hmi.Screen.Line>
+          <Hmi.Screen.IOField ID="A4" CompositionName="ScreenItems">
+            <AttributeList>
+              <BackColor>255, 255, 255</BackColor>
+              <BorderColor>71, 73, 87</BorderColor>
+              <DataFormat>String</DataFormat>
+              <FieldLength>8</FieldLength>
+              <FormatPattern>????????</FormatPattern>
+              <Height>34</Height>
+              <HorizontalAlignment>Center</HorizontalAlignment>
+              <Left>252</Left>
+              <Mode>Output</Mode>
+              <ObjectName>Champ d'E/S_2</ObjectName>
+              <TabIndex>-1</TabIndex>
+              <Top>169</Top>
+              <Width>120</Width>
+            </AttributeList>
+          </Hmi.Screen.IOField>
+          <Hmi.Screen.FaceplateInstance ID="118" CompositionName="ScreenItems">
+            <AttributeList>
+              <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@Divers@$@HMI_H_M_S V 2.5.1</FaceplateTypeName>
+              <Height>22</Height>
+              <Left>285</Left>
+              <ObjectName>HMI_H_M_S_1</ObjectName>
+              <Resizing>KeepRatio</Resizing>
+              <TabIndex>-1</TabIndex>
+              <Top>396</Top>
+              <Width>128</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Screen.InterfacePropertySimple ID="119" CompositionName="Interface">
+                <AttributeList>
+                  <Name>H_M_S</Name>
+                </AttributeList>
+                <ObjectList>
+                  <Hmi.Dynamic.TagConnectionDynamic ID="11A" CompositionName="Dynamic">
+                    <AttributeList>
+                      <Indirect>false</Indirect>
+                    </AttributeList>
+                    <LinkList>
+                      <Tag TargetID="@OpenLink">
+                        <Name>HMI_Cav_A_DPO_hms</Name>
+                      </Tag>
+                    </LinkList>
+                  </Hmi.Dynamic.TagConnectionDynamic>
+                </ObjectList>
+              </Hmi.Screen.InterfacePropertySimple>
+            </ObjectList>
+          </Hmi.Screen.FaceplateInstance>
+        </ObjectList>
+      </Hmi.Screen.ScreenLayer>
+    </ObjectList>
+  </Hmi.Screen.Screen>
+</Document>
