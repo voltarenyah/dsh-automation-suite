@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A screen with no faceplate and no control at all: the "nothing to report" path.
+  `Number` is absent on purpose — `ExportOptions.None` omits it (measured 2026-11-30),
+  so the reader must not invent a screen number.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo />
+  <Hmi.Screen.ScreenPopup ID="0">
+    <AttributeList>
+      <Height>200</Height>
+      <Name>9000_Empty</Name>
+      <Visible>true</Visible>
+      <Width>300</Width>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Screen.ScreenLayer ID="A" CompositionName="Layers">
+        <AttributeList>
+          <Layer>0</Layer>
+          <Name>Default</Name>
+        </AttributeList>
+        <ObjectList />
+      </Hmi.Screen.ScreenLayer>
+    </ObjectList>
+  </Hmi.Screen.ScreenPopup>
+</Document>

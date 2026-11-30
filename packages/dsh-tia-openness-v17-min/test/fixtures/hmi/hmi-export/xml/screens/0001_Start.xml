@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A trimmed screen export: the document shell a real TIA export has
+  (Engineering | DocumentInfo | <the object>), the object's own AttributeList with the
+  name, and nine faceplate instances over three faceplate types.
+
+  Deliberately shaped like a real export from the reference project (research report §3.9):
+  the faceplate instances are what an export is most likely to drop silently, so the
+  fixture carries a known count (9) that the test asserts end to end.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T10:00:00</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+  </DocumentInfo>
+  <Hmi.Screen.Screen ID="0">
+    <AttributeList>
+      <ActiveLayer>9</ActiveLayer>
+      <BackColor>58, 120, 120</BackColor>
+      <Height>480</Height>
+      <Name>0001_Start</Name>
+      <Width>640</Width>
+    </AttributeList>
+    <LinkList>
+      <Template TargetID="@OpenLink"><Name>Template_1</Name></Template>
+    </LinkList>
+    <ObjectList>
+      <Hmi.Screen.FaceplateInstance ID="21" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Appel_1</ObjectName>
+          <Height>120</Height><Left>0</Left><Top>0</Top><Width>200</Width><TabIndex>1</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="22" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Appel_2</ObjectName>
+          <Height>120</Height><Left>200</Left><Top>0</Top><Width>200</Width><TabIndex>2</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="23" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Appel_3</ObjectName>
+          <Height>120</Height><Left>400</Left><Top>0</Top><Width>200</Width><TabIndex>3</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="24" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Appel_4</ObjectName>
+          <Height>120</Height><Left>0</Left><Top>120</Top><Width>200</Width><TabIndex>4</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="25" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Control V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Control_1</ObjectName>
+          <Height>120</Height><Left>0</Left><Top>240</Top><Width>200</Width><TabIndex>5</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="26" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Control V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Control_2</ObjectName>
+          <Height>120</Height><Left>200</Left><Top>240</Top><Width>200</Width><TabIndex>6</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="27" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Control V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Control_3</ObjectName>
+          <Height>120</Height><Left>400</Left><Top>240</Top><Width>200</Width><TabIndex>7</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="28" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@IHM_Ecrans@$@Bandeau_Sup_Defaut V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Bandeau_1</ObjectName>
+          <Height>60</Height><Left>0</Left><Top>420</Top><Width>640</Width><TabIndex>8</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="29" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@IHM_Ecrans@$@Bandeau_Sup_Defaut V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Bandeau_2</ObjectName>
+          <Height>60</Height><Left>0</Left><Top>420</Top><Width>640</Width><TabIndex>9</TabIndex>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+    </ObjectList>
+  </Hmi.Screen.Screen>
+</Document>

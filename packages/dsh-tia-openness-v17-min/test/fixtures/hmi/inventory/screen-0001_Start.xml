@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Trimmed but shape-faithful export of a real screen (`0001_Start`, measured 2026-11-30).
+
+  It keeps every element the reader classifies and one element per warning path:
+  two buttons and a text field (counted by `Hmi.Screen.*` name), one faceplate
+  instance with two interface-property bindings, a referenced tag that appears
+  twice (dedupe), an unknown `Hmi.Screen.*` item (counted, not a warning) and one
+  non-`Hmi.Screen.*` element that carries a composition marker (a warning).
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo />
+  <Hmi.Screen.Screen ID="0">
+    <AttributeList>
+      <ActiveLayer>9</ActiveLayer>
+      <BackColor>58, 120, 120</BackColor>
+      <Height>480</Height>
+      <Name>0001_Start</Name>
+      <Number>1</Number>
+      <Visible>true</Visible>
+      <Width>800</Width>
+    </AttributeList>
+    <LinkList>
+      <Template TargetID="@OpenLink">
+        <Name>PC_Bandeaux</Name>
+      </Template>
+    </LinkList>
+    <ObjectList>
+      <Hmi.Screen.ScreenLayer ID="A" CompositionName="Layers">
+        <AttributeList>
+          <Layer>0</Layer>
+          <Name>Default</Name>
+        </AttributeList>
+        <ObjectList>
+          <Hmi.Screen.Button ID="4" CompositionName="ScreenItems">
+            <AttributeList>
+              <Height>51</Height>
+              <Left>10</Left>
+              <Name>Bouton_1</Name>
+              <ObjectName>Bouton_1</ObjectName>
+              <Top>12</Top>
+              <Width>120</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.TagConnectionDynamic ID="5">
+                <ObjectList>
+                  <Hmi.Dynamic.TagProperty ID="6">
+                    <LinkList>
+                      <Tag TargetID="@OpenLink">
+                        <Name>Cav_A.Name_DF</Name>
+                      </Tag>
+                    </LinkList>
+                  </Hmi.Dynamic.TagProperty>
+                </ObjectList>
+              </Hmi.Dynamic.TagConnectionDynamic>
+            </ObjectList>
+          </Hmi.Screen.Button>
+          <Hmi.Screen.Button ID="8" CompositionName="ScreenItems">
+            <AttributeList>
+              <Height>51</Height>
+              <Left>140</Left>
+              <Name>Bouton_2</Name>
+              <ObjectName>Bouton_2</ObjectName>
+              <Top>12</Top>
+              <Width>120</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.TagConnectionDynamic ID="9">
+                <ObjectList>
+                  <Hmi.Dynamic.TagProperty ID="10">
+                    <LinkList>
+                      <Tag TargetID="@OpenLink">
+                        <Name>Cav_A.Name_DF</Name>
+                      </Tag>
+                    </LinkList>
+                  </Hmi.Dynamic.TagProperty>
+                </ObjectList>
+              </Hmi.Dynamic.TagConnectionDynamic>
+            </ObjectList>
+          </Hmi.Screen.Button>
+          <Hmi.Screen.TextField ID="11" CompositionName="ScreenItems">
+            <AttributeList>
+              <Height>24</Height>
+              <Left>300</Left>
+              <Name>Champ de texte_2</Name>
+              <ObjectName>Champ de texte_2</ObjectName>
+              <Top>12</Top>
+              <Width>200</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.TagConnectionDynamic ID="12">
+                <ObjectList>
+                  <Hmi.Dynamic.TagProperty ID="13">
+                    <LinkList>
+                      <Tag TargetID="@OpenLink">
+                        <Name>Cav_A.Mode</Name>
+                      </Tag>
+                    </LinkList>
+                  </Hmi.Dynamic.TagProperty>
+                </ObjectList>
+              </Hmi.Dynamic.TagConnectionDynamic>
+            </ObjectList>
+          </Hmi.Screen.TextField>
+          <Hmi.Screen.FaceplateInstance ID="118" CompositionName="ScreenItems">
+            <AttributeList>
+              <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0</FaceplateTypeName>
+              <Height>240</Height>
+              <Left>285</Left>
+              <ObjectName>VQM_Appel_1</ObjectName>
+              <Top>100</Top>
+              <Width>400</Width>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Screen.InterfacePropertySimple ID="119">
+                <AttributeList>
+                  <Name>Actuator_Definition</Name>
+                </AttributeList>
+                <ObjectList>
+                  <Hmi.Dynamic.TagConnectionDynamic ID="120">
+                    <ObjectList>
+                      <Hmi.Dynamic.TagProperty ID="121">
+                        <LinkList>
+                          <Tag TargetID="@OpenLink">
+                            <Name>BPI_Int_Left_VQM_DB_Cav_A_HMI</Name>
+                          </Tag>
+                        </LinkList>
+                      </Hmi.Dynamic.TagProperty>
+                    </ObjectList>
+                  </Hmi.Dynamic.TagConnectionDynamic>
+                </ObjectList>
+              </Hmi.Screen.InterfacePropertySimple>
+              <Hmi.Screen.InterfacePropertySimple ID="122">
+                <AttributeList>
+                  <Name>H_M_S</Name>
+                </AttributeList>
+                <ObjectList>
+                  <Hmi.Dynamic.TagConnectionDynamic ID="123">
+                    <ObjectList>
+                      <Hmi.Dynamic.TagProperty ID="124">
+                        <LinkList>
+                          <Tag TargetID="@OpenLink">
+                            <Name>HMI_Cav_A_DPO_hms</Name>
+                          </Tag>
+                        </LinkList>
+                      </Hmi.Dynamic.TagProperty>
+                    </ObjectList>
+                  </Hmi.Dynamic.TagConnectionDynamic>
+                </ObjectList>
+              </Hmi.Screen.InterfacePropertySimple>
+            </ObjectList>
+          </Hmi.Screen.FaceplateInstance>
+          <Hmi.Screen.Mystery ID="200" CompositionName="ScreenItems">
+            <AttributeList>
+              <Name>Odd_1</Name>
+            </AttributeList>
+          </Hmi.Screen.Mystery>
+          <Hmi.Dynamic.UnknownWidget ID="201" CompositionName="ScreenItems">
+            <AttributeList>
+              <Name>Unknown_1</Name>
+            </AttributeList>
+          </Hmi.Dynamic.UnknownWidget>
+        </ObjectList>
+      </Hmi.Screen.ScreenLayer>
+    </ObjectList>
+  </Hmi.Screen.Screen>
+</Document>

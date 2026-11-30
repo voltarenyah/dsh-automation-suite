@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A pop-up screen export. Same document shell as a screen; the object element is
+  Hmi.Screen.ScreenPopup, which is what the read-back checks against the plan's category.
+  It carries <Number> because pop-ups have one, and two faceplate instances so the
+  per-family breakdown can be asserted separately from the screens family.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T10:00:00</Created>
+  </DocumentInfo>
+  <Hmi.Screen.ScreenPopup ID="0">
+    <AttributeList>
+      <Height>200</Height>
+      <Name>1000_Popup_Alarm</Name>
+      <Number>14000</Number>
+      <Width>400</Width>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Screen.FaceplateInstance ID="31" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Control V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Popup_1</ObjectName>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+      <Hmi.Screen.FaceplateInstance ID="32" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@IHM_Ecrans@$@Bandeau_Sup_Defaut V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Popup_2</ObjectName>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+    </ObjectList>
+  </Hmi.Screen.ScreenPopup>
+</Document>

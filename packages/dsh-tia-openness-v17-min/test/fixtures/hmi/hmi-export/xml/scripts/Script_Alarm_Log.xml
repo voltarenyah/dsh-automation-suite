@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A VB script. The component name of a VBScript export was NOT measured on the reference
+  project, so the read-back skips the root-element comparison for this family instead of
+  guessing an expectation that could fail a healthy export.
+
+  The element name below is a placeholder precisely because nothing asserts it.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T10:00:00</Created>
+  </DocumentInfo>
+  <Hmi.RuntimeScripting.VBScript ID="0">
+    <AttributeList>
+      <Name>Script_Alarm_Log</Name>
+    </AttributeList>
+  </Hmi.RuntimeScripting.VBScript>
+</Document>

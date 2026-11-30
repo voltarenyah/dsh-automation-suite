@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A screen template. Templates have NO number (research report §3.9: only screens and
+  pop-ups carry one), so this fixture deliberately has no <Number> — the manifest must
+  record screenNumber: null rather than 0.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T10:00:00</Created>
+  </DocumentInfo>
+  <Hmi.Screen.ScreenTemplate ID="0">
+    <AttributeList>
+      <Height>480</Height>
+      <Name>PC_Bandeaux</Name>
+      <Width>640</Width>
+    </AttributeList>
+    <ObjectList />
+  </Hmi.Screen.ScreenTemplate>
+</Document>

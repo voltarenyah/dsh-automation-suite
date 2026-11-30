@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The same screen exported with ExportOptions.WithDefaults. Measured on the reference
+  project (2026-11-30): <Number> only appears with defaults, and it sits in the object's
+  own <AttributeList>. The export operation probes exactly this way when the caller asked
+  for export_options: none, so the manifest can still record the screen number.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T10:00:00</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+  </DocumentInfo>
+  <Hmi.Screen.Screen ID="0">
+    <AttributeList>
+      <ActiveLayer>9</ActiveLayer>
+      <BackColor>58, 120, 120</BackColor>
+      <Height>480</Height>
+      <Name>0001_Start</Name>
+      <Number>13200</Number>
+      <Width>640</Width>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Screen.FaceplateInstance ID="21" CompositionName="ScreenItems">
+        <AttributeList>
+          <FaceplateTypeName>999_Bibliotheque@$@Fonctions Procede@$@VQM@$@VQM_Appel V 2.5.0</FaceplateTypeName>
+          <ObjectName>FP_Appel_1</ObjectName>
+        </AttributeList>
+      </Hmi.Screen.FaceplateInstance>
+    </ObjectList>
+  </Hmi.Screen.Screen>
+</Document>

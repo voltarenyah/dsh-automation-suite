@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  A tag table. Root object measured on the reference project: Hmi.Tag.TagTable.
+  Deliberately has no <ControllerTag> anywhere — the lead measured that V17 tag-table
+  exports do not carry it (hmi_cross_check has to derive bindings elsewhere), so a
+  fixture that "helpfully" added one would mislead the next reader.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T10:00:00</Created>
+  </DocumentInfo>
+  <Hmi.Tag.TagTable ID="0">
+    <AttributeList>
+      <Name>Table de variables standard</Name>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Tag.Tag ID="1">
+        <AttributeList>
+          <Name>BPI_Int_Left_VQM_DB_Cav_A_HMI</Name>
+          <Connection>HMI_Liaison_1</Connection>
+        </AttributeList>
+      </Hmi.Tag.Tag>
+    </ObjectList>
+  </Hmi.Tag.TagTable>
+</Document>
