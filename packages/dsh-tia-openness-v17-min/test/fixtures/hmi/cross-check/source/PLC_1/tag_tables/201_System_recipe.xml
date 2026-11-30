@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixture: a PLC tag table whose name needs quotes in a binding (`"201_System_recipe"`).
+  A quoted table name is real (measured on the reference project: an HMI tag bound to
+  `"201_System_recipe".Work.Version`), so the cross-check has to de-quote the table part
+  before matching it. Without this table the quoted binding would be reported
+  `plc_table_not_found` and the de-quoting rule would never be exercised end to end.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T00:00:00.0000000Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+  </DocumentInfo>
+  <SW.Tags.PlcTagTable ID="0">
+    <AttributeList>
+      <Name>201_System_recipe</Name>
+    </AttributeList>
+    <ObjectList>
+      <SW.Tags.PlcTag ID="1" CompositionName="Tags">
+        <AttributeList>
+          <DataTypeName>DInt</DataTypeName>
+          <Name>Version</Name>
+        </AttributeList>
+      </SW.Tags.PlcTag>
+    </ObjectList>
+  </SW.Tags.PlcTagTable>
+</Document>

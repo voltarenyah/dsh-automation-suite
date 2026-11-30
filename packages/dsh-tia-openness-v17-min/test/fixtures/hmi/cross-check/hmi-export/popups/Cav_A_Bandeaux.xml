@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixture: a pop-up (`Hmi.Screen.ScreenPopup` root, so the file has to be attributed
+  to the popups family from the XML alone). One reference to an HMI tag that exists
+  and one to a tag of a **second** HMI tag table that this fixture deliberately does
+  not export — that is the "reference into an unexported table" case the notes warn
+  about.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T00:00:00.0000000Z</Created>
+    <ExportSetting>None</ExportSetting>
+  </DocumentInfo>
+  <Hmi.Screen.ScreenPopup ID="0">
+    <AttributeList>
+      <Height>200</Height>
+      <Name>Cav_A_Bandeaux</Name>
+      <Width>400</Width>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Screen.ScreenLayer ID="A" CompositionName="Layers">
+        <AttributeList>
+          <Index>0</Index>
+          <Name />
+        </AttributeList>
+        <ObjectList>
+          <Hmi.Screen.IoField ID="B" CompositionName="ScreenItems">
+            <AttributeList>
+              <ObjectName>PopupValue</ObjectName>
+            </AttributeList>
+            <ObjectList>
+              <Hmi.Dynamic.TagBinding ID="C" CompositionName="Animations">
+                <LinkList>
+                  <Tag TargetID="@OpenLink">
+                    <Name>Global_Bound</Name>
+                  </Tag>
+                </LinkList>
+              </Hmi.Dynamic.TagBinding>
+              <Hmi.Dynamic.TagBinding ID="D" CompositionName="Animations">
+                <LinkList>
+                  <Tag TargetID="@OpenLink">
+                    <Name>Tag_Of_Unexported_Table</Name>
+                  </Tag>
+                </LinkList>
+              </Hmi.Dynamic.TagBinding>
+            </ObjectList>
+          </Hmi.Screen.IoField>
+        </ObjectList>
+      </Hmi.Screen.ScreenLayer>
+    </ObjectList>
+  </Hmi.Screen.ScreenPopup>
+</Document>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixture: one HMI tag table shaped like a real TIA Portal V17 export
+  (measured 2026-11-30 on SWT2_PEI_1026_Night: `Hmi.Tag.TagTable`, tags
+  `Hmi.Tag.Tag`, and `<ControllerTag>`/`<Connection>` as direct children of the
+  tag's own `<LinkList>`).
+
+  It carries every case the cross-check has to tell apart:
+
+    Fully_Bound        DB1.HMI_Status            -> table DB1 + tag HMI_Status exist
+    Nested_Field       DB1.HMI.Not_There         -> table DB1 exists, field missing  (plc_tag_not_found)
+    Bound_Missing_Db   DB_Missing.HMI.Status     -> no such PLC tag table            (plc_table_not_found)
+    Global_Bound       Motor_Run                 -> a global tag, no dot             (global_tag)
+    Quoted_Db          "System_recipe".Version    -> quoted DB name, de-quoted before matching
+    Unbound            (no ControllerTag at all) -> unbound by fact, not a defect
+    Empty_Binding      <ControllerTag><Name/>    -> empty_path
+
+  `Nested_Field` is the fixture that pins the **first-dot** split: splitting at the
+  last dot instead would look for a table named `DB1.HMI` and report
+  `plc_table_not_found`, which is a different (and wrong) diagnosis.
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T00:00:00.0000000Z</Created>
+    <ExportSetting>None</ExportSetting>
+  </DocumentInfo>
+  <Hmi.Tag.TagTable ID="0">
+    <AttributeList>
+      <Name>Table de variables standard</Name>
+    </AttributeList>
+    <ObjectList>
+      <Hmi.Tag.Tag ID="1" CompositionName="Tags">
+        <AttributeList>
+          <Length>4</Length>
+          <Name>Fully_Bound</Name>
+        </AttributeList>
+        <LinkList>
+          <AcquisitionCycle TargetID="@OpenLink"><Name>1 s</Name></AcquisitionCycle>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name>DB1.HMI_Status</Name></ControllerTag>
+          <DataType TargetID="@OpenLink"><Name>DInt</Name></DataType>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="2" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Nested_Field</Name>
+        </AttributeList>
+        <LinkList>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name>DB1.HMI.Not_There</Name></ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="3" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Bound_Missing_Db</Name>
+        </AttributeList>
+        <LinkList>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name>DB_Missing.HMI.Status</Name></ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="4" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Global_Bound</Name>
+        </AttributeList>
+        <LinkList>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name>Motor_Run</Name></ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="5" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Unbound</Name>
+        </AttributeList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="6" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Empty_Binding</Name>
+        </AttributeList>
+        <LinkList>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name /></ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="7" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Referenced_By_Screens</Name>
+        </AttributeList>
+        <LinkList>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name>DB1.HMI_Status</Name></ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+      <Hmi.Tag.Tag ID="8" CompositionName="Tags">
+        <AttributeList>
+          <Length>1</Length>
+          <Name>Quoted_Db</Name>
+        </AttributeList>
+        <LinkList>
+          <Connection TargetID="@OpenLink"><Name>HMI_Liaison_1</Name></Connection>
+          <ControllerTag TargetID="@OpenLink"><Name>&quot;201_System_recipe&quot;.Version</Name></ControllerTag>
+        </LinkList>
+      </Hmi.Tag.Tag>
+    </ObjectList>
+  </Hmi.Tag.TagTable>
+</Document>

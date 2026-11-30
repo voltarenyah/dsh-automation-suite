@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fixture: the *database block* an HMI tag binds into, as `export_blocks` writes it
+  (measured on the reference project: root `SW.Blocks.GlobalDB` / `SW.Blocks.InstanceDB`,
+  the block's own name in `<AttributeList><Name>`, members under `<Interface><Sections>`).
+
+  It exists for one reason: `Bound_Missing_Db` binds to `DB_Missing.HMI.Status`, and no PLC
+  tag table defines `DB_Missing`. A cross-check that only reads tag tables must report that
+  binding unmatched (it does), but the database *does* exist in the project — as a block. This
+  file lets the test assert that the report says so (`plc.dbNamesWithBlock`), which is the
+  difference between "unmatched and no next step" and "unmatched because the source did not
+  include block interfaces".
+-->
+<Document>
+  <Engineering version="V17" />
+  <DocumentInfo>
+    <Created>2026-11-30T00:00:00.0000000Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>false</AutoNumber>
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="Static">
+            <Member Name="HMI" Datatype="&quot;HMI_Com_Server_PLC&quot;">
+              <Sections>
+                <Section Name="None">
+                  <Member Name="Status" Datatype="DInt" />
+                </Section>
+              </Sections>
+            </Member>
+          </Section>
+        </Sections>
+      </Interface>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <Name>DB_Missing</Name>
+    </AttributeList>
+  </SW.Blocks.GlobalDB>
+</Document>

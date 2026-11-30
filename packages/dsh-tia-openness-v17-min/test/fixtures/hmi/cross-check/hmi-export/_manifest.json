@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "protocol": 1,
+  "generatedBy": "TiaOpennessV17Min.Controller",
+  "device": "HMI_1",
+  "software": "HMI_RT_1",
+  "exportOptions": "none",
+  "categories": ["screens", "popups", "tag_tables"],
+  "screenKinds": ["screens", "popups"],
+  "failureCount": 0,
+  "skippedCount": 0,
+  "targets": [
+    { "category": "screens", "name": "0001_Start", "group": "", "file": "screens/0001_Start.xml", "bytes": 2890, "verified": true, "screenNumber": 1, "faceplateInstanceCount": 0 },
+    { "category": "popups", "name": "Cav_A_Bandeaux", "group": "", "file": "popups/Cav_A_Bandeaux.xml", "bytes": 1500, "verified": true, "screenNumber": 2, "faceplateInstanceCount": 0 },
+    { "category": "tag_tables", "name": "Table de variables standard", "group": "", "file": "tag_tables/Table de variables standard.xml", "bytes": 3000, "verified": true }
+  ],
+  "failures": []
+}
