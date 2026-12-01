@@ -94,3 +94,6 @@ knowledge/**/*.db*
 #                        exported post copy. Regenerate them from the task folder;
 #                        they are not source, not shipped, and not reviewable diffs.
 /local-tests/
+
+# AWP 模板的生成产物（build.mjs 写出来的就是这些）
+packages/dsh-tia-openness-v17-min/templates/**/out/

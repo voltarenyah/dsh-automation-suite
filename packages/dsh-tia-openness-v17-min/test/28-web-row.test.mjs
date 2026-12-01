@@ -314,3 +314,77 @@ test('dry_run reports without writing, so a page can be reviewed first', async (
   assert.match(value.summary, /^validated /u)
   await assert.rejects(readFile(join(directory, 'web', 'dry.html'), 'utf8'))
 })
+
+test('sections and a layout produce the sidebar page, and the precheck still runs', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'awp-generate-site-'))
+  t.after(async () => {
+    await rm(directory, { recursive: true, force: true })
+  })
+  await writeFile(join(directory, 'open.xml'), blockExport({ name: 'Open_Block', accessible: 'true' }), 'utf8')
+
+  const { ctx, definitions } = createTestContext()
+  const entry = await loadWebEntry()
+  entry.apply(ctx, {})
+  const definition = findTool(definitions, 'web_page_generate')
+  const value = await definition.execute(
+    {
+      output_path: 'web/alarm.html',
+      title: 'Alarms',
+      subtitle: 'Active diagnostics.',
+      layout: {
+        brand: 'PEI',
+        active: 'alarm.html',
+        groups: [
+          {
+            label: 'Overview',
+            links: [
+              { label: 'Status', href: 'index.html' },
+              { label: 'Alarms', href: 'alarm.html' },
+            ],
+          },
+        ],
+      },
+      sections: [
+        {
+          title: 'Messages',
+          items: [{ block: 'Open_Block', path: 'Temperature.BPI_Left', label: 'Temp', kind: 'text' }],
+        },
+        { title: 'State', items: [{ path: 'SomeSharedTag', label: 'Shared', unit: '°C' }] },
+      ],
+      blocks_dir: directory,
+    },
+    { agent: { session: { header: { cwd: directory } } } },
+  )
+
+  assert.equal(value.ok, true, value.summary)
+  // Both shapes count toward the reported total, and the precheck sees the sectioned tags too.
+  assert.equal(value.data.tags.length, 2)
+
+  const written = await readFile(join(directory, 'web', 'alarm.html'), 'utf8')
+  assert.match(written, /class="side"/u, 'the sidebar is rendered')
+  assert.match(written, /class="itm on"[^>]*href="alarm\.html"/u, 'the current page is marked')
+  assert.match(written, /:="Open_Block"\.Temperature\.BPI_Left:/u)
+  assert.match(written, /:="SomeSharedTag":/u)
+  assert.doesNotMatch(written, /<script/iu)
+  assert.doesNotMatch(written, /<link\b/iu)
+})
+
+test('a page with neither tags nor sections is refused, not written empty', async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'awp-generate-empty-'))
+  t.after(async () => {
+    await rm(directory, { recursive: true, force: true })
+  })
+
+  const { ctx, definitions } = createTestContext()
+  const entry = await loadWebEntry()
+  entry.apply(ctx, {})
+  const definition = findTool(definitions, 'web_page_generate')
+  const value = await definition.execute(
+    { output_path: 'web/empty.html', title: 'nothing' },
+    { agent: { session: { header: { cwd: directory } } } },
+  )
+
+  assert.equal(value.ok, false)
+  assert.equal(value.error.code, 'empty_page')
+  await assert.rejects(readFile(join(directory, 'web', 'empty.html'), 'utf8'))
+})

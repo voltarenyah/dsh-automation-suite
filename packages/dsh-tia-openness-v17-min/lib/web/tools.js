@@ -22,6 +22,7 @@ import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { defineTool } from '@deepseek-ai/dsh-tools';
 import { AWP_LIMITS, planFragments, problemCounts, renderDashboard, scanReadAreas, validateAwp, } from './awp.js';
+import { chromeBytes, renderSitePage, } from './template.js';
 import { findBlockers, readBlockAccess, summariseAccess } from './access-check.js';
 import { SAFE_FRAGMENT_START, WEB_DB_NUMBER, checkWebServerConfig, } from './config-check.js';
 import { checkLivePage } from './live-check.js';
@@ -217,6 +218,42 @@ async function collectPages(root) {
     };
     await walk(root);
     return { files, truncated };
+}
+/**
+ * Turns the caller's `{ "3": "Automatic" }` into the renderer's keyed form.
+ *
+ * The JSON schema cannot say "integer keys", so the keys arrive as strings and are validated
+ * here rather than silently ignored: a map with a non-integer key would emit an `AWP_Enum_Def`
+ * the CPU rejects, and the page would fail to compile with no hint about which map caused it.
+ */
+function toEnumMap(map) {
+    const values = {};
+    for (const entry of map.values ?? []) {
+        if (!Number.isInteger(entry.value)) {
+            throw new Error(`the enum "${map.name}" has a non-integer value "${entry.value}"`);
+        }
+        values[entry.value] = entry.text;
+    }
+    return { name: map.name, values };
+}
+/**
+ * Normalises the caller's layout into a `SiteLayout`, inventing the minimum that keeps the
+ * sidebar useful when the caller passed none: the page title becomes the brand and the sidebar
+ * says so instead of rendering empty.
+ */
+function siteLayout(layout) {
+    if (layout === undefined) {
+        return { brand: 'S7-1500 AWP', groups: [] };
+    }
+    return {
+        brand: layout.brand,
+        ...(layout.tagline === undefined ? {} : { tagline: layout.tagline }),
+        ...(layout.active === undefined ? {} : { active: layout.active }),
+        groups: (layout.groups ?? []).map((group) => ({
+            ...(group.label === undefined ? {} : { label: group.label }),
+            links: (group.links ?? []).map((link) => ({ label: link.label, href: link.href })),
+        })),
+    };
 }
 /**
  * Registers the three AWP tools.
@@ -515,7 +552,6 @@ export function registerWebTools(ctx, dependencies) {
             title: { type: 'string', required: true, description: 'Page heading and <title>.' },
             tags: {
                 type: 'array',
-                required: true,
                 items: {
                     type: 'object',
                     additionalProperties: false,
@@ -526,7 +562,113 @@ export function registerWebTools(ctx, dependencies) {
                         unit: { type: 'string', description: 'Unit shown after the value, e.g. °C.' },
                     },
                 },
-                description: 'One entry per value on the page, in display order.',
+                description: 'One entry per value on the page, in display order. Use this OR "sections"; with neither, there is ' +
+                    'nothing to render.',
+            },
+            sections: {
+                type: 'array',
+                items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                        title: { type: 'string', description: 'Section heading. Omit to run straight on from the last one.' },
+                        items: {
+                            type: 'array',
+                            items: {
+                                type: 'object',
+                                additionalProperties: false,
+                                properties: {
+                                    block: { type: 'string', description: 'Data block name. Omit for a plain PLC tag.' },
+                                    path: { type: 'string', required: true, description: 'Member path inside the block.' },
+                                    label: { type: 'string', required: true, description: 'Human label.' },
+                                    unit: { type: 'string', description: 'Unit, e.g. °C.' },
+                                    kind: {
+                                        type: 'string',
+                                        enum: ['metric', 'text'],
+                                        description: '"metric" (default) sets the value large in tabular monospace for numbers read at a ' +
+                                            'glance; "text" wraps it in the body face and spans two columns, for messages and names.',
+                                    },
+                                    span: { type: 'integer', description: 'Columns to span. Defaults to 1, or 2 for "text".' },
+                                    hint: { type: 'string', description: 'Caption printed under the value.' },
+                                    enum_ref: {
+                                        type: 'string',
+                                        description: 'Name of an entry in "enums" that maps this value to text, e.g. 3 becomes "Automatic". ' +
+                                            'Integer members only.',
+                                    },
+                                },
+                            },
+                            description: 'Values in this section, in display order.',
+                        },
+                    },
+                },
+                description: 'Values grouped into titled sections. Needs "layout" to render the sidebar; without it the sections ' +
+                    'still render as readable groupings.',
+            },
+            layout: {
+                type: 'object',
+                additionalProperties: false,
+                description: 'Left sidebar navigation. Omit for the plain single-table page. Every page of a set must repeat the ' +
+                    'same layout (the CSS and the sidebar are inlined into each page, because the CPU serves pages out of ' +
+                    'data blocks rather than out of a directory, so nothing may be requested separately).',
+                properties: {
+                    brand: { type: 'string', required: true, description: 'Plant or line name, shown in the sidebar head.' },
+                    tagline: { type: 'string', description: 'One line under the brand, e.g. the station.' },
+                    active: {
+                        type: 'string',
+                        description: 'href of the page being generated; that sidebar link is marked as current.',
+                    },
+                    groups: {
+                        type: 'array',
+                        items: {
+                            type: 'object',
+                            additionalProperties: false,
+                            properties: {
+                                label: { type: 'string', description: 'Section heading in the sidebar. Omit for a plain run of links.' },
+                                links: {
+                                    type: 'array',
+                                    items: {
+                                        type: 'object',
+                                        additionalProperties: false,
+                                        properties: {
+                                            label: { type: 'string', required: true, description: 'Link text.' },
+                                            href: { type: 'string', required: true, description: 'Relative target, e.g. alarm.html.' },
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        description: 'Sidebar sections, top to bottom.',
+                    },
+                },
+            },
+            subtitle: {
+                type: 'string',
+                description: 'One sentence under the page title saying what the page is for. Needs "layout".',
+            },
+            enums: {
+                type: 'array',
+                description: 'Value-to-text maps, emitted once per page as AWP_Enum_Def. Use these for state codes the operator ' +
+                    'should not have to memorise. Repeat the SAME list on every page that uses it: each page is ' +
+                    'independent, so a map declared only on the page you are editing breaks the others.',
+                items: {
+                    type: 'object',
+                    additionalProperties: false,
+                    properties: {
+                        name: { type: 'string', required: true, description: 'Map name, e.g. OPERATE_MODE. Referenced by enum_ref.' },
+                        values: {
+                            type: 'array',
+                            description: 'One entry per code the PLC can hold, e.g. { value: 3, text: "Automatic" }.',
+                            items: {
+                                type: 'object',
+                                additionalProperties: false,
+                                properties: {
+                                    value: { type: 'integer', required: true, description: 'The integer the PLC holds.' },
+                                    text: { type: 'string', required: true, description: 'The text to show instead.' },
+                                },
+                            },
+                        },
+                    },
+                },
             },
             blocks_dir: {
                 type: 'string',
@@ -562,12 +704,45 @@ export function registerWebTools(ctx, dependencies) {
             const operation = 'WebPageGenerate';
             const dryRun = args.dry_run ?? false;
             const target = sessionPath(args.output_path, exec);
-            const dashboardTags = args.tags.map((tag) => ({
+            const dashboardTags = (args.tags ?? []).map((tag) => ({
                 ...(tag.block === undefined ? {} : { db: tag.block }),
                 path: tag.path,
                 label: tag.label,
                 ...(tag.unit === undefined ? {} : { unit: tag.unit }),
             }));
+            // The sectioned form is the one the sidebar renders; the flat `tags` form stays because
+            // it is what every existing page and test uses, and a caller with six values should not
+            // have to invent a section to ask for a table.
+            const sections = (args.sections ?? []).map((section) => ({
+                ...(section.title === undefined ? {} : { title: section.title }),
+                items: (section.items ?? []).map((item) => ({
+                    ...(item.block === undefined ? {} : { db: item.block }),
+                    path: item.path,
+                    label: item.label,
+                    ...(item.unit === undefined ? {} : { unit: item.unit }),
+                    ...(item.kind === undefined ? {} : { kind: item.kind }),
+                    ...(item.span === undefined ? {} : { span: item.span }),
+                    ...(item.hint === undefined ? {} : { hint: item.hint }),
+                    ...(item.enum_ref === undefined ? {} : { enumRef: item.enum_ref }),
+                })),
+            }));
+            const usesTemplate = args.layout !== undefined || sections.length > 0;
+            // Everything the precheck needs to see, whichever shape the caller used.
+            const allTags = [
+                ...dashboardTags,
+                ...sections.flatMap((section) => section.items),
+            ];
+            if (allTags.length === 0) {
+                return asJsonOutcome(localOutcome(operation, started, {
+                    ok: false,
+                    summary: 'the page was not generated: it would be empty',
+                    data: null,
+                    error: {
+                        code: 'empty_page',
+                        message: 'Pass "tags" for a plain table, or "sections" (with "layout") for the sidebar layout.',
+                    },
+                }));
+            }
             // 1. Precheck against the exports: a page whose tags the CPU will not resolve is worse
             //    than no page, because it looks finished.
             let blockers = [];
@@ -598,7 +773,7 @@ export function registerWebTools(ctx, dependencies) {
                         error: { code: 'missing_directory', message: `${directory} does not exist` },
                     }));
                 }
-                blockers = findBlockers(blocks, dashboardTags.filter((tag) => tag.db !== undefined).map((tag) => ({ block: tag.db ?? '', path: tag.path })));
+                blockers = findBlockers(blocks, allTags.filter((tag) => tag.db !== undefined).map((tag) => ({ block: tag.db ?? '', path: tag.path })));
                 if (blockers.length > 0) {
                     return asJsonOutcome(localOutcome(operation, started, {
                         ok: false,
@@ -618,13 +793,28 @@ export function registerWebTools(ctx, dependencies) {
             //    at a boundary that never cuts a command or a tag reference.
             let page;
             try {
-                page = renderDashboard({
-                    title: args.title,
-                    tags: dashboardTags,
-                    ...(args.refresh_seconds === undefined ? {} : { refreshSeconds: args.refresh_seconds }),
-                    ...(args.nav === undefined ? {} : { nav: args.nav }),
-                    ...(args.note === undefined ? {} : { note: args.note }),
-                });
+                page = usesTemplate
+                    ? renderSitePage({
+                        title: args.title,
+                        ...(args.subtitle === undefined ? {} : { subtitle: args.subtitle }),
+                        // A sectioned page without an explicit layout still gets a sidebar: a site of
+                        // one page with no way to reach its siblings is the failure this template
+                        // exists to prevent, and an empty sidebar is cheaper to fix than a missing one.
+                        layout: siteLayout(args.layout),
+                        sections: sections.length > 0
+                            ? sections
+                            : [{ items: dashboardTags.map((tag) => ({ ...tag })) }],
+                        ...(args.refresh_seconds === undefined ? {} : { refreshSeconds: args.refresh_seconds }),
+                        ...(args.note === undefined ? {} : { note: args.note }),
+                        ...(args.enums === undefined ? {} : { enums: args.enums.map(toEnumMap) }),
+                    })
+                    : renderDashboard({
+                        title: args.title,
+                        tags: dashboardTags,
+                        ...(args.refresh_seconds === undefined ? {} : { refreshSeconds: args.refresh_seconds }),
+                        ...(args.nav === undefined ? {} : { nav: args.nav }),
+                        ...(args.note === undefined ? {} : { note: args.note }),
+                    });
             }
             catch (error) {
                 return asJsonOutcome(localOutcome(operation, started, {
@@ -682,7 +872,7 @@ export function registerWebTools(ctx, dependencies) {
                 await mkdir(dirname(target), { recursive: true });
                 await writeFile(target, text, 'utf8');
             }
-            const summary = `${dryRun ? 'validated' : 'wrote'} ${target}: ${dashboardTags.length} value(s), ` +
+            const summary = `${dryRun ? 'validated' : 'wrote'} ${target}: ${allTags.length} value(s), ` +
                 `${plan.totalBytes} bytes, ${plan.fragments.length} fragment(s), ` +
                 `${args.refresh_seconds === undefined ? 'no auto-refresh' : `refreshes every ${args.refresh_seconds}s`}.`;
             const nextStep = 'The page exists on disk only. Deploying it needs the Web DB and fragment DB blocks generated and ' +
@@ -697,7 +887,7 @@ export function registerWebTools(ctx, dependencies) {
                     limitBytes: AWP_LIMITS.fragmentBytes,
                     fragmented: plan.fragmented,
                     fragments: fragmentRows,
-                    tags: dashboardTags.map((tag) => ({
+                    tags: allTags.map((tag) => ({
                         block: tag.db ?? null,
                         path: tag.path,
                         reference: `:=${tag.db === undefined ? `"${tag.path}"` : `"${tag.db}".${tag.path}`}:`,

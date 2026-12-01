@@ -47,7 +47,7 @@
 | # | 步骤 | 谁 | 工具 / 界面 | 完成判据 |
 |---|---|---|---|---|
 | 0 | 连接 PLC（网段、静态 IP） | 👤 | 系统网卡设置 | `ping <ip>` 与 `https://<ip>` 可通 |
-| 1 | 生成页面 HTML | 🤖 | `web_page_generate` | 页面过全部 AWP 规则（0 problem） |
+| 1 | 生成页面 HTML | 🤖 | `web_page_generate`（带 `layout` + `sections` 时出左侧导航版） | 页面过全部 AWP 规则（0 problem） |
 | 2 | 校验页面规则 | 🤖 | `web_page_check` | 见 §3.1 的 12 条规则 |
 | 3 | 确认要显示的变量可被网页读 | 🤖 | `web_tags_precheck` | `DBAccessibleFromWebserver=true` 且成员 `ExternalVisible=true` |
 | 4 | 打开 CPU 属性 → Web server | 👤 | TIA Portal | 见 §4 的字段表 |
@@ -75,6 +75,21 @@
 | `:=` 出现在读标签区之外 | 页面被静默破坏 |
 | `<!--` 后 / `-->` 前缺空格 | AWP 命令**静默失效** |
 | 命令名大小写错误 | 静默失效 |
+
+**带左侧导航的模板（`src/web/template.ts`）另外守着三条**，都是实测出来的：
+
+| 约束 | 为什么 |
+|---|---|
+| CSS 内联，页面不发任何第二请求 | CPU 从**数据块**提供页面，不是从目录。手册让你把关联文件放进 HTML 目录，但没说 `GenerateBlocks` 怎么处理非 HTML 文件——没有证据支持外置资源可用 |
+| 没有 JavaScript | 所有值都是服务端 `:=` 替换，浏览器里不跑东西 |
+| 配色固定，不能由数据驱动 | CPU 会**转义**替换结果（空 `WString` 回来是 `&#x27;&#x27;`），所以值不可能变成标记 |
+
+`AWP_Enum_Def` 把状态码映射成词（`3` → `Automatic`），两条硬约束：**引用必须写在读取之前**
+（CPU 自上而下解析，写在后面不生效且不报错），**每页都要重复声明**（每张页面是独立文件）。
+
+体积：外壳约 6 KB/页（`chromeBytes()` 会报），整站按页数线性增长。参考模板三页 25 KB，
+per-file 512 KB、缓存 1 MB 两条线上都很宽松；64 KB 的片段上限要装下整页含 CSS，
+按 6 KB 外壳算，一页要装到约 1000 个值才会碰到。
 
 ### 3.2 变量可读性（`web_tags_precheck`）
 
@@ -192,6 +207,8 @@
 | 变量可读性判定 | `src/web/access-check.ts` |
 | 服务器配置判读 | `src/web/config-check.ts` |
 | 真机验收（HTTP 客户端） | `src/web/live-check.ts` |
+| 带左侧导航的页面模板 | `src/web/template.ts` |
+| 可运行的模板站点 + 生成脚本 | `templates/awp-site/`（见该目录 README） |
 | 工具注册 | `src/web/tools.ts` |
 | 2026-12-01 实测记录 | `docs/acceptance/2026-12-01-awp-real-machine.md` |
 | 覆盖矩阵 | `docs/coverage-matrix.html`（生成物） |

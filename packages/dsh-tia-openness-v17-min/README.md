@@ -208,7 +208,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 | 宿主行 | `.`（`lib/index.js`） | `tia-openness-v17` | `[]` | `ControllerProcess` + `ctx.effect` 的所有权、`engineeringAccess` 服务（只读公开缝）、`projectTextAccess` 服务（项目文本/语言/归档/保存的写缝）、`tiaOpennessRuntime`（本包另两行的内部缝）、bundled skill provider |
 | 工具行 | `./tools`（`lib/tools-entry.js`） | `tia-openness-v17-tools` | `['tools', 'tiaOpennessRuntime']` | 39 个模型可见工具（`src/tools.ts`） |
 | HMI 行 | `./hmi`（`lib/hmi-entry.js`） | `tia-openness-v17-hmi` | `['tools', 'tiaOpennessRuntime']` | 6 个经典 HMI 工具（`src/hmi/tools.ts`），见 [§4.8](#48-hmi-能力hmi-行) |
-| Web 行 | `./web`（`lib/web-entry.js`） | `tia-openness-v17-web` | **`['tools']`** | 5 个 AWP 用户页面工具（`src/web/tools.ts`）：页面校验、标签可读性预检、页面生成、**Web 配置判读**、**真机在线验收**。**唯一不依赖控制器的工具行** —— 前四个是纯文本判定，没有 TIA Portal 也能用；第五个直连 CPU 的 web 服务器，也绕开控制器，见 [§4.9](#49-awp-用户页面web-行) |
+| Web 行 | `./web`（`lib/web-entry.js`） | `tia-openness-v17-web` | **`['tools']`** | 5 个 AWP 用户页面工具（`src/web/tools.ts`）：页面校验、标签可读性预检、页面生成（含**左侧导航模板**）、**Web 配置判读**、**真机在线验收**。**唯一不依赖控制器的工具行** —— 前四个是纯文本判定，没有 TIA Portal 也能用；第五个直连 CPU 的 web 服务器，也绕开控制器，见 [§4.9](#49-awp-用户页面web-行) |
 | 命令行 | `./commands`（`lib/commands-entry.js`） | `tia-openness-v17-commands` | `['commands', 'tiaOpennessRuntime']` | 7 个 `/tia-…` 斜线指令（`src/commands.ts`，复用工具的操作与渲染） |
 
 - **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明 `/tools` 与 `/hmi` → 保留 39 + 6 个工具；
@@ -744,6 +744,33 @@ web_page_live_check({ host: '192.168.1.1', application: 'pei-alarm', page: 'inde
 
 生成的页面是**单文件、无 JavaScript、无表单、无外链**的只读看板：每个值是一个 `:=...:` 服务端替换，
 所以没有脚本也能显示真值，也**不存在任何写路径**。
+
+#### 带左侧导航的模板
+
+默认的 `tags` 形态出一个朴素表格，适合验证"这个变量读得到"。给正式站点用时传 `layout` +
+`sections`，出的是带侧栏的仪表盘：
+
+```text
+web_page_generate({
+  output_path: 'web/index.html',
+  title: 'Line status',
+  subtitle: '操作员每班先看的四个值。',
+  layout: { brand: 'PEI SinoARP', tagline: 'SWT2 · Line A', active: 'index.html',
+            groups: [{ label: 'Overview', links: [{ label: 'Line status', href: 'index.html' },
+                                                  { label: 'Alarms', href: 'alarm.html' }] }] },
+  sections: [{ title: 'Mode', items: [
+    { block: 'ReadProgramAlarm_DB', path: 'OperateMode', label: 'Operate mode', enum_ref: 'OPERATE_MODE' },
+    { block: 'ReadProgramAlarm_DB', path: 'PRIO', label: 'Active priority' }] }],
+  enums: [{ name: 'OPERATE_MODE', values: [{ value: 3, text: 'Automatic' }] }],
+  blocks_dir: 'source/Sino_PEI' })
+```
+
+三条设计约束都是实测结果，不是风格偏好：**CSS 内联**（CPU 从数据块提供页面，外置资源没有证据能工作）、
+**没有 JavaScript**（值是服务端替换）、**配色不能由数据驱动**（CPU 转义替换结果）。
+`enum_ref` 把状态码映射成词，但**引用必须写在读取之前**且**每页都要重复声明**——写错不报错。
+
+体积：外壳约 6 KB/页，三页参考模板共 25 KB。可运行的完整站点（`build.mjs` + 三页 + 导航定义）
+在 **[`templates/awp-site/`](templates/awp-site/)**，`node build.mjs --out <HTML 目录>` 直接落到 CPU 的目录里。
 
 #### 结果怎么读
 

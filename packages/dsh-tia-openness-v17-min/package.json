@@ -47,8 +47,10 @@
     "README.md",
     "THIRD_PARTY_NOTICES.md",
     "docs",
+    "templates",
     "!controller/bin/*.inuse-*",
-    "!**/*.pdb"
+    "!**/*.pdb",
+    "!templates/**/out"
   ],
   "dsh": {
     "manifestVersion": 1,
