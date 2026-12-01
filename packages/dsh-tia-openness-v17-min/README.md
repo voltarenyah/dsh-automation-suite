@@ -11,7 +11,7 @@
 >
 > 插件由**五个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
 > 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 39 个 PLC 侧工具，
-> HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，Web 行（`./web`,`src/web-entry.ts`）是 3 个 AWP
+> HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，Web 行（`./web`,`src/web-entry.ts`）是 5 个 AWP
 > 页面工具（**唯一不依赖控制器的一行**），命令行（`./commands`）是 7 个 `/tia-…` 斜线指令。
 > 前述三条工具行**由 agent preset 决定要不要声明** —— 主 agent（leader）声明它们、子 agent（expert）
 > 都不声明，于是子 agent 看不到任何 TIA 工具。见 [§4.0](#40-五个-loader-行宿主行tools-hmiweb-与-commands)。
@@ -74,6 +74,8 @@
 | 第二个真实项目（`PEI_SinoARP_Master_V4.1.3`，1152 块，**正式项目**，设备在用户组里） | ✅ 导出 **1151/1152**（1 个 Safety F 块被拒绝并逐块报告），1152 文件 / 70.6 MB，22 个用户组目录层级与非 ASCII 组名（`Fonctions méthode`、`55_Cavité_STD`）均正确；`.ap17` 修改时间未变、无锁文件、无残留进程。该轮又修掉一个缺陷（设备分组 → 见 [REAL-RUN.md](docs/REAL-RUN.md) §D.6、[decisions.md](docs/decisions.md) D16） |
 | v0.2 新增的 20 个操作（工程数据 / PLC 数据 / F 相关） | ⏳ **已实现、编译通过、单测通过；尚未在真实 TIA Portal 项目上验证**。逐条测试项与执行方法见 [docs/VERIFICATION-PLAN.md](docs/VERIFICATION-PLAN.md)；接口契约见 [docs/EXTENDED-SURFACE.md](docs/EXTENDED-SURFACE.md) |
 | 经典 HMI 六个工具（`/hmi` 行，L0+L1） | ✅ **已在真实 `SWT2_PEI_1026_Night` 上逐工具实测（2026-11-30）**：`hmi_inventory` 34.4 s（含面板扫描）/ 27.0 s（纯元数据）→ 187 条计数与调研报告逐项一致；`hmi_export` 406 文件 / 59.18 MB / 53.9 s，清单 SHA-256 独立复核 406/406 通过，重跑 406 个全 `skipped` 且 `files: []`；`hmi_compile` 29.9 s / 0 错误 / 638 警告；`hmi_validate` 对 406 个导出文件 0.8 s / **0 问题**（L2 零误报门槛成立）；`hmi_cross_check` 0.5 s；`hmi_screen_detail` 单屏 6.8 s。详见 §4.8.5 |
+| 经典 HMI 第七个工具 `hmi_import`（L2-a 的写入侧） | ✅ **已在真实工程副本上跑通完整往返（2026-11-30）**：`hmi_export` 导出 `0001_Start`（1.17 MB / 9 个面板实例）→ `hmi_import` 以 `name_suffix` + `screen_number:'next_free'` 导回（分配 **23231**，TIA 原样存回）→ `hmi_export` 再导出 → `compareReadBack` 判定 **`identical`、0 差异 / 9083 个属性**；面板实例 9/9 保留；工程以 `close(save=false)` 收尾，副本未被改动。判据 6/6 步、退出码 0。命令与三条实测事实见 [docs/HMI-L2-PRECONDITIONS.md](docs/HMI-L2-PRECONDITIONS.md) §6.1 |
+| 经典 HMI 第八个工具 `hmi_edit_property`（L2-a 的属性算子） | ✅ **两组真机结果（2026-11-30，同一工程副本）**：A 几何属性 —— `Bouton_1` 的 `Top`/`Left` 改成 120/40，导入后按原值读回，`compareReadBack` **0 处意外差异**、14/14 步；B 派生属性 —— 只写 `Ligne_2.EndTop=380`，`Height` 由算子补成 **126**；只写 `FormatPattern=????`，`FieldLength` 补成 **4**，两组都被 TIA 接受、编译 **0 错误**、16/16 步。面板实例 9/9 守恒。见 [docs/HMI-L2-PRECONDITIONS.md](docs/HMI-L2-PRECONDITIONS.md) §6.2 |
 | 项目库 `project_library`（Types / Master copies） | ✅ **已在真实 SWT1/SWT2 副本验证**：browse、类型版本导出（含库包装层识别）、整库 `export`（SWT1 229 文件 / SWT2 406 文件，失败项逐条记录）、编辑后作为主副本发布、文件夹/主副本清理；主副本导出对不一致内容与 HMI 标签表分别返回结构化限制。详见 [docs/PROJECT-LIBRARY.md](docs/PROJECT-LIBRARY.md) §8 |
 
 > **关于验证范围**
@@ -206,7 +208,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 | 宿主行 | `.`（`lib/index.js`） | `tia-openness-v17` | `[]` | `ControllerProcess` + `ctx.effect` 的所有权、`engineeringAccess` 服务（只读公开缝）、`projectTextAccess` 服务（项目文本/语言/归档/保存的写缝）、`tiaOpennessRuntime`（本包另两行的内部缝）、bundled skill provider |
 | 工具行 | `./tools`（`lib/tools-entry.js`） | `tia-openness-v17-tools` | `['tools', 'tiaOpennessRuntime']` | 39 个模型可见工具（`src/tools.ts`） |
 | HMI 行 | `./hmi`（`lib/hmi-entry.js`） | `tia-openness-v17-hmi` | `['tools', 'tiaOpennessRuntime']` | 6 个经典 HMI 工具（`src/hmi/tools.ts`），见 [§4.8](#48-hmi-能力hmi-行) |
-| Web 行 | `./web`（`lib/web-entry.js`） | `tia-openness-v17-web` | **`['tools']`** | 3 个 AWP 用户页面工具（`src/web/tools.ts`）：页面校验、标签可读性预检、页面生成。**唯一不依赖控制器的工具行** —— 全是纯文本判定，没有 TIA Portal 也能用，见 [§4.9](#49-awp-用户页面web-行) |
+| Web 行 | `./web`（`lib/web-entry.js`） | `tia-openness-v17-web` | **`['tools']`** | 5 个 AWP 用户页面工具（`src/web/tools.ts`）：页面校验、标签可读性预检、页面生成、**Web 配置判读**、**真机在线验收**。**唯一不依赖控制器的工具行** —— 前四个是纯文本判定，没有 TIA Portal 也能用；第五个直连 CPU 的 web 服务器，也绕开控制器，见 [§4.9](#49-awp-用户页面web-行) |
 | 命令行 | `./commands`（`lib/commands-entry.js`） | `tia-openness-v17-commands` | `['commands', 'tiaOpennessRuntime']` | 7 个 `/tia-…` 斜线指令（`src/commands.ts`，复用工具的操作与渲染） |
 
 - **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明 `/tools` 与 `/hmi` → 保留 39 + 6 个工具；
@@ -236,7 +238,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 
 ## 4. 工具
 
-工具行（`./tools`）注册的 39 个 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具、Web 行（`./web`）的 3 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
+工具行（`./tools`）注册的 39 个 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具、Web 行（`./web`）的 5 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
 每个工具对应控制器的一个白名单操作，参数与返回结构见
 [`docs/EXTENDED-SURFACE.md`](docs/EXTENDED-SURFACE.md)。
 
@@ -547,6 +549,8 @@ DSH 的斜线指令是**绕过模型**的直接执行面：命令行与结果都
 | "改完还编译得过吗？" | `hmi_compile` | 实测 29.9 s（其中编译本身 22.1 s） |
 | "这份导出的 XML 能不能导入？" | `hmi_validate` | 纯静态，秒级，不需要 TIA |
 | "画面引用的 PLC 变量还在吗？" | `hmi_cross_check` | 纯静态，读 `hmi_export` 的产物 |
+| "把改过的 XML 交回工程 / 复制一张屏" | `hmi_import` | 单屏约 44 s（含 147 屏屏号探测）；**会改工程** |
+| "改一个控件的位置/颜色/文本" | `hmi_edit_property` | 纯本地，秒级；**改文件不改工程** |
 
 #### 怎么用
 
@@ -564,6 +568,66 @@ hmi_cross_check({})
 是值得版本管理的文本产物，与 `source/` 并列但**独立提交**（`project_commit({ scope: 'hmi' })`，
 不带 `Tia-*` trailer、不进版本库）。`hmi_cross_check` 与 `hmi_validate` 的目录参数同样可省，
 默认就用那棵树。一次性的试验才传别的 `output_dir`。
+
+#### 写回：`hmi_import`（L2-a）
+
+前六个工具都不改工程；`hmi_import` **会改工程**、`hmi_edit_property` **会改文件**（不碰工程），所以它们单独说。它做一件事：把一份 Simatic ML XML
+交回 Openness，**对象家族由 XML 根元素决定**（画面/弹窗/滑入/模板/变量表/文本列表/图形列表/周期/
+VB 脚本九类），调用方不能指定，于是文件不会进错组合。
+
+复制一张屏 = 两处身份改动，工具会替你算：
+
+```text
+hmi_import({
+  import_paths: ['<workspace>/hmi/screens/0001_Start.xml'],
+  name_suffix: '_Cav_A',            // ① 声明名 → 0001_Start_Cav_A
+  screen_number: 'next_free',       // ② 屏号 → max(占用) + 1（本工程 23231）
+  dry_run: true,                    // 先看它打算做什么
+})
+```
+
+**只改名字不改屏号会失败**（`screen number … is not unique`）；而 `none` 导出里根本没有
+`<Number>` 元素，所以"文件里有屏号才分配"是错的——`hmi_import` 为了拿真实占用集合会**遍历全部屏**
+（每屏一次 `WithDefaults` 导出），147 屏约 37 s，这笔开销算在 `dry_run` 的耗时里。
+
+**你的文件永远不会被改**：工具把身份改动写进 `staging_dir` 的副本（默认 `%TEMP%\tia-hmi-import`），
+导入的是副本，`files[].staged` 告诉你路径，可以先 diff 再导。
+
+**失败会毒化句柄**，所以一个文件失败后其余文件标记为 `not attempted` 而不是继续产生无意义的错误——
+重开工程再重试。逐文件结果在 `imported[]` / `failed[]`。往返判据与三条实测事实见
+[`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md) §6.1。
+
+#### 改属性：`hmi_edit_property`（L2-a）
+
+```text
+hmi_edit_property({
+  file: '<workspace>/hmi/screens/0001_Start.xml',
+  edits: [
+    { object: 'Hmi.Screen.Button#Bouton_1', property: 'Top', value: '120' },
+    { object: 'Hmi.Screen.Line#Ligne_2',   property: 'EndTop', value: '380' },
+  ],
+  dry_run: false,                   // 写回 file；给 output_path 则写副本
+})
+```
+
+**纯本地**，不需要控制器、不需要开工程 —— 改的是导出树里的文本，所以可以随便试、随便 diff。
+
+四条规则，都是实测来的，不是保守：
+
+| 你写的东西 | 工具的反应 | 为什么 |
+|---|---|---|
+| 派生的 `Height` / `Width` / `FieldLength` 与主属性不符 | 拒绝，并给出**应当写的值** | TIA 报 `invalid value … recommended value is "126"` 并**拒整屏** |
+| 主属性（`EndTop`、`FormatPattern`） | **自动补齐**派生属性，结果标 `derived: true` | 不补齐整屏被拒；补齐后 TIA 接受（§6.2 实测） |
+| `TabIndex` | 拒绝 | TIA 导入时重排（29/61 个控件 -1），写了也留不住 |
+| 选择器命中多个对象 | 拒绝，并列出全部候选 | 猜一个就会改错控件 |
+
+`object` 接受 `compareReadBack` 打印的完整 key、裸的声明名（`Bouton_1`），或文件里唯一时的元素类型。
+**只改对象自己的 `<AttributeList>`**：一个 Button 的 `BackColor` 在整屏里出现三次（自己 + 两条动画），
+按块匹配会改错。
+
+**它不做**：新建/删除控件（L2-b）、换控件类型、碰工程。改完自己走
+`hmi_validate` → `hmi_import`。判据与两组真机结果见
+[`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md) §6.2。
 
 #### 结果怎么读
 
@@ -625,8 +689,8 @@ hmi_cross_check({})
   `hmi_validate` 的 400 文件上限会把 406 个文件的树截断后报"没问题"（现在超限即拒绝）、
   弹窗被无意义地探测屏号（现在只探屏）。
 
-本能力**全部只读**：六个工具没有一个写工程（`hmi_compile` 写的是编译状态，与 `compile_plc` 同口径）。
-导入与编辑算子属于 L2，前提清单见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
+七个只读工具没有一个写工程（`hmi_compile` 写的是编译状态，与 `compile_plc` 同口径）；会写的有两个：`hmi_import` 改工程、`hmi_edit_property` 只改导出树里的文件，见上面「写回」与「改属性」两节。
+导入已由 `hmi_import` 覆盖（L2-a）；结构级编辑与模板生成（L2-b/L2-c）仍待立项，前提清单与往返实测见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
 
 ---
 
@@ -655,6 +719,11 @@ AWP 的失败**全部是静默的**，三条都来自手册原文：
 | "这份 HTML 会被 CPU 编译吗、是我想要的意思吗？" | `web_page_check` | 纯静态，毫秒级 |
 | "网页能读到这些标签吗？" | `web_tags_precheck` | 读导出 XML，秒级（1154 文件约 1 s） |
 | "从这些变量生成一个看板" | `web_page_generate` | 纯静态 + 写本地文件 |
+| **"CPU 里那套 Web 配置填对了吗？"** | **`web_server_config_check`** | 纯静态，读一份快照 |
+| **"页面上线了吗？值对不对？"** | **`web_page_live_check`** | 一次 HTTP，秒级 |
+
+人机分工、字段表和排障顺序见 **[`docs/AWP-WORKFLOW.md`](docs/AWP-WORKFLOW.md)**。一句话：
+**agent 管文本与验收，人管 TIA 里的点选与下载**——不是保守，是 Openness V17 没有用户管理的写接口。
 
 #### 怎么用
 
@@ -663,7 +732,14 @@ web_tags_precheck({ blocks_dir: 'source/Sino_PEI' })                       // �
 web_page_generate({ output_path: 'web/alarm.html', title: '报警看板',
                     tags: [{ block: 'ReadProgramAlarm_DB', path: 'AlarmText1', label: '报警 1' }],
                     blocks_dir: 'source/Sino_PEI', refresh_seconds: 10 }) // 生成 + 自校验
+web_server_config_check({ web_server: <hardware_parameters 的 webServer 对象>,
+                          blocks_dir: 'source/Sino_PEI',
+                          awp_page_extensions: ['html'] })                 // 人在 TIA 里填之前/之后各跑一次
 web_page_check({ paths: ['web/'] })                                        // 随时复查
+// 人：TIA 里点 Generate blocks → 编译 → 下载（Download > All）
+web_page_live_check({ host: '192.168.1.1', application: 'pei-alarm', page: 'index.html',
+                      user: 'admin', password: 'admin',
+                      page_path: 'web/alarm.html' })                       // 证明真的在线、值是替换过的
 ```
 
 生成的页面是**单文件、无 JavaScript、无表单、无外链**的只读看板：每个值是一个 `:=...:` 服务端替换，
@@ -680,6 +756,21 @@ web_page_check({ paths: ['web/'] })                                        // �
   一条消息，因为要改的只是一个勾。块不在导出物里时报 `unknown`，**绝不当作允许**。
 - **`web_page_generate`**：`totalBytes` / `limitBytes` / `fragmented` / `fragments[]`（每片 `bytes` 与
   `withinLimit`）/ `tags[].reference`（实际写进页面的 `:=...:` 形式）。`nextStep` 明确写着页面**只在磁盘上**。
+- **`web_server_config_check`**：`findings[]`，每条 `{ rule, severity, field, current, expected?, message, fix? }`。
+  `error` 会卡住流程，`warning` 会在下载后才炸，`note` 是运行期要知道的事。`fix` 直接写着
+  TIA 的哪个对话框的哪个输入框。判读的 12 条规则见 `src/web/config-check.ts` 文件头。
+- **`web_page_live_check`**：`verdict` 是二选的诚实答案 ——
+  `served` / `redirected_to_login` / `not_found` / `login_failed` / `unreachable` / `substitution_failed`；
+  `served` 时给 `values[]`，把每个标签位置渲染出的值列出来（字符引用已解码，`''` 是空 `WString` 的真值）。
+
+#### 为什么 `web_page_live_check` 必须登录
+
+实测（2026-12-01，真机 1515F）：**未登录时，真实页面、不存在的页面、不存在的应用名，三者返回的是同一个
+451 字节重定向桩，状态码都是 200。** 所以「浏览器能打开」或「curl 返回 200」都不构成任何证据。
+只有带上会话 cookie 再取一次，404 才是 404，页面才是页面。
+
+另外 `/api/jsonrpc` 只认 HTTPS（实测 http 返回 400 空响应），而 `WebserverHttpsOnly=false` 时
+网页本身可以走 HTTP —— 两个端点行为不同，检查分别处理。
 
 #### 参考工程实测（2026-11-30，`SWT2_PEI_1026_Night`，1154 个块导出）
 
@@ -695,6 +786,17 @@ web_page_check({ paths: ['web/'] })                                        // �
 
 **不做这个预检的后果**：生成一个"腔体温度看板"，编译通过、下载成功、打开后**全是空白**，
 没有任何地方报错。这就是 `web_tags_precheck` 存在的全部理由。
+
+#### 真机全链路验收（2026-12-01）
+
+`PEI_SinoARP_Master_V4.1.3`（1515F-2 PN，868 块，IP `192.168.1.1`）上首次跑通并记录在
+[`docs/acceptance/2026-12-01-awp-real-machine.md`](docs/acceptance/2026-12-01-awp-real-machine.md)。
+三个只有真机才能发现的坑，现在都由工具兜住：
+
+1. `Fragment DB start number` 填 `334`，而工程里 `DB334` 已被
+   `Recipe_NextCycle_Management_Cav_A` 占用 → 生成跳到 528 → 下载报 `0x8000c7200000001c`；
+2. `Default HTML page` 填 `index.htm`，磁盘上是 `index.html` → 对话框只说"信息不完整"，不指字段；
+3. 页面下载成功后**匿名访问仍是重定向**（手册 §3.5：`Everybody`/`Anonymous` 默认只有介绍页与起始页权限）。
 
 #### 能力边界（不是"暂未实现"，是本切片不做）
 
@@ -1024,12 +1126,17 @@ scripts/knowledge/build-skills.mjs  知识库同步（联网重取上游）与�
   （子网/节点/IO 系统/端口互联/地址/通道）、硬件组态的导入与设备级 AML 导出、AML 解析、
   在线会话与下载已接线（`adopt_open_project` / `online_targets` / `online_connect` / `online_status` / `online_disconnect` / `download`；V20+PLCSIM 已验证 adopt 后下载，V17 未实测）；上传/在线比较、**全局库（GlobalLibrary）与全局库归档**、多用户、OPC UA、工程图形删除、只读/UMAC 打开、
   力表的创建与删除（V17 无相应 API，见限制 R15）。**HMI 已不再是"未实现"**：经典 HMI 的 L0/L1
-  （盘点 / 导出 / 编译 / 静态校验 / 交叉检查）走独立的 `./hmi` 行，见 §4.8；它的**写方向**
-  （导入、XML 手术、模板生成 = L2）仍未开工，前提见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
-  **AWP 用户页面同理分两半**：页面侧（校验 / 标签可读性预检 / 生成）已落地，走独立的 `./web` 行，
-  见 §4.9；**写工程那一半**（`WebserverUserDefinedPages.GenerateBlocks`，把页面编译成 Web DB + 片段 DB）
-  仍未封装 —— 参考工程 Web 服务器未激活且当前无真机可下载，生成物没有验收手段，
-  方案与三个待验事实见 [`docs/WEB-PAGES-PLAN.md`](docs/WEB-PAGES-PLAN.md) §5。
+  （盘点 / 导出 / 编译 / 静态校验 / 交叉检查）走独立的 `./hmi` 行，见 §4.8；**写方向**
+  的导入侧已由 `hmi_import` 覆盖（L2-a），结构级编辑与模板生成（L2-b/L2-c）仍待立项，前提见 [`docs/HMI-L2-PRECONDITIONS.md`](docs/HMI-L2-PRECONDITIONS.md)。
+  **AWP 用户页面已在真机上全链路跑通**（2026-12-01，1515F + 868 块工程，记录见
+  [`docs/acceptance/2026-12-01-awp-real-machine.md`](docs/acceptance/2026-12-01-awp-real-machine.md)）。
+  模型可用的五个工具都在 `./web` 行：校验 / 标签可读性预检 / 生成 / **配置判读** / **真机在线验收**，
+  人机分工与字段表见 [`docs/AWP-WORKFLOW.md`](docs/AWP-WORKFLOW.md)。
+  控制器的 `GenerateUserDefinedPages`（`WebserverUserDefinedPages.GenerateBlocks`）**已实现并实测生成成功**，
+  但**故意不暴露成模型工具**：生成物必须先下载才有意义，而 F 激活 PLC 在 V17 Openness 下不可下载，
+  实测工作流是让操作员在 TIA 里点 "Generate blocks"。三个真机坑（片段 DB 号与工艺 DB 冲突、
+  `index.htm`/`index.html` 不匹配、匿名访问需专门授权）现在都由 `web_server_config_check` 与
+  `web_page_live_check` 兜住。删除仍无 API：手册明说只能手动删 `GenerateBlocks` 返回的那批块。
   完整的逐条覆盖情况见
   [`docs/coverage-matrix.html`](docs/coverage-matrix.html)（随代码自动重新生成）。
   页面顶部「能力主题」可按扩展主线一键筛选现有子集（如「在线与下载」，13 条能力；R/H 冗余站与
@@ -1085,3 +1192,9 @@ scripts/knowledge/build-skills.mjs  知识库同步（联网重取上游）与�
 附上游许可证全文与逐文件 sha256，代码一行未取。
 
 许可证：MIT（见 `LICENSE`）。
+
+
+
+
+
+

@@ -837,14 +837,17 @@ export const SECTIONS = [
       'Generating/deleting blocks for user defined pages': {
         status: 'partial',
         note:
-          '部分：AWP 的页面侧已完整落地（`./web` 行，纯 TS，不依赖控制器）——`web_page_check` 校验手册 §4.16 的' +
-          '全部编译期规则（UTF-8/charset/`]]>`/读取区外的 `:=`/注释内空格/大小写/未知命令/块闭合/64 KB 预算/' +
-          '片段切分），`web_tags_precheck` 从导出 XML 读块级 DBAccessibleFromWebserver 与成员级 ' +
-          'ExternalAccessible/Visible 判定"页面读不读得到"，`web_page_generate` 生成只读看板并自校验' +
-          '（src/web/awp.ts、src/web/access-check.ts、src/web/tools.ts、src/web-entry.ts）。' +
-          '**未适配的是控制器这一半**：`WebserverUserDefinedPages.GenerateBlocks` 仍未封装——参考工程 Web 服务器' +
-          '未激活且暂无真机可下载，生成物没有验收手段，所以按 docs/WEB-PAGES-PLAN.md §5 留到真机可验时再做。' +
-          '手册还允许删除这批块（STEP 7 的 "Delete data blocks"），Openness 侧同样未封装。',
+          '部分：AWP 已全链路真机验收（docs/acceptance/2026-12-01-awp-real-machine.md、docs/AWP-WORKFLOW.md）。' +
+          '控制器侧 `GenerateUserDefinedPages` 已实现并实测通过（`WebserverUserDefinedPages.GenerateBlocks` 四参数' +
+          '重载，Override 幂等重生成），但**故意不暴露成模型工具**：生成物必须先下载到 CPU 才有意义，而 F 激活 PLC ' +
+          '在 V17 Openness 下不可下载，实测工作流选择让操作员在 TIA 里点 "Generate blocks"。' +
+          '模型可用的五个工具都在 `./web` 行且不依赖控制器：`web_page_check`（手册 §4.16 全部编译期规则：UTF-8/' +
+          'charset/`]]>`/读取区外 `:=`/注释内空格/大小写/未知命令/块闭合/64 KB 预算/片段切分）、' +
+          '`web_tags_precheck`（块级 DBAccessibleFromWebserver + 成员级 ExternalAccessible/Visible）、' +
+          '`web_page_generate`、`web_server_config_check`（12 个 Webserver 属性按手册判读，含 334 号段冲突与' +
+          'index.htm/index.html 不匹配这两个真机踩过的坑）、`web_page_live_check`（登录 PLC 抓页面，区分' +
+          '重定向桩/404/未替换三种失败）。删除仍无 API：手册明说只能手动删 GenerateBlocks 返回的那批块。' +
+          '证据：src/web/{awp,access-check,config-check,live-check,tools}.ts、controller/OperationsWeb.cs。',
       },
       'Writing access for OB block priority attribute': {
         status: 'done',
@@ -1273,7 +1276,8 @@ export const SECTIONS = [
     default: 'none',
     note:
       'HMI 侧导入导出（画面、模板、永久区域、弹出/滑入画面、文本/图形列表、连接、周期、标签、VB 脚本）。' +
-      '导出侧自 #29 起落进 `hmi_export`（整屏 XML + 清单 + 读回校验）；导入侧仍是 L2，本轮不做。',
+      '导出侧自 #29 起落进 `hmi_export`（整屏 XML + 清单 + 读回校验）；导入侧自 L2-a 起落进 `hmi_import` + ' +
+      '`hmi_edit_property`，已在 2026-11-30 的真实工程副本上跑通整屏往返（见 docs/HMI-L2-PRECONDITIONS.md §6）。',
     leaves: {
       'Overview of exportable screen objects': {
         status: 'partial',
@@ -1308,22 +1312,27 @@ export const SECTIONS = [
         note: '不可枚举，从变量 XML 反推：`hmi.Connections` 实测返回 0（集成连接不暴露给 API），' +
           '连接名由 `hmi_cross_check` 从 `<Connection>` 元素聚合。',
       },
-      'Importing screens to an HMI device': { status: 'none', note: '未适配：导入是 L2，本轮只建静态预检。' },
-      'Importing permanent areas': { status: 'none', note: '未适配：L2。' },
-      'Importing screen templates': { status: 'none', note: '未适配：L2。' },
-      'Importing a pop-up screen': { status: 'none', note: '未适配：L2。' },
-      'Importing a slide-in screen': { status: 'none', note: '未适配：L2。' },
-      'Importing a screen with a faceplate instance': { status: 'none', note: '未适配：L2。' },
-      'Importing cycles': { status: 'none', note: '未适配：L2。' },
-      'Importing HMI tag table': { status: 'none', note: '未适配：L2。' },
-      'Importing an individual tag into an HMI tag table': { status: 'none', note: '未适配：L2。' },
+      'Importing screens to an HMI device': {
+        status: 'done',
+        note:
+          '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；' +
+          '2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性、面板实例 9/9 保留。',
+      },
+      'Importing permanent areas': { status: 'none', note: '未适配：`hmi_import` 的 Categories 不含永久区域。' },
+      'Importing screen templates': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing a pop-up screen': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing a slide-in screen': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing a screen with a faceplate instance': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing cycles': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing HMI tag table': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing an individual tag into an HMI tag table': { status: 'none', note: '未适配：只做表级导入。' },
       'Special considerations for the export/import of HMI tags': {
         status: 'partial',
         note: '部分：`hmi_validate` 的 `root_object` 检查覆盖"单变量 XML 拿去导表"这一类。',
       },
-      'Importing VB scripts': { status: 'none', note: '未适配：L2。' },
-      'Importing a text list into an HMI device': { status: 'none', note: '未适配：L2。' },
-      'Importing a graphic list': { status: 'none', note: '未适配：L2。' },
+      'Importing VB scripts': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing a text list into an HMI device': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
+      'Importing a graphic list': { status: 'done', note: '已实现：`hmi_import`（L2-a），单屏 44 s（含 147 屏屏号探测）、`screen_number:\'next_free\'` 由 TIA 分配并存回；2026-11-30 真机副本往返 `compareReadBack` 判定 identical、0 差异 / 9083 个属性。' },
       'Importing connections': { status: 'none', note: '未适配：集成连接不支持导出/导入（REFUSALS.R3）。' },
       'Structure of an XML file': {
         status: 'partial',

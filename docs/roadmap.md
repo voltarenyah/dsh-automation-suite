@@ -177,6 +177,7 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
 | 白名单 + 事务 + 写后读回验证 + dry-run 默认开 | ✅ | 控制器只接受 40 个操作；`ExclusiveAccess` + `Transaction`；`matrix:check` 逐条比对插件侧 `OPERATIONS` |
 | 子进程生命周期（`ctx.effect`、超时终止与重启） | ✅ | 71 项测试中 70 通过 / 1 跳过（实测 2026-10-14）；真实宿主加载/退出验证 |
 | **给工程上下文插件的服务 `engineeringAccess`**（缝 A / D12） | ✅ | `packages/dsh-tia-openness-v17-min/src/access.ts` + `test/08-access-service.test.mjs`（9 项）；该包 `docs/decisions.md` **D20** |
+| **AWP 用户页面全链路**（生成 / 校验 / 配置判读 / 真机在线验收） | ✅ | 2026-12-01 真机跑通（1515F + 868 块工程，`packages/dsh-tia-openness-v17-min/docs/acceptance/2026-12-01-awp-real-machine.md`）：页面 HTML → 生成 Web DB + 片段 DB → 下载 → 取回真值（`:="ReadProgramAlarm_DB".OperateMode:` 渲染为 `3`）。5 个工具在 `./web` 行，**不依赖控制器**；分工见 `docs/AWP-WORKFLOW.md`，决策 **D45/D46** |
 | 随包出货的 Openness 知识库 skill（文档交付物的雏形） | 🟡 | `skills/`（31 个上游 SKILL.md + 路由 skill）；**尚未逐能力覆盖"何时/怎么/数据怎么用"三问** |
 
 ### 缺口
@@ -187,7 +188,7 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
 | **只有基础能力** | 大量 Openness 能力域没有对应工具 | 能力形态已定（D31）：不拆包、按行由 preset 装配；剩下的是"先做哪些能力" |
 | **软件版本只有 V17** | V16/V18+ 用户不可用 | 族内需要新成员，共享内核形态待定 → **A3** |
 | **文档未按能力逐条覆盖** | 模型不知道什么时候该用哪个工具、结果怎么读 | 现状是"知识库 + 工具 description"，不是覆盖手册的能力文档 |
-| **只有块 / UDT / 标签表 / HMI 只读面** | 硬件组态、在线下载/上传、比较、库、多用户均不可用 | v0.2 已补上工程数据、PLC 对象增删改与 F 相关；经典 HMI 的 L0/L1（盘点/导出/编译/静态校验/交叉检查）随 `./hmi` 行落地（D44），写方向（L2）未开工；逐条覆盖见该包 `docs/coverage-matrix.html`（391 条能力条目） |
+| **只有块 / UDT / 标签表 / HMI 只读面 / AWP 页面** | 硬件组态、在线下载/上传、比较、库、多用户均不可用 | v0.2 已补上工程数据、PLC 对象增删改与 F 相关；经典 HMI 的 L0/L1（盘点/导出/编译/静态校验/交叉检查）随 `./hmi` 行落地（D44），L2-a 的导入侧 `hmi_import` 已落地并跑通真机往返（L2-b/L2-c 待立项）；逐条覆盖见该包 `docs/coverage-matrix.html`（391 条能力条目） |
 | **v0.2 的 20 个操作尚未实测** | 真实 TIA 行为（归档取回、工程文本 xlsx 往返、软件单元、F 服务）未知 | 执行该包 `docs/VERIFICATION-PLAN.md` 后回填 `verification.md` 与 README §0 |
 | **真实项目里并非所有块都能导出** | ProDiag 语言块、Safety(F-) 块被 TIA 拒绝 | 控制器逐块报告并继续，不中断整批 |
 | **导入目标组要显式指定** | 位于用户组的块覆盖失败 | 需传 `target_group`；"导入后重新导出"要放在编译之后 |
@@ -438,10 +439,12 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
   `hmi_inventory` / `hmi_screen_detail` / `hmi_export` / `hmi_compile` / `hmi_validate` / `hmi_cross_check`
   六个只读工具，方案见 [`packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md)，
   能力事实见 [`research/openness-hmi-v17.md`](research/openness-hmi-v17.md)。经典 HMI 是
-  「整屏 XML 交换 + 编译」，**没有控件级对象模型、没有下载**；L2（受控编辑：属性级 / 结构级 / 模板生成）
-  未开工，启动前提已经固定在
-  [`HMI-L2-PRECONDITIONS.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-L2-PRECONDITIONS.md)。
-  L3（逐控件编辑、下载、Unified）不做；WinCC Unified 在 V17 程序集里不存在；
+  「整屏 XML 交换 + 编译」，**没有控件级对象模型、没有下载**。**L2-a（属性级编辑）已开工**：
+  真机往返先跑通（`verdict = identical`、`totalChanges = 0`、9083 个属性，见
+  [`HMI-L2-PRECONDITIONS.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-L2-PRECONDITIONS.md) §6.1），
+  随之落地第七个工具 `hmi_import`（导入整屏/变量表/文本列表等九类对象，画面名与屏号两处身份改动
+  由静态计划决定）。L2-b（结构级）/ L2-c（模板生成）仍待立项。
+  L3（不经 XML 的直接控件编辑、下载、Unified）不做；WinCC Unified 在 V17 程序集里不存在；
 - **其它厂商的工程软件**：**当前只规划 Rockwell，其他厂商暂无计划**（D11）；
 - **仿真 / 运行态**：S7-PLCSIM Advanced 的接入评估与方案见 [`simulation-plcsim-advanced.md`](simulation-plcsim-advanced.md)（提案：独立插件 `@automation-suite/plcsim-advanced`；**全链路已跑通**：TIA V17 + PLCSIM V7 TCP/IP，`adopt_open_project` → `download` → RUN → 51 标签 → Bool 读写；**两次一次性人工前置**：工程 PLC 配子网/IP、TIA UI 接受首次证书——证书是**每台新虚拟设备一次**（新实例=新 MAC=新自签名证书），`resume` 同一快照则完全跳过；**后续快速复用**：首次成功后 `snapshot`，下次 `resume` 直接启动（无需 TIA/重下）；启动仿真前先 `simulation_instance(action="snapshots")` 扫描工作区 `<workspace>/.dsh/simulation/` 存档并问用户"用旧快照还是新建"，有存档时 `create` 需 `confirm_new=true` 才放行；存档根按会话工作区推导（0.2.5 前误取宿主进程 cwd）；Softbus 仅 V20 可用（V17 Openness 只枚举 TCP/IP）；**专项仿真项目（一个测试任务一个 TIA 工程）暂缓，原因与重启条件见 [`simulation-workspaces.md`](simulation-workspaces.md) §2；受管工程 + PLCSIM 快照的工作区存储、来源绑定（manifest v2）、stale 提示与 `snapshot_remove` 已落地（**D37**，方案见同文）；专项仿真项目未排期、未改状态**）；
 - **跨项目视角**：把多个项目的工程上下文放在一起比较与复用。

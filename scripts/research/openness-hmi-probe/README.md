@@ -33,6 +33,7 @@
 | **单属性反复验证** | `focus` | Button 的 Height 分别试 30/64/45（单独改）+ Width/Height 同改；TextField 的 HorizontalAlignment 改 Left | 同上 |
 | **派生属性配对** | `derived1` / `derived2` / `derived3` | `derived1` 只改端点（被拒，报错里给出推荐值）；`derived2` 把推荐值一起写上（通过）；`derived3` 改组内子控件 | 同上 |
 | **默认值省略对照** | `default` | 同一个改动画，分别用 `ExportOptions.None` 与 `WithDefaults` 导出，判断"回读缺元素"是没生效还是默认值被省略 | 同上 |
+| **L2 真机往返** | `l2-roundtrip` | 导出一张带面板实例的屏（`none`）→ 改名 + 分配新屏号 → 导入 → 再导出，两份 XML 留在磁盘上交给 `compareReadBack` 判定；同时报"TIA 是否保留了我们写的屏号"与面板实例守恒 | 同上 |
 
 > 每个**会写工程**的模式都必须**单独进程**跑，且**不能复用同一个输出目录**（`Export` 不覆盖）。
 

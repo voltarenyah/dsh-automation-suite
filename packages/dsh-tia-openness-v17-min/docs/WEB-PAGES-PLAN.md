@@ -174,39 +174,54 @@ CPU 把每一处 `:=` 都当作读取区起点，把到下一个 `:` 之间的�
 
 ---
 
-## 5. L1：控制器操作（未做，等真机可验）
+## 5. L1：控制器操作（已实现，2026-12-01 真机验收）
 
-### 5.1 要加的东西
+### 5.1 已加的
 
 ```csharp
-// controller/OperationsWeb.cs
+// controller/OperationsWeb.cs —— 四参数重载，公告后实测生成 333 + 528
 DeviceItem.GetService<WebserverUserDefinedPages>()
   .GenerateBlocks(htmlDirectory, defaultHtmlPage, applicationName, WebDBGenerateOptions.Override);
 ```
 
-| 改动点 | 量 |
+| 改动点 | 状态 |
 |---|---|
-| `controller/OperationsWeb.cs` | ~150 行（参照 `OperationsEditor.cs` 的 276 行） |
-| `controller/Protocol.cs` 的 `OperationCatalog` + `src/protocol.ts` 的 `OPERATIONS` | 各 1 行 |
-| `src/web/tools.ts` 的 `web_generate_pages` | ~150 行 |
-| `scripts/coverage/matrix-data.mjs:837` | `none` → `done` + 说明 |
-| `src/web-entry.ts` 的 `inject` | 加 `TIA_RUNTIME_SERVICE` |
+| `controller/OperationsWeb.cs` | ✅ 已加（约 330 行，含 `FindDeviceOf` / `FindPlcDeviceItem` / 参数校验） |
+| `controller/Protocol.cs` 的 `OperationCatalog` + `src/protocol.ts` 的 `OPERATIONS` | ✅ 各 1 行 |
+| `src/web/tools.ts` 的 `web_generate_pages` | ❌ **故意不做**，理由见 §5.4 |
+| `scripts/coverage/matrix-data.mjs` 的 AWP 叶子 | ✅ 已更新为实测口径 |
+| `src/web-entry.ts` 的 `inject` | ✅ 仍是 `['tools']`：控制器那一半没暴露成工具，行不需要接缝 |
 
-### 5.2 三个必须先验的事实
+### 5.2 三条待验事实 —— 全部有答案了
 
-| # | 待验 | 为什么挡在前面 |
+| # | 待验 | 答案 |
 |---|---|---|
-| 1 | 参考工程 Web 服务器是否已启用 | `GenerateBlocks` 的失败条件第一条就是"Web 服务器未启用"；本机 AML 里**一个 `Webserver*` 属性都没有**，判不了 |
-| 2 | `WebDBGenerateOptions.Override` 是否"先删旧块再生成" | 【推断】。若其实是"报已存在"，迭代流程要改成"先删后建" |
-| 3 | `GenerateBlocks` 返回的块清单结构 | 要把它变成"请下载这些块"的凭据（块名 + 号 + 字节 + 指纹），不能把 .NET 对象直接摊给模型 |
+| 1 | 参考工程 Web 服务器是否已启用 | **是**（`WebserverActivate = true`）。注意属性挂在 CPU 的 device item 上（78 个属性），不在设备根 `Châssis_0`（15 个）；`hardware_parameters` 要传 `item: <CPU 名>` 才读得到 |
+| 2 | `Override` 是否"先删旧块再生成" | **是**。手册原文："**None** — If DBs for user defined pages already have been created before, **no action is performed and an exception is thrown**；**Override** — ... **they are deleted and the new DBs are generated**" |
+| 3 | 返回的块清单结构 | `IList<PlcBlock>`，实测 2 个元素（`DB 333` / `DB 528`），可读 `Name` / `Number` / `ProgrammingLanguage` / `IsConsistent` / `ModifiedDate`。**没有 `GetPath()`**（那是 `DeviceItem` 的方法），组路径要自己算或让调用方按手册约定理解 |
 
-### 5.3 为什么现在不做
+### 5.2.1 实现时踩到的两个坑（已修）
 
-用户 2026-11-30：**"参考工程 web 没激活，但是即使激活今天晚上也测不了，因为晚上我手头没有真实 PLC
-可以下载用来测试 web 是否能渲染出来，先做不需要 TIA 实机下载的部分。"**
+1. **手册写 `List<PLCBlock>`，程序集里是 `PlcBlock`**。照抄手册编译不过（CS0246）。
+2. **`ReferenceEquals` 在 Openness 的包装对象上不成立**。第一版用"按对象身份找设备"，
+   在只有一个 PLC、名字也完全匹配的工程上报 `device_not_found`。改成按 `Device.Name` 匹配。
 
-`GenerateBlocks` 本身不需要 PLC（它只往工程里写块），但它产出的东西**没有任何验收手段**：
-块生成了、下载不了、页面打不开 —— 写了也不知道对不对。先把它放着，等 §5.2 的三条有答案。
+### 5.3 为什么"能生成"却不给模型用
+
+真机全链路已通（`docs/acceptance/2026-12-01-awp-real-machine.md`），但**生成物必须先下载才有意义**，
+而 F 激活 PLC 在 V17 Openness 下不可下载（限制 R16），且 headless 模式 `OnlineTargets` 返回 0 个目标。
+所以实测工作流是：**操作员在 TIA 里点 `Generate blocks`**，agent 负责页面与配置判读。
+
+这比"agent 生成块、然后卡在下载"更清楚：用户知道自己要做什么，agent 也知道自己检查什么。
+完整分工见 **[`docs/AWP-WORKFLOW.md`](AWP-WORKFLOW.md)**。
+
+### 5.4 后续若要暴露成工具
+
+前提只有一个：**先解决下载**。可选路径：
+
+- 用户接受"agent 生成块 → 用户在 TIA 里下载"，那么工具的价值仅是省掉一次点击，
+  价值不足以抵消"多一个能改工程的工具"的风险；
+- 或改用标准（非 F）CPU 的工程，`Download` 就能走 Openness，那时生成 + 下载可以连起来。
 
 ---
 
@@ -215,9 +230,9 @@ DeviceItem.GetService<WebserverUserDefinedPages>()
 | 行 | 入口 | `inject` | 工具数 | 持控制器 |
 |---|---|---|---|---|
 | 宿主行 | `src/index.ts` | 无 | 0 | ✅ |
-| `/tools` | `tools-entry.ts` | `tools` + `tiaOpennessRuntime` | 38 | ❌ |
+| `/tools` | `tools-entry.ts` | `tools` + `tiaOpennessRuntime` | 39 | ❌ |
 | `/hmi` | `hmi-entry.ts` | `tools` + `tiaOpennessRuntime` | 6 | ❌ |
-| **`/web`** | `web-entry.ts` | **`tools`** | **3** | ❌ |
+| **`/web`** | `web-entry.ts` | **`tools`** | **5** | ❌ |
 
 `/web` 是唯一**不依赖控制器**的 tool row，所以它也是唯一在"没有 TIA 的机器"上能用的。
 
@@ -229,6 +244,8 @@ DeviceItem.GetService<WebserverUserDefinedPages>()
 |---|---|---|
 | `src/web/awp.ts` | `test/26-awp-rules.test.mjs`（29 项） | ✅ |
 | `src/web/access-check.ts` | `test/27-awp-access.test.mjs`（10 项，含参考工程真实导出） | ✅ |
+| `src/web/config-check.ts` | `test/32-web-config-check.test.mjs`（17 项，fixture 全部来自真机快照） | ✅ |
+| `src/web/live-check.ts` | `test/33-web-live-check.test.mjs`（12 项，跑本地假 CPU，无需真机） | ✅ |
 | `./web` 行与原工具 | `test/28-web-row.test.mjs`（8 项） | ✅ |
 | 全包回归 | `npm test`：**310 项 / 309 通过 / 1 跳过** | ✅ |
 | 覆盖矩阵 | `npm run matrix:build` → 指纹更新 | ✅ |

@@ -416,6 +416,19 @@ export const HMI_DEFAULTS = {
         ViewType: 'ViewTypeComplex',
     },
 };
+/**
+ * Fields TIA recomputes itself, so their *value* is not something an edit can claim.
+ *
+ * `TabIndex` is here because it was measured (2026-11-30, the first real L2 round trip): importing
+ * a copy renumbered 29 of 61 controls by exactly -1 and left a gap (`6` was never used, so the
+ * sequence went 5,7,8,9...). The relative order was preserved in all 61 objects — this is TIA
+ * compacting the sequence, not losing the user's tab order. Comparing the raw numbers therefore
+ * reported 29 phantom changes, which would have made every L2 operator's verdict meaningless.
+ *
+ * They are still listed in `changes` (kind `renumbered`) so nothing is hidden; they are not
+ * counted in `totalChanges`, which is what the verdict is decided on.
+ */
+export const RENUMBERED_PROPERTIES = new Set(['TabIndex']);
 const MAX_CHANGES_DEFAULT = 200;
 /** The `ObjectName` and `Name` properties are identity, not data; both are kept. */
 const NAME_PROPERTIES = ['ObjectName', 'Name'];
@@ -608,6 +621,7 @@ export function compareReadBack(expected, actual, options = {}) {
     let compared = 0;
     let equal = 0;
     let explainedByDefault = 0;
+    let renumbered = 0;
     let totalChanges = 0;
     for (const [objectKey, expectedObject] of expected.objects) {
         const actualObject = actual.objects.get(objectKey);
@@ -650,6 +664,22 @@ export function compareReadBack(expected, actual, options = {}) {
             compared += 1;
             if (normalize(expectedProperty.value) === normalize(actualProperty.value)) {
                 equal += 1;
+                continue;
+            }
+            if (RENUMBERED_PROPERTIES.has(propertyName)) {
+                // TIA recomputes these (see RENUMBERED_PROPERTIES). Reported, not counted: the verdict is
+                // about what an edit claims, and an edit cannot claim a number TIA assigns itself.
+                renumbered += 1;
+                kept({
+                    kind: 'renumbered',
+                    object: objectKey,
+                    element: expectedObject.element,
+                    property: propertyName,
+                    expected: expectedProperty.value,
+                    actual: actualProperty.value,
+                    line: actualProperty.line,
+                    column: actualProperty.column,
+                });
                 continue;
             }
             totalChanges += 1;
@@ -708,19 +738,22 @@ export function compareReadBack(expected, actual, options = {}) {
     }
     const verdict = totalChanges > 0 ? 'different' : explainedByDefault > 0 ? 'semantically-identical' : 'identical';
     const truncated = totalChanges > changes.length;
+    const aside = (explainedByDefault > 0 ? ` (${explainedByDefault} absence(s) explained by defaults and not counted)` : '') +
+        (renumbered > 0 ? ` (${renumbered} value(s) TIA renumbers on import and therefore not counted: ${[...RENUMBERED_PROPERTIES].join(', ')})` : '');
     const summary = verdict === 'identical'
-        ? `Identical: ${compared} propert${compared === 1 ? 'y' : 'ies'} match exactly.`
+        ? `Identical: ${compared} propert${compared === 1 ? 'y' : 'ies'} match exactly${aside}.`
         : verdict === 'semantically-identical'
             ? `Semantically identical: ${compared} propert${compared === 1 ? 'y' : 'ies'} match and the ` +
-                `${explainedByDefault} absence(s) all equal the default TIA omits.`
+                `${explainedByDefault} absence(s) all equal the default TIA omits${aside}.`
             : `Different: ${totalChanges} real difference(s) over ${compared} compared propert` +
-                `${compared === 1 ? 'y' : 'ies'}${explainedByDefault > 0 ? ` (${explainedByDefault} absence(s) explained by defaults and not counted)` : ''}.`;
+                `${compared === 1 ? 'y' : 'ies'}${aside}.`;
     return {
         expectedPath: expected.path,
         actualPath: actual.path,
         compared,
         equal,
         explainedByDefault,
+        renumbered,
         changes,
         totalChanges,
         truncated,
@@ -730,9 +763,25 @@ export function compareReadBack(expected, actual, options = {}) {
         summary,
     };
 }
-/** Whitespace at the edges and `\r\n` vs `\n` are formatting, not value. */
+/**
+ * Normalises what is formatting rather than value.
+ *
+ * Three measured cases (2026-11-30, the first real L2 round trip through `hmi_import`):
+ *
+ * 1. `\r\n` vs `\n` — the export uses CRLF, a hand-edited file may not;
+ * 2. leading/trailing whitespace around a value;
+ * 3. **whitespace between tags inside a markup value.** TIA reformats the multilingual text body
+ *    on import: `<body><p>CM VQM<br />en cours</p></body>` comes back as
+ *    `<body>\r\n      <p>CM VQM<br />en cours</p>\r\n    </body>`. That accounted for **all 28**
+ *    reported differences of the round trip — the words were identical. Collapsing `>…<` runs is
+ *    the narrowest rule that fixes it without touching text that is not adjacent to a tag (a value
+ *    like `"a   b"` keeps its spacing).
+ */
 function normalize(value) {
-    return value.replace(/\r\n/g, '\n').trim();
+    return value
+        .replace(/\r\n/g, '\n')
+        .replace(/>[ \t\r\n]+</g, '><')
+        .trim();
 }
 /** Convenience wrapper: read both files and compare them. */
 export function compareReadBackXml(expectedXml, actualXml, options = {}) {

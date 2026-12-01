@@ -243,6 +243,14 @@ namespace TiaOpennessV17Min.Controller
                     return HmiValidate(parameters, log, changes, progress);
                 case OperationCatalog.HmiCrossCheck:
                     return HmiCrossCheck(parameters, log, changes, progress);
+                case OperationCatalog.HmiImport:
+                    return HmiImport(parameters, log, changes, progress);
+
+                // AWP user pages: compiling an HTML directory into the Web DB and fragment DBs
+                // (OperationsWeb.cs). The page-side rules are TypeScript, in the plugin's
+                // `web_page_check`; this is only the Openness half.
+                case OperationCatalog.GenerateUserDefinedPages:
+                    return GenerateUserDefinedPages(parameters, log, changes, progress);
 
                 // Hardware configuration: CAx/AML export (read-only, needs a project)
                 // and the two file-only readers that parse the export (need none).
@@ -2065,3 +2073,4 @@ List<string> categoryFilter = p.EnumList("categories", CategoryNames);
         }
     }
 }
+

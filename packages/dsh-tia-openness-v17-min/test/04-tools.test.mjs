@@ -399,6 +399,11 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
   // Classic HMI (D44) is a separate Loader row (`./hmi`), so its tools are not in
   // this row's registry: the six HMI operations belong to that row's one tool
   // each, and `21-hmi-row.test.mjs` pins that mapping.
+  //
+  // `GenerateUserDefinedPages` is the same shape one row further on: the operation
+  // exists (verified against a live PLC on 2026-12-01) but has no tool, because the
+  // tested workflow has the operator press "Generate blocks" in TIA Portal. The
+  // `/web` row's tools are local and read a running PLC, never the controller.
   const otherRows = [
     'HmiInventory',
     'HmiScreenDetail',
@@ -406,6 +411,8 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
     'HmiCompile',
     'HmiValidate',
     'HmiCrossCheck',
+    'HmiImport',
+    'GenerateUserDefinedPages',
   ]
 
   const toolNames = context.definitions.map((definition) => definition.name)
@@ -897,3 +904,4 @@ test('the online tools forward exactly their documented parameters', async (t) =
     target_interface: '1 X1',
   })
 })
+

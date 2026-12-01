@@ -25,13 +25,14 @@
  * @module @automation-suite/tia-openness-v17/hmi/tools
  */
 import { defineTool } from '@deepseek-ai/dsh-tools';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { join, isAbsolute, dirname, extname } from 'node:path';
 import { changesOf, diagnosticsOf, localFailure } from '../protocol.js';
 import { runHmiCrossCheck } from './cross-check.js';
 import { renderHmiInventory } from './inventory-render.js';
 import { mergeScreenDetails } from './screen-detail.js';
 import { HMI_RULES, validateHmiFiles } from './xml-validate.js';
+import { editHmiProperties, locateObjects } from './edit.js';
 /** The controller payload is JSON by construction; this only satisfies the type system. */
 function asJson(value) {
     return value;
@@ -389,8 +390,164 @@ async function validateHmiLocally(paths, checks, faceplateTypesFile, maxProblems
         durationMs: Date.now() - started,
     };
 }
-/** A local `hmi_validate` failure: no controller was involved, so `dryRun` stays true. */
-function localValidateFailure(code, message, details, started) {
+/**
+ * Runs `hmi_edit_property` entirely in this process.
+ *
+ * **No controller, by design.** The operator is text surgery on an export; making it need an open
+ * project would put the cheapest, most reversible step of the L2 pipeline behind TIA. It also means
+ * the same code runs in a unit test.
+ *
+ * <b>What it refuses to do.</b> Every refusal comes back as data, never as an exception and never as
+ * a silent skip: a caller that asked for five edits and got three must see the other two. When at
+ * least one edit could not be applied the outcome is `ok: false` — a partial write the caller did not
+ * ask for is exactly what this tool exists to prevent — but the accepted edits are still reported,
+ * and `dryRun` says whether the file on disk changed.
+ */
+async function editHmiLocally(file, edits, outputPath, dryRun, root) {
+    const started = Date.now();
+    const operation = 'HmiEditProperty';
+    const resolve = (path) => (isAbsolute(path) || root === undefined ? path : join(root, path));
+    const fail = (code, message, details) => ({
+        ok: false,
+        operation,
+        dryRun,
+        summary: `${operation} was not executed: ${message}`,
+        data: null,
+        changes: [],
+        diagnostics: [],
+        error: { code, message, details },
+        durationMs: Date.now() - started,
+    });
+    if (file.trim() === '')
+        return fail('hmi_edit_no_file', 'A file is required.', { parameter: 'file' });
+    if (edits.length === 0)
+        return fail('hmi_edit_no_edits', 'At least one edit is required.', { parameter: 'edits' });
+    const requests = [];
+    for (const [index, entry] of edits.entries()) {
+        const row = record(entry);
+        const object = text(row?.['object']);
+        const property = text(row?.['property']);
+        const value = row?.['value'];
+        if (object === undefined || property === undefined) {
+            return fail('hmi_edit_bad_edit', `Edit ${index + 1} needs both "object" and "property".`, { edit: index + 1 });
+        }
+        // `value` must be a string: a number would have to be rendered back, and `12` vs `"12"` is
+        // exactly the distinction a Simatic ML attribute makes (some are numeric, some are not).
+        if (typeof value !== 'string') {
+            return fail('hmi_edit_bad_value', `Edit ${index + 1} ("${object}" . "${property}") needs "value" as a STRING, e.g. "98" or "true".`, { edit: index + 1, object, property });
+        }
+        requests.push({ object, property, value });
+    }
+    const source = resolve(file);
+    let original;
+    try {
+        original = await readFile(source, 'utf8');
+    }
+    catch (error) {
+        return fail('hmi_edit_unreadable', `Cannot read "${source}": ${error.message}`, { file: source });
+    }
+    const report = editHmiProperties(original, requests);
+    const target = outputPath === undefined || outputPath.trim() === '' ? source : resolve(outputPath);
+    const written = !dryRun && report.changed;
+    if (written) {
+        try {
+            await writeFile(target, report.text, 'utf8');
+        }
+        catch (error) {
+            return fail('hmi_edit_unwritable', `Cannot write "${target}": ${error.message}`, { file: target });
+        }
+    }
+    const ok = report.refused.length === 0;
+    const data = {
+        file: source,
+        outputPath: written ? target : null,
+        objectsInFile: locateObjects(original).length,
+        appliedCount: report.applied.length,
+        refusedCount: report.refused.length,
+        applied: report.applied.map((entry) => ({
+            object: entry.object,
+            element: entry.element,
+            property: entry.property,
+            previous: entry.previous,
+            value: entry.value,
+            line: entry.line,
+            derived: entry.derived,
+            ...(entry.because === undefined ? {} : { because: entry.because }),
+        })),
+        refused: report.refused.map((entry) => ({
+            object: entry.object,
+            property: entry.property,
+            reason: entry.reason,
+            ...(entry.suggested === undefined ? {} : { suggested: entry.suggested }),
+        })),
+        note: dryRun
+            ? 'Dry run: the edits were decided and every refusal is final, but nothing was written. Pass dry_run=false to write.'
+            : written
+                ? `Wrote ${target}. Run hmi_validate on it, then hmi_import.`
+                : 'Nothing changed, so nothing was written.',
+    };
+    return {
+        ok,
+        operation,
+        dryRun,
+        summary: report.summary,
+        data,
+        changes: report.applied.map((entry) => ({
+            kind: 'property',
+            target: entry.object,
+            action: entry.derived ? 'rewrite-derived' : 'set',
+            detail: `${entry.property}: ${JSON.stringify(entry.previous)} -> ${JSON.stringify(entry.value)}` +
+                (entry.because === undefined ? '' : ` (forced by ${entry.because})`),
+        })),
+        diagnostics: [],
+        error: ok
+            ? null
+            : {
+                code: 'hmi_edit_refused',
+                message: `${report.refused.length} of ${requests.length} edit(s) were refused and NOT applied: ` +
+                    `${report.refused.map((entry) => `${entry.object}.${entry.property}`).join(', ')}.`,
+                details: { refused: report.refused },
+            },
+        durationMs: Date.now() - started,
+    };
+}
+/** The model-facing text of one `hmi_edit_property` outcome. */
+export function renderHmiEditOutcome(outcome, verbose) {
+    const appliedCount = typeof outcome.data?.['appliedCount'] === 'number' ? outcome.data['appliedCount'] : 0;
+    const header = outcome.ok
+        ? outcome.dryRun
+            ? `${outcome.operation} planned ${appliedCount} change(s) (dry run — nothing was written).`
+            : `${outcome.operation} succeeded.`
+        : `${outcome.operation} FAILED.`;
+    const parts = [header, outcome.summary];
+    for (const entry of list(outcome.data?.['applied'])) {
+        const row = record(entry);
+        if (row === null)
+            continue;
+        const from = row['previous'] === null || row['previous'] === undefined ? '(absent)' : JSON.stringify(row['previous']);
+        const forced = row['because'] === undefined ? '' : `  [derived, forced by ${String(row['because'])}]`;
+        parts.push(`  ${String(row['object'])}.${String(row['property'])}: ${from} -> ${JSON.stringify(row['value'])}${forced}`);
+    }
+    const refused = list(outcome.data?.['refused']);
+    if (refused.length > 0) {
+        parts.push('Refused (nothing was written for these):');
+        for (const entry of refused) {
+            const row = record(entry);
+            if (row === null)
+                continue;
+            parts.push(`  ${String(row['object'])}.${String(row['property'])}: ${String(row['reason'])}`);
+            if (row['suggested'] !== undefined)
+                parts.push(`    suggested value: ${JSON.stringify(row['suggested'])}`);
+        }
+    }
+    const written = outcome.data?.['outputPath'];
+    if (written !== null && written !== undefined)
+        parts.push(`Written: ${String(written)}`);
+    if (verbose && outcome.data?.['note'] !== undefined)
+        parts.push(`Note: ${String(outcome.data['note'])}`);
+    return parts.join('\n');
+}
+/** A local `hmi_validate` failure: no controller was involved, so `dryRun` stays true. */ function localValidateFailure(code, message, details, started) {
     return {
         ok: false,
         operation: 'HmiValidate',
@@ -791,6 +948,126 @@ export function registerHmiTools(ctx, dependencies) {
             }));
         },
     }));
+    register(defineTool({
+        name: 'hmi_import',
+        description: 'Import classic-HMI XML back into the open project: the write half of `hmi_export`, and the one primitive ' +
+            'every L2 edit is built on. The object family (screen / pop-up / slide-in / template / tag table / text list / ' +
+            'graphic list / cycle / VB script) is read from the XML root element, never passed in, so a file cannot be ' +
+            'handed to the wrong composition. Two identity rules are applied for you, because they are the two failures ' +
+            'measured on real imports: a copy needs **both** a new declared `<Name>` (`name_suffix`) **and** a free screen ' +
+            '`<Number>` (`screen_number: \'next_free\'`) — renaming alone dies with "screen number … is not unique"; and ' +
+            'only the object\'s own `<AttributeList>` is touched, so a Button\'s BackColor inside its ' +
+            '`RangeAppearanceAnimation` is never rewritten. Your files are never modified: the tool writes a staged copy ' +
+            'carrying the identity changes and imports that. `dry_run` defaults to true and imports nothing (it still ' +
+            'stages, so you can diff exactly what TIA would receive). A failed import poisons every handle on that HMI ' +
+            'target, so one failure marks the remaining files as not attempted instead of producing meaningless errors — ' +
+            'reopen the project before retrying. Not importable here: permanent areas (`ScreenGlobalElements`), single ' +
+            'tags, single connections.',
+        parameters: {
+            import_paths: {
+                type: 'array',
+                items: { type: 'string' },
+                description: 'XML files or directories to import (directories are walked recursively). Required. Give the objects you ' +
+                    'want, not a whole export tree: re-importing everything only makes sense with `import_options: \'override\'`.',
+            },
+            device_name: { type: 'string', description: 'HMI device name; omit when the project has exactly one HMI.' },
+            software_name: { type: 'string', description: 'HMI software name, when the device has more than one.' },
+            import_options: {
+                type: 'string',
+                enum: ['none', 'override'],
+                description: "'none' (default) creates new objects and refuses a name that already exists; 'override' replaces the " +
+                    'existing object of the same name.',
+            },
+            name_suffix: {
+                type: 'string',
+                description: "Appended to every declared name, e.g. '$Default' or '_Cav_A'. Required to import a copy without override.",
+            },
+            screen_number: {
+                type: 'string',
+                enum: ['keep', 'next_free'],
+                description: "'keep' (default) keeps each file's own `<Number>` and refuses one already in use; 'next_free' allocates " +
+                    'max(in use) + 1 per file, which is what a copied screen needs.',
+            },
+            preferred_number: {
+                type: 'integer',
+                description: "Start the 'next_free' allocation from this number instead of max(in use) + 1.",
+            },
+            staging_dir: {
+                type: 'string',
+                description: 'Where the staged copies go. Optional: defaults to `%TEMP%\\tia-hmi-import`. Relative paths resolve ' +
+                    'against the workspace.',
+            },
+            dry_run: { type: 'boolean', description: 'Decide and stage, but import nothing (default true).' },
+        },
+        output: {
+            schema: OUTCOME_SCHEMA,
+            render: (_args, value) => [{ type: 'text', text: renderHmiValue(value, verbose) }],
+        },
+        async execute(args, exec) {
+            const params = {
+                import_paths: args.import_paths ?? [],
+                import_options: args.import_options ?? 'none',
+                screen_number: args.screen_number ?? 'keep',
+                dry_run: args.dry_run ?? true,
+            };
+            if (args.name_suffix !== undefined)
+                params['name_suffix'] = args.name_suffix;
+            if (args.preferred_number !== undefined)
+                params['preferred_number'] = args.preferred_number;
+            if (args.device_name !== undefined)
+                params['device_name'] = args.device_name;
+            if (args.software_name !== undefined)
+                params['software_name'] = args.software_name;
+            if (args.staging_dir !== undefined) {
+                // Same rule as output_dir: a relative path belongs to the workspace, not to the
+                // controller's process directory.
+                const resolved = hmiDirectory(args.staging_dir, exec);
+                if (resolved === null) {
+                    return asJsonOutcome(localFailure('HmiImport', 'workspace_unavailable', 'This session has no working directory, so a relative staging_dir cannot be resolved. ' +
+                        'Pass an absolute staging_dir.', { parameter: 'staging_dir' }));
+                }
+                params['staging_dir'] = resolved;
+            }
+            return asJsonOutcome(await runOperation(dependencies, 'HmiImport', params, exec.signal));
+        },
+    }));
+    register(defineTool({
+        name: 'hmi_edit_property',
+        description: 'Change a control\'s own attribute inside an exported screen XML — the L2-a property operator, and the only ' +
+            'HMI tool that rewrites a file. Four rules are enforced, all measured on real imports: (1) only the object\'s ' +
+            'own `<AttributeList>` is touched, so a Button\'s BackColor inside its `RangeAppearanceAnimation` is not ' +
+            'clobbered (a real screen carries it three times); (2) a **derived** property is recomputed instead of ' +
+            'trusted — `Line.Height` ← `StartTop`/`EndTop`, `Line.Width` ← `StartLeft`/`EndLeft`, `IOField.FieldLength` ← ' +
+            '`FormatPattern` — because TIA rejects the whole screen when they disagree, so editing an endpoint rewrites ' +
+            'the height and says so; (3) `TabIndex` is refused, because TIA renumbers it on import (29 of 61 controls ' +
+            'moved by -1 in the first real round trip); (4) an ambiguous selector is refused with the list of what does ' +
+            'exist, never guessed. `object` accepts the full key a `compareReadBack` message prints ' +
+            '(`Hmi.Screen.Button#Bouton_1`), a bare declared name (`Bouton_1`), or an element type when the file holds ' +
+            'exactly one. Runs entirely in this process — no controller, no TIA — so it works on a committed export tree. ' +
+            '`dry_run` defaults to true and writes nothing. The result is meant to be handed to `hmi_validate` and then ' +
+            '`hmi_import`.',
+        parameters: {
+            file: { type: 'string', description: 'The exported screen XML to edit. Required.' },
+            edits: {
+                type: 'array',
+                items: { type: 'json' },
+                description: 'The changes: `[{ "object": "Hmi.Screen.Button#Bouton_1", "property": "Top", "value": "98" }]`. Required.',
+            },
+            output_path: {
+                type: 'string',
+                description: 'Where to write the result. Optional: defaults to the input file, but only when `dry_run` is false. ' +
+                    'Relative paths resolve against the workspace.',
+            },
+            dry_run: { type: 'boolean', description: 'Decide only, write nothing (default true).' },
+        },
+        output: {
+            schema: OUTCOME_SCHEMA,
+            render: (_args, value) => [{ type: 'text', text: renderHmiEditOutcome(value, verbose) }],
+        },
+        async execute(args, exec) {
+            return asJsonOutcome(await editHmiLocally(String(args.file ?? ''), Array.isArray(args.edits) ? args.edits : [], args.output_path, args.dry_run ?? true, hmiSessionCwd(exec)));
+        },
+    }));
     return registered;
 }
 // ---------------------------------------------------------------- rendering
@@ -987,6 +1264,8 @@ export const HMI_TOOL_NAMES = [
     'hmi_compile',
     'hmi_validate',
     'hmi_cross_check',
+    'hmi_import',
+    'hmi_edit_property',
 ];
 /** Keeps `list` used for future per-tool renderers without tripping `noUnusedLocals`. */
 export function hmiList(value) {

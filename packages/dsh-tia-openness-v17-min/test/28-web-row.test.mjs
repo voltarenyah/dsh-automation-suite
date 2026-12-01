@@ -1,9 +1,9 @@
 /**
- * The `./web` row and its three AWP tools, driven through the real tool registry.
+ * The `./web` row and its five AWP tools, driven through the real tool registry.
  *
  * Two facts are pinned here that the unit tests in `26`/`27` cannot state:
  *
- *   1. the row registers exactly three tools, into the declaration scope, and needs no
+ *   1. the row registers exactly five tools, into the declaration scope, and needs no
  *      controller — so page generation works in a session where TIA Portal is absent or the
  *      controller failed to start;
  *   2. `web_page_generate` refuses to emit a page whose tags the CPU would silently not
@@ -20,7 +20,13 @@ import { Context } from '@deepseek-ai/cordis'
 
 import { createTestContext, findTool, renderedText } from './helpers/harness.mjs'
 
-const WEB_TOOLS = ['web_page_check', 'web_tags_precheck', 'web_page_generate']
+const WEB_TOOLS = [
+  'web_page_check',
+  'web_tags_precheck',
+  'web_page_generate',
+  'web_server_config_check',
+  'web_page_live_check',
+]
 
 async function loadWebEntry() {
   return await import(`../lib/web-entry.js?t=${Date.now()}${Math.random()}`)
@@ -62,7 +68,7 @@ function blockExport({ name, accessible }) {
 </Document>`
 }
 
-test('the /web row registers exactly three tools and needs no controller', async (t) => {
+test('the /web row registers exactly five tools and needs no controller', async (t) => {
   const entry = await loadWebEntry()
   const { ctx, definitions } = recordingContext()
 
@@ -93,8 +99,21 @@ test('every web tool carries the boundary paragraph the model reads first', asyn
 
   for (const definition of definitions.values()) {
     const description = String(definition.description)
-    assert.match(description, /do not create the Web DB/u, `${definition.name} must say it does not generate blocks`)
-    assert.match(description, /does NOT auto-refresh user pages/u, `${definition.name} must say pages do not self-refresh`)
+    assert.match(
+      description,
+      /do not create the Web DB/u,
+      `${definition.name} must say it does not generate blocks`,
+    )
+    assert.match(
+      description,
+      /does NOT auto-refresh user pages/u,
+      `${definition.name} must say pages do not self-refresh`,
+    )
+    assert.match(
+      description,
+      /open user-defined web pages/u,
+      `${definition.name} must say the authorization step is the operator's`,
+    )
   }
 })
 

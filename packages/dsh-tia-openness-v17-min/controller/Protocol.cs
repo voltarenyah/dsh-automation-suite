@@ -115,6 +115,13 @@ namespace TiaOpennessV17Min.Controller
         public const string HmiCompile = "HmiCompile";
         public const string HmiValidate = "HmiValidate";
         public const string HmiCrossCheck = "HmiCrossCheck";
+        public const string HmiImport = "HmiImport";
+
+        // AWP user pages (OperationsWeb.cs). Openness only compiles an HTML directory into the
+        // Web DB and fragment DBs; everything about the page itself — the 64 KB budget, the
+        // forbidden ":=", the AWP command grammar — is decided in TypeScript, by the plugin's
+        // `web_page_check`, which is also the only part that needs no TIA Portal.
+        public const string GenerateUserDefinedPages = "GenerateUserDefinedPages";
 
         private static readonly string[] Names =
         {
@@ -129,7 +136,8 @@ namespace TiaOpennessV17Min.Controller
             PlcChecksum, SyncScan,
             ShowBlocksInEditor,
             ProjectLibrary,
-            HmiInventory, HmiScreenDetail, HmiExport, HmiCompile, HmiValidate, HmiCrossCheck,
+            HmiInventory, HmiScreenDetail, HmiExport, HmiCompile, HmiValidate, HmiCrossCheck, HmiImport,
+            GenerateUserDefinedPages,
         };
 
         /// <summary>The whitelist in declaration order; used by diagnostics and the self test.</summary>
@@ -301,3 +309,5 @@ namespace TiaOpennessV17Min.Controller
         }
     }
 }
+
+

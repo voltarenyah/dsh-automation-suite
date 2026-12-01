@@ -1,7 +1,9 @@
 # HMI L2 前提（L2 立项的起点）
 
 > **状态**：2026-11-30 · 由 issue #32 产出 · 适用于 `packages/dsh-tia-openness-v17-min`
-> **它回答什么**：L2 开工前**必须已经具备**的接口、**必须满足**的四条前提，以及**至今未验证**的一件事。
+> **它回答什么**：L2 开工前**必须已经具备**的接口、**必须满足**的四条前提，以及那次真机往返的结果。
+> **状态（2026-11-30）**：四条前提全部满足 ✅；往返已跑通（§6.1，`identical` / 0 差异）；
+> L2-a 的属性算子已落地并在真机上验过（§6.2）。本文件从"开工前提"变成"已开工的记录"。
 > **它不回答什么**：L2 怎么实现（那是立项方案的事）。能力事实见
 > [`docs/research/openness-hmi-v17.md`](../../../docs/research/openness-hmi-v17.md)（下称"调研报告"），
 > 方案与切分见 [HMI-PLAN.md](HMI-PLAN.md) §5，决策见 D44。
@@ -119,6 +121,10 @@ L2 **修正派生属性的唯一依据**。当前只有两条实测规则（`Lin
 
 **仍未验证的一项**：以上全部是**同一工程两次导出之间**的对比。真正的"导出 → 导入 → 再导出"往返
 （TIA 会重建对象、可能重排 ID 与顺序）还没跑过 —— 那需要一次真实导入，属 L2 动工后的第一件事。
+
+> ✅ **2026-11-30 已跑通，见 §6.1。** 往返的结论比预期好：`verdict = identical`、`totalChanges = 0`，
+> 但**比较器需要三条修正**才能得出这个结论，那三条都是这次真机往返暴露的（§6.1 第 3 点）。
+> 本节原来的"仍未验证"保留原文，作为当时的记录。
 
 ### 2.3 **面板类型资产策略已定** ✅
 
@@ -242,3 +248,138 @@ L2 **修正派生属性的唯一依据**。当前只有两条实测规则（`Lin
 
 **在跑完这一步之前，`compareReadBack` 的通过只证明"两次导出之间没有噪声"，不证明"导入真的没改东西"。**
 这句话请原样保留在 L2 立项方案里。
+
+---
+
+## 6.1 这次往返已经做了（2026-11-30 实测）
+
+**做法**：走**出货路径**，不是探针。`scripts/acceptance/l2-e2e.mjs` 在一个 TIA 会话里做四步：
+`hmi_export` 导出 `0001_Start` → `hmi_import`（`name_suffix='_L2E2E'`、`screen_number='next_free'`）
+把同一个文件导回 → `hmi_export` 导出新屏 → `compareReadBack` 判定。工程用的是 445 MB 副本，
+结束时 `close_project(save=false)`，副本未被改动。
+
+```
+OK    open_project:  ...\SWT2_L2RT\SWT2_PEI_1026_Night.ap17
+OK    hmi_export (source): 11221 ms, 1166874 B
+OK    hmi_import (copy): 43936 ms, created '0001_Start_L2E2E' #23231
+OK    hmi_export (copy): 4636 ms, 1169821 B
+OK    compareReadBack: identical, 0 change(s) over 9083 compared, 29 renumbered, 0 explained by defaults
+OK    close_project (no save): the copy is unchanged on disk
+
+ACCEPTED: 6/6 step(s) ok, comparator accepted.
+```
+
+**判据达成**：`verdict = identical`、`totalChanges = 0`、9083 个属性逐个比对。
+`0001_Start` 是带 **9 个面板实例**的屏，导入导出后 **9/9 都在**（探针侧另有一次独立测量）。
+
+### 三条必须记住的实测事实
+
+**① 屏号必须由导入方显式写入，而 `none` 导出里没有 `<Number>`。**
+`Screen.GetAttribute("Number")` 抛 `EngineeringNotSupportedException`；`ExportOptions.None` 的导出物
+**不含** `<Number>`（147 张屏全查，0 个），只有 `WithDefaults` 才写。所以：
+- "文件里有没有屏号"不能当作"要不要分配"的条件——那样 `next_free` 会算出 `1` 并与被复制的屏撞号；
+- 分配器必须**自己遍历全部屏**（每屏一次 `WithDefaults` 导出）才能拿到真实占用集合。
+  本工程 147 屏 → `max = 23230`，新号 **23231** 被 TIA 接受并原样存回（`asked 23231, stored 23231`）。
+
+**② TIA 会重排 `TabIndex`：29/61 个控件被 -1。**
+相对顺序**完全保留**（61 个对象排序前后一致），只是把序列压实（跳过了从未使用的 `6`）。
+这不是"丢了用户的制表顺序"，但**逐值比较会误报 29 处差异**。因此比较器新增
+`RENUMBERED_PROPERTIES`（当前只有 `TabIndex`）：这类值**报告但不计入 `totalChanges`**，
+报告里单列 `renumbered` 计数。
+
+**③ 导入会重排多语言文本内部的空白。**
+`<body><p>CM VQM<br />en cours</p></body>` 回来后变成
+`<body>\r\n   <p>CM VQM<br />en cours</p>\r\n </body>`。文字完全一样，但**这是本次往返 28 处
+"差异"的全部来源**。`normalize()` 因此新增一条：把 `>…<` 之间的空白折叠掉。
+不碰非标签相邻的空白，所以 `"a   b"` 这种值仍然按原样比较。
+
+> 三条合起来说明一件事：**"导入没改东西"这个结论只有在一个懂 TIA 重算行为的比较器上才成立**。
+> 一个朴素的逐字节/逐属性 diff 会把一次完美的往返判成上百处差异——这正是 §2.2 当初坚持先做比较器的原因。
+
+### 复现命令
+
+```powershell
+# 1) 先复制工程（导入会改它；脚本结束时 close(save=false)，但副本仍旧是保险）
+# 2) 一条命令跑完四步并判定
+node scripts/acceptance/l2-e2e.mjs --project <副本.ap17> --workspace <工作区> \
+  --screen 0001_Start --out <临时目录>
+# 退出码 0 = 判据达成
+```
+
+只判定、不重跑导入时，用两个已有导出物：
+`node scripts/acceptance/l2-roundtrip.mjs --before <a.xml> --after <b.xml>`
+（`--keep-root-name` / `--keep-number` 关掉两处身份归一，可看到原始差异）。
+解释差异用 `node scripts/acceptance/l2-explain.mjs`，查制表顺序是否真的变了用
+`node scripts/acceptance/l2-tabindex-order.mjs`。
+
+---
+
+## 6.2 L2-a 的属性算子也跑通了（2026-11-30 实测）
+
+往返证明"**原样**导入不改东西"；这一节证明"**改**的东西真的改到了，且只改了它"。
+
+**工具**：`hmi_edit_property`（第七个 HMI 工具，纯本地——不需要控制器、不需要开工程）。
+**验收脚本**：`scripts/acceptance/l2a-e2e.mjs`，一条命令七步：
+`hmi_export` → `hmi_edit_property`(dry run) → `hmi_edit_property`(写) → `hmi_import` →
+`hmi_export` → `compareReadBack` → `hmi_compile`。
+
+### 两组真实结果
+
+**A. 普通属性（几何位置）**
+
+```
+--edit 'Hmi.Screen.Button#Bouton_1:Top=120' --edit 'Hmi.Screen.Button#Bouton_1:Left=40'
+
+OK    hmi_import (edited copy): 26568 ms, created '0001_Start_L2A' #23231
+OK    landed Hmi.Screen.Button#Bouton_1.Top: asked "120", read "120"
+OK    landed Hmi.Screen.Button#Bouton_1.Left: asked "40", read "40"
+OK    faceplate instances conserved: 9 before, 9 after
+OK    hmi_compile: 0 error(s), 645 warning(s)
+ACCEPTED: 14/14 step(s) ok
+```
+
+`compareReadBack`：**0 处意外差异**，2 处 = 请求的，29 处 = TIA 重排的 `TabIndex`（不计入）。
+
+**B. 派生属性（必须与主属性配对）**
+
+```
+--edit 'Hmi.Screen.Line#Ligne_2:EndTop=380'                        # Height 0 → 应等于 126
+--edit "Hmi.Screen.IOField#Champ d'E/S_2:FormatPattern=????"        # FieldLength 8 → 应等于 4
+
+OK    landed Ligne_2.EndTop: asked "380", read "380"
+OK    landed Ligne_2.Height: asked "126", read "126"          ← 算子自己改的
+OK    landed Champ d'E/S_2.FormatPattern: asked "????", read "????"
+OK    landed Champ d'E/S_2.FieldLength: asked "4", read "4"    ← 算子自己改的
+ACCEPTED: 16/16 step(s) ok
+```
+
+**这两条是关键证据**：只写主属性（`EndTop` / `FormatPattern`），派生的 `Height` / `FieldLength`
+由算子算出来补齐，TIA **整屏接受**、编译 `0 错误`。这正是 §3.10-B 里"不配对就整屏被拒"的反面。
+
+### 一个被自己踩到的坑（值得记下来）
+
+验收脚本第一版拿**改完的文件**当基准去比**再导出的文件**，于是"改成功了"读起来像"没改"——
+`Top`/`Left` 两边都是 120/40，`compareReadBack` 判 `identical`，脚本却报 "2 requested-but-unchanged"。
+**正确基准是导入前的原始导出**：请求的改动在两边应当不同，任何第三处差异才是失败。
+判据改成"允许集 = 声明应用的那些 (object, property)，其余一律不算数"，并且**派生的单独标记**
+（`expected/derived`），免得它混在允许集里看不出来。
+
+### 复现
+
+```powershell
+node scripts/acceptance/l2a-e2e.mjs --project <副本.ap17> --workspace <工作区> `
+  --screen 0001_Start `
+  --edit 'Hmi.Screen.Button#Bouton_1:Top=120' `
+  --out <临时目录>
+# 退出码 0 = 请求的每个改动都在导入后按原值读回，且没有第三处差异
+```
+
+### 仍然做不到的（L2-a 的边界，别承诺过头）
+
+- **不能新建/删除控件**：那是 L2-b（结构级），要重排 Simatic ML ID 并补齐新类型必填属性。
+- **不能改控件类型**（Button → IOField）：需要换整块 XML，没有 XSD 可依。
+- **不能改 `TabIndex`**：TIA 导入时重排，工具直接拒绝并说明原因。
+- **派生属性表只有 3 条**（`Line.Height/Width`、`IOField.FieldLength`），是实测出来的，不是穷举的；
+  遇到表外的派生关系，TIA 仍会拒整屏——`hmi_validate` 的 `dependent_properties` 是第二道闸。
+- **改完必须自己走 `hmi_validate` → `hmi_import`**：`hmi_edit_property` 只改文件，不碰工程。
+

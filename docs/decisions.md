@@ -1709,7 +1709,7 @@ P3 落包时把 `kb.mjs` 的校验逻辑搬进包（脚本保留为无需构建�
 
 ---
 
-## D44 · HMI 能力并入 V17 接口插件，按 L0/L1/L2 三档推进；L2 只留接口 ✅
+## D44 · HMI 能力并入 V17 接口插件，按 L0/L1/L2 三档推进；L2-a 已实现 ✅
 
 **背景**：调研（[`research/openness-hmi-v17.md`](research/openness-hmi-v17.md)）确认 Openness V17 对经典 HMI
 只有"整屏 XML 交换 + 编译"，没有控件级对象模型、没有下载、没有 Unified。用户 2026-11-30 定下范围：
@@ -1727,7 +1727,15 @@ P3 落包时把 `kb.mjs` 的校验逻辑搬进包（脚本保留为无需构建�
    - **L1 批量导出 + 校验**：`hmi_export` / `hmi_compile` / `hmi_validate` / `hmi_cross_check`。
    - **L2 受控编辑**（另立项）：属性级 / 结构级 / 模板生成三层，共用同一条
      "导出 → XML 手术 → 导入前静态校验 → Import(Override) → 语义回读"管线。
-4. **本轮只做 L0 + L1，L2 只留接口与前提**。方案与切分见
+4. **L0 + L1 已交付；L2-a（属性级编辑）已开工**（2026-11-30）。L2 的第一步——真机往返——已跑通：
+   `verdict = identical`、`totalChanges = 0`、9083 个属性逐个比对，实测见
+   `packages/dsh-tia-openness-v17-min/docs/HMI-L2-PRECONDITIONS.md` §6.1。随之落地的是 `hmi_import`
+   工具与控制器 `HmiImport` 操作（按 XML 根对象分派到九个组合，画面名/屏号两处身份改动由静态计划决定）。
+   **L2-a 的算子侧也已完成**：`hmi_edit_property`（纯本地，改控件自身的属性）在真机上验过两组——
+   几何属性（`Top`/`Left` 原值读回）与派生属性（只写 `EndTop`，`Height` 由算子补成 126；只写
+   `FormatPattern`，`FieldLength` 补成 4），两组 `compareReadBack` 均 **0 处意外差异**、编译 0 错误，
+   见同文 §6.2。L2-b（结构级）/ L2-c（模板生成）仍未立项。
+   方案与切分见
    [`packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md)。
 5. **对外能力声明的基线**是调研报告 §5「明确不能实现什么」：不下载、不改控件类型、不支持 Unified、
    不支持 RT Professional、XML 格式版本绑定。工具描述与 README 都按这个口径写。
@@ -1794,3 +1802,40 @@ P3 落包时把 `kb.mjs` 的校验逻辑搬进包（脚本保留为无需构建�
 
 **重审条件**：用户有一台能下载的 PLC、能验证页面渲染，就启动 §5 的控制器操作；若"每次改页面都要用户
 下载"成为真实痛点，再评估二期的 WebApp 路线（自建 HTTP 客户端）。
+
+## D46 · AWP 工作流定型：agent 管文本与验收，人管 TIA 点选与下载 ✅
+
+**背景**：D45 的重审条件在 2026-12-01 触发——用户接上真实 PLC（1515F-2 PN，`192.168.1.1`），
+全链路跑通并暴露了三个只有真机能发现的坑（[`acceptance/2026-12-01-awp-real-machine.md`](acceptance/2026-12-01-awp-real-machine.md)）。
+
+用户定调（2026-12-01）：**"你最大的价值在于生成 html 网页以及检查用户 web 相关配置是否正确完整，
+需要在 PLC 中配置的那几个地方还是需要用户手动来完成，因为你的工具不支持完全让用户不需介入就填对，
+那还不如让用户自己填，你按照手册告诉用户应该怎么做，做完你检查，检查完你让用户下载。"**
+
+**决定**：
+
+1. **分工按能力边界切，不按便利性切。** agent 做文本（生成 / 校验 / 判读）与验收（登录 PLC 取页面）；
+   人做三件 Openness V17 没有写接口的事：用户管理（`Protection & Security > Users and roles`）、
+   点 `Generate blocks`、下载。划分依据写在 [`../packages/dsh-tia-openness-v17-min/docs/AWP-WORKFLOW.md`](../packages/dsh-tia-openness-v17-min/docs/AWP-WORKFLOW.md)。
+2. **两个新工具，都留在不依赖控制器的 `./web` 行**：
+   - `web_server_config_check`（`src/web/config-check.ts`）：12 个 `Webserver*` 属性按手册判读，14 条规则；
+   - `web_page_live_check`（`src/web/live-check.ts`）：`FormLogin` → 取页面 → 六种 verdict。
+3. **`GenerateUserDefinedPages` 实现了但不暴露成工具。** 控制器侧已实测能生成（`Override` 幂等），
+   但生成物必须先下载才有意义，而 F 激活 PLC 在 V17 Openness 下不可下载（R16）。
+   暴露它只会让 agent 走进"生成完就卡住"的死路；让操作员点按钮，两边都知道自己在做什么。
+4. **`web_server_config_check` 直接吃 `hardware_parameters` 的 `webServer` 对象**，不做第二次读属性：
+   现有工具已经能读全 12 个值，再包一个控制器操作只是重复。
+
+**为什么不尝试"全自动填对"**：不是实现不够。`WebserverHTMLDirectory` / `Default HTMLPage` /
+`ApplicationName` 这三个属性**Openness 能写**（`WriteAttribute` 已存在），但写入后 UI 的
+`Generate blocks` 按钮仍读对话框的输入框；而用户管理**根本没有 API**。缺 API 的那一半
+决定了"全自动"做不到，于是不如把边界说清楚。
+
+**证据**：`src/web/config-check.ts`、`src/web/live-check.ts`、`controller/OperationsWeb.cs`、
+`test/29-web-config-check.test.mjs`（17 项）、`test/30-web-live-check.test.mjs`（12 项）；
+真机记录见 acceptance 文档 §4–§6。
+
+**重审条件**：① Openness 后续版本开放用户管理；② 目标 PLC 是标准（非 F）型号且 `Download` 可走
+Openness——那时"生成 + 下载"能连起来，第 3 条可以重议；③ 出现多页面 + 64 KB 片段切分的真机需求，
+届时片段重组要补验收。
+

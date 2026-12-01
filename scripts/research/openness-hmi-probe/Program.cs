@@ -123,6 +123,7 @@ namespace HmiProbe
                 case "derived1": DerivedProbe.Run(projectPath, _outDir, 1, Say); return 0;
                 case "derived2": DerivedProbe.Run(projectPath, _outDir, 2, Say); return 0;
                 case "derived3": DerivedProbe.Run(projectPath, _outDir, 3, Say); return 0;
+                case "l2-roundtrip": L2RoundTripProbe.Run(projectPath, _outDir, Say); return 0;
                 case "diag": Diag.Run(projectPath); return 0;
                 case "read":
                 case "": break;                         // fall through to the read path below
@@ -592,6 +593,7 @@ namespace HmiProbe
         }
     }
 }
+
 
 
 

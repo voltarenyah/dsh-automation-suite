@@ -97,6 +97,25 @@ export const OPERATIONS = [
     'HmiValidate',
     /** HMI tag ↔ PLC tag cross check, derived from exported XML. No project needed. */
     'HmiCrossCheck',
+    /**
+     * L2-a import: hands classic-HMI XML back to Openness, with the identity changes a copy
+     * needs (declared name, screen number). One file, one object; the category comes from the
+     * XML root element, never from the caller.
+     */
+    'HmiImport',
+    /**
+     * AWP user pages: compiles an HTML directory into the Web DB and fragment DBs through
+     * `WebserverUserDefinedPages.GenerateBlocks`. The four-argument overload is the only usable
+     * one — the CPU attribute `WebserverHTMLDirectory` is often unset, which makes the
+     * one-argument form throw "HTML directory has invalid path" before doing anything — and per
+     * the manual it does not write those three values back into the project.
+     *
+     * Deliberately has no model-facing tool yet: it needs a real download to mean anything, and
+     * the tested workflow has the operator press "Generate blocks" in TIA Portal instead. See
+     * docs/AWP-WORKFLOW.md. No apostrophes or brackets in this comment: the coverage generator
+     * reads the array with a regular expression, and a stray quote becomes a phantom operation.
+     */
+    'GenerateUserDefinedPages',
 ];
 export const OPERATION_SET = new Set(OPERATIONS);
 export function isOperation(value) {

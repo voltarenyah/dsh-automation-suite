@@ -33,11 +33,20 @@ import {
   planFragments,
   problemCounts,
   renderDashboard,
+  scanReadAreas,
   validateAwp,
   type AwpProblem,
   type DashboardTag,
 } from './awp.js'
 import { findBlockers, readBlockAccess, summariseAccess, type BlockAccess } from './access-check.js'
+import {
+  SAFE_FRAGMENT_START,
+  WEB_DB_NUMBER,
+  checkWebServerConfig,
+  type WebServerContext,
+  type WebServerSnapshot,
+} from './config-check.js'
+import { checkLivePage } from './live-check.js'
 
 /** What this row needs from the host. Deliberately no controller: every tool here is local. */
 export interface WebToolDependencies {
@@ -179,6 +188,40 @@ function renderOutcome(value: OutcomeValue): { type: 'text'; text: string }[] {
       const record = blocker as JsonRecord
       lines.push(`  [${String(record['reason'] ?? '')}] ${String(record['message'] ?? '')}`)
     }
+  }
+
+  // Configuration findings: the severity and the TIA dialog matter more than the rule name, so
+  // each one prints as "severity field: message → fix".
+  const findings = data?.['findings']
+  if (Array.isArray(findings)) {
+    for (const finding of findings) {
+      if (typeof finding !== 'object' || finding === null) continue
+      const record = finding as JsonRecord
+      const severity = String(record['severity'] ?? '')
+      const field = String(record['field'] ?? '')
+      const current = record['current'] === undefined ? '' : String(record['current'])
+      const expected = record['expected'] === undefined ? undefined : String(record['expected'])
+      lines.push(
+        `  ${severity.toUpperCase()} ${field} = ${current}${expected === undefined ? '' : ` (expected ${expected})`}: ${String(record['message'] ?? '')}`,
+      )
+      if (record['fix'] !== undefined) lines.push(`    fix: ${String(record['fix'])}`)
+    }
+  }
+
+  // Live-check values: one line per tag position, so a wrong value is visible without JSON.
+  const values = data?.['values']
+  if (Array.isArray(values)) {
+    for (const entry of values) {
+      if (typeof entry !== 'object' || entry === null) continue
+      const record = entry as JsonRecord
+      const value = String(record['value'] ?? '')
+      lines.push(`  ${String(record['tag'] ?? '')} = ${value.length === 0 ? '(empty)' : value}`)
+    }
+  }
+
+  const notes = data?.['notes']
+  if (Array.isArray(notes)) {
+    for (const note of notes) lines.push(`  note: ${String(note)}`)
   }
 
   if (Array.isArray(fragments)) {
@@ -789,6 +832,323 @@ export function registerWebTools(ctx: Context, dependencies: WebToolDependencies
     }),
   )
 
+  // ------------------------------------------------------------ web_server_config_check
+
+  register(
+    defineTool({
+      name: 'web_server_config_check',
+      description:
+        'Judge a CPU\'s web-server settings against what the AWP workflow needs, before anybody presses ' +
+        '"Generate blocks". Takes the twelve "Webserver*" attribute values that "hardware_parameters" reads (pass its ' +
+        '"webServer" object straight in), optionally the files in the HTML directory, the DB numbers the project ' +
+        'already uses, and the extensions that carry AWP commands. Returns one finding per problem with severity ' +
+        'error/warning/note, what the project currently holds, the expected value, what breaks if it is left alone, ' +
+        'and the exact TIA Portal dialog that holds the field. The checks encode what a live PLC taught: an HTML ' +
+        'directory the dialog will not accept, a default page whose extension differs from the file on disk, a ' +
+        'fragment DB number that collides with a process DB (which surfaces only as an opaque internal error on ' +
+        'download), a Web DB number other than 333, and a page extension missing from "Files with dynamic content". ' +
+        'Purely local: reads a snapshot, needs no TIA Portal and no PLC.',
+      parameters: {
+        web_server: {
+          type: 'object',
+          required: true,
+          additionalProperties: false,
+          description:
+            'The "webServer" object returned by hardware_parameters (mode "values", item = the CPU). Field names are ' +
+            'the attribute names, e.g. WebserverActivate, WebserverHTMLDirectory, WebserverDefaultHTMLPage.',
+          properties: {
+            WebserverActivate: { type: 'boolean', description: 'WebserverActivate.' },
+            WebserverHTMLDirectory: { type: 'string', description: 'WebserverHTMLDirectory.' },
+            WebserverDefaultHTMLPage: { type: 'string', description: 'WebserverDefaultHTMLPage.' },
+            WebserverApplicationName: { type: 'string', description: 'WebserverApplicationName.' },
+            WebserverFilesWithDynamicContent: { type: 'string', description: 'WebserverFilesWithDynamicContent.' },
+            WebserverDBNumber: { type: 'integer', description: 'WebserverDBNumber (the manual pins this at 333).' },
+            WebserverFragmentDBStartNumber: { type: 'integer', description: 'WebserverFragmentDBStartNumber.' },
+            WebserverHttpsOnly: { type: 'boolean', description: 'WebserverHttpsOnly.' },
+            WebserverAutomaticUpdate: { type: 'boolean', description: 'WebserverAutomaticUpdate.' },
+            WebserverUpdateInterval: { type: 'string', description: 'WebserverUpdateInterval, in seconds.' },
+            WebserverEntryPage: { type: 'string', description: 'WebserverEntryPage ("0" is the system start page).' },
+          },
+        },
+        html_directory: {
+          type: 'string',
+          description:
+            'The HTML directory holding the pages. When given (or defaulted from the snapshot), its file list is read ' +
+            'so "Default HTML page" can be checked against a real file — that mismatch is what makes the dialog ' +
+            'refuse with a message that names no field.',
+        },
+        blocks_dir: {
+          type: 'string',
+          description:
+            'Directory of exported block XML. When given, the DB numbers found there are used to detect a fragment ' +
+            'start number that collides with a real block.',
+        },
+        awp_page_extensions: {
+          type: 'array',
+          items: { type: 'string' },
+          description:
+            'Extensions (without the dot) of pages that carry AWP commands, e.g. ["html"]. Checked against "Files with ' +
+            'dynamic content"; a page outside that list delivers its ":=" commands to the browser as text.',
+        },
+        require_ui_ready: {
+          type: 'boolean',
+          description:
+            'Treat an unset HTML directory as an error rather than a warning (default true). Set false when the ' +
+            'caller intends to generate through Openness, whose four-argument overload does not need the field.',
+        },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => renderOutcome(value),
+      },
+      async execute(args, exec) {
+        const started = Date.now()
+        const operation = 'WebServerConfigCheck'
+
+        const snapshot: WebServerSnapshot = {
+          activate: args.web_server.WebserverActivate,
+          htmlDirectory: args.web_server.WebserverHTMLDirectory,
+          defaultHtmlPage: args.web_server.WebserverDefaultHTMLPage,
+          applicationName: args.web_server.WebserverApplicationName,
+          dynamicContent: args.web_server.WebserverFilesWithDynamicContent,
+          webDbNumber: args.web_server.WebserverDBNumber,
+          fragmentDbStartNumber: args.web_server.WebserverFragmentDBStartNumber,
+          httpsOnly: args.web_server.WebserverHttpsOnly,
+          automaticUpdate: args.web_server.WebserverAutomaticUpdate,
+          updateInterval: args.web_server.WebserverUpdateInterval,
+          entryPage: args.web_server.WebserverEntryPage,
+        }
+
+        const context: {
+          directoryFiles?: string[]
+          usedDbNumbers?: number[]
+          awpPageExtensions?: string[]
+        } = {}
+        const diagnostics: JsonRecord[] = []
+
+        // The directory list is what turns "the name you typed" into "the file that exists".
+        const directory = args.html_directory ?? snapshot.htmlDirectory ?? undefined
+        if (directory !== undefined && directory.trim().length > 0) {
+          const resolved = sessionPath(directory, exec)
+          try {
+            const info = await stat(resolved)
+            if (info.isDirectory()) {
+              const entries = await readdir(resolved, { withFileTypes: true })
+              context.directoryFiles = entries.filter((entry) => entry.isFile()).map((entry) => entry.name)
+              diagnostics.push({ level: 'info', message: `Read ${context.directoryFiles.length} file(s) from ${resolved}.` })
+            } else {
+              diagnostics.push({ level: 'warning', message: `${resolved} is a file, not the HTML directory.` })
+            }
+          } catch {
+            diagnostics.push({
+              level: 'warning',
+              message: `${resolved} does not exist on this machine, so "Default HTML page" could not be checked against a real file.`,
+            })
+          }
+        }
+
+        if (args.blocks_dir !== undefined) {
+          const resolved = sessionPath(args.blocks_dir, exec)
+          const numbers: number[] = []
+          const walk = async (current: string): Promise<void> => {
+            let entries
+            try {
+              entries = await readdir(current, { withFileTypes: true })
+            } catch {
+              return
+            }
+            for (const entry of entries) {
+              const full = join(current, entry.name)
+              if (entry.isDirectory()) {
+                await walk(full)
+                continue
+              }
+              if (!entry.name.toLowerCase().endsWith('.xml')) continue
+              const text = await readFile(full, 'utf8').catch(() => null)
+              if (text === null || !/<SW\.Blocks\./u.test(text)) continue
+              const block = readBlockAccess(text)
+              if (block.number !== undefined) numbers.push(block.number)
+            }
+          }
+          await walk(resolved)
+          context.usedDbNumbers = numbers
+          diagnostics.push({
+            level: 'info',
+            message: `Collected ${numbers.length} DB number(s) from ${resolved} for the collision check.`,
+          })
+        }
+
+        if (args.awp_page_extensions !== undefined) context.awpPageExtensions = args.awp_page_extensions
+
+        const report = checkWebServerConfig(snapshot, context as WebServerContext, {
+          requireUiReady: args.require_ui_ready ?? true,
+        })
+
+        const nextStep =
+          report.ok
+            ? 'Settings are in place. Next: press "Generate blocks" in that same dialog, then compile and download ' +
+              '(Download > All, not a delta), then run web_page_live_check against the CPU.'
+            : 'Fix the errors above in TIA Portal, then call this again. Do not press "Generate blocks" yet: it ' +
+              'either refuses or produces blocks that cannot be reached.'
+
+        return asJsonOutcome(
+          localOutcome(operation, started, {
+            ok: report.ok,
+            dryRun: true,
+            summary: report.summary,
+            data: {
+              worst: report.worst,
+              findings: report.findings.map((finding) => ({
+                rule: finding.rule,
+                severity: finding.severity,
+                field: finding.field,
+                current: finding.current,
+                ...(finding.expected === undefined ? {} : { expected: finding.expected }),
+                message: finding.message,
+                ...(finding.fix === undefined ? {} : { fix: finding.fix }),
+              })),
+              webDbNumber: WEB_DB_NUMBER,
+              safeFragmentStart: SAFE_FRAGMENT_START,
+              nextStep,
+              verbose,
+            },
+            diagnostics,
+            ...(report.ok
+              ? {}
+              : {
+                  error: {
+                    code: 'web_config_incomplete',
+                    message: report.summary,
+                    details: {
+                      errors: report.findings.filter((finding) => finding.severity === 'error').length,
+                      warnings: report.findings.filter((finding) => finding.severity === 'warning').length,
+                    },
+                  },
+                }),
+          }),
+        )
+      },
+    }),
+  )
+
+  // ------------------------------------------------------------ web_page_live_check
+
+  register(
+    defineTool({
+      name: 'web_page_live_check',
+      description:
+        'Prove a generated page is really being served, by logging in to the CPU and fetching it. Answers the one ' +
+        'question no static check can: is it live? Logs in through the portal form (FormLogin), reuses the session ' +
+        'cookie, then fetches "https://<host>/awp/<application>/<page>" and judges the response: the CPU\'s ' +
+        '451-byte redirect stub means the page is missing or the user lacks the "open user-defined web pages" ' +
+        'authorization; 404 means the blocks were never downloaded or the URL does not match the CPU properties; a ' +
+        'body still containing ":=" means the AWP commands were never compiled. On success it lists the values each ' +
+        'tag position rendered. Measured behaviour it encodes: an anonymous request returns the same 200 + redirect ' +
+        'stub for a real page, a missing page and a missing application alike, so the login is what makes the answer ' +
+        'meaningful. Needs network access to the PLC; no TIA Portal and no controller.',
+      parameters: {
+        host: {
+          type: 'string',
+          required: true,
+          description: 'PLC address, e.g. 192.168.1.1. An "https://" prefix is accepted.',
+        },
+        page: {
+          type: 'string',
+          required: true,
+          description: 'Page file name as set in "Default HTML page", e.g. index.html. Must include the extension.',
+        },
+        application: {
+          type: 'string',
+          description:
+            'Application name from the CPU properties. Omit or leave empty when that field is empty — the URL then ' +
+            'has no /awp/<application>/ segment.',
+        },
+        user: { type: 'string', required: true, description: 'Web server user name, e.g. admin.' },
+        password: { type: 'string', required: true, description: 'Password for that user.' },
+        page_path: {
+          type: 'string',
+          description:
+            'The page source on disk. When given, its ":=" tags are read and paired with the served values, so the ' +
+            'report shows which tag produced which value instead of only that substitution happened.',
+        },
+        timeout_ms: { type: 'integer', description: 'Per-request timeout in milliseconds (default 20000).' },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => renderOutcome(value),
+      },
+      async execute(args, exec) {
+        const started = Date.now()
+        const operation = 'WebPageLiveCheck'
+
+        // The tags are taken from the source page because the served page no longer contains them:
+        // the CPU replaces each one with its value in place.
+        let expectedTags: string[] = []
+        if (args.page_path !== undefined) {
+          const source = sessionPath(args.page_path, exec)
+          const text = await readFile(source, 'utf8').catch(() => null)
+          if (text !== null) expectedTags = scanReadAreas(text).areas.map((area) => area.name)
+        }
+
+        const report = await checkLivePage(
+          {
+            host: args.host,
+            application: args.application ?? '',
+            page: args.page,
+            credentials: { user: args.user, password: args.password },
+            timeoutMs: args.timeout_ms ?? 20000,
+          },
+          expectedTags,
+        )
+
+        const nextStep =
+          report.verdict === 'served'
+            ? 'The page is live. If a value looks wrong, compare it against the same tag in TIA Portal online: an ' +
+              'empty WString and an unresolved tag both render as nothing.'
+            : report.verdict === 'not_found'
+              ? 'Check the application name and the page file name against the CPU properties, then confirm the Web ' +
+                'DB (333) and the fragment DBs were actually downloaded — Download > All, not a delta.'
+              : report.verdict === 'redirected_to_login'
+                ? 'In TIA Portal: Protection & Security > Users and roles > the user used here (or Anonymous for ' +
+                  'unauthenticated access) > grant "open user-defined web pages". Download the hardware configuration ' +
+                  'afterwards.'
+                : report.verdict === 'substitution_failed'
+                  ? 'Add the page extension to "Files with dynamic content" under Web server > Advanced, regenerate ' +
+                    'and download.'
+                  : 'Confirm the CPU is reachable at that address and the web server is activated.'
+
+        return asJsonOutcome(
+          localOutcome(operation, started, {
+            ok: report.ok,
+            dryRun: true,
+            summary: report.summary,
+            data: {
+              verdict: report.verdict,
+              url: report.url,
+              ...(report.status === undefined ? {} : { status: report.status }),
+              ...(report.bytes === undefined ? {} : { bytes: report.bytes }),
+              ...(report.unsubstituted === undefined ? {} : { unsubstitutedSequences: report.unsubstituted }),
+              values: report.values ?? [],
+              expectedTags: expectedTags.length,
+              notes: [...report.notes],
+              nextStep,
+              verbose,
+            },
+            ...(report.ok
+              ? {}
+              : {
+                  error: {
+                    code: `page_${report.verdict}`,
+                    message: report.summary,
+                    details: { url: report.url, ...(report.status === undefined ? {} : { status: report.status }) },
+                  },
+                }),
+          }),
+        )
+      },
+    }),
+  )
+
   return registered
 }
 
@@ -799,7 +1159,9 @@ export function registerWebTools(ctx: Context, dependencies: WebToolDependencies
  * is live: nothing here downloads a block, and the CPU does not refresh user pages by itself.
  */
 const WEB_BOUNDARY =
-  'Boundary: these tools only generate and check files. They do not create the Web DB / fragment DB blocks, do ' +
-  'not download anything, and do not switch the CPU web server on — the operator does those in TIA Portal, and a ' +
-  'page is not reachable until they have. The CPU also does NOT auto-refresh user pages; only a ' +
-  '<meta http-equiv="refresh"> or a script refreshes them, unlike the built-in system pages.'
+  'Boundary: these tools generate, check and verify files, and web_page_live_check reads a running PLC. They do not ' +
+  'create the Web DB / fragment DB blocks (press "Generate blocks" in the CPU properties), do not download ' +
+  'anything (F-activated PLCs cannot be downloaded through Openness at all), do not switch the CPU web server on, ' +
+  'and do not configure user roles or the "open user-defined web pages" authorization — none of that is on the ' +
+  'Openness V17 surface. The CPU also does NOT auto-refresh user pages; only a <meta http-equiv="refresh"> or a ' +
+  'script refreshes them, unlike the built-in system pages. Workflow: docs/AWP-WORKFLOW.md.'

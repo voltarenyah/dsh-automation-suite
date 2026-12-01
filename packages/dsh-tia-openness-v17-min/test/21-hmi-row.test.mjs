@@ -32,6 +32,8 @@ const HMI_TOOLS = [
   'hmi_compile',
   'hmi_validate',
   'hmi_cross_check',
+  'hmi_import',
+  'hmi_edit_property',
 ]
 
 const HMI_ENTRY = '../lib/hmi-entry.js'
@@ -118,3 +120,5 @@ test('the HMI row fails loudly when it is composed without the host row', async 
     'applying the row by hand without the host row names the missing service',
   )
 })
+
+

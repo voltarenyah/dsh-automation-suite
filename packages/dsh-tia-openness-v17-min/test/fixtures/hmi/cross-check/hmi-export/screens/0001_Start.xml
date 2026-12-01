@@ -60,7 +60,7 @@
               </Hmi.Dynamic.RangeAppearanceAnimation>
             </ObjectList>
           </Hmi.Screen.Button>
-          <Hmi.Screen.IoField ID="11" CompositionName="ScreenItems">
+          <Hmi.Screen.IOField ID="11" CompositionName="ScreenItems">
             <AttributeList>
               <Height>25</Height>
               <ObjectName>ProcessValue</ObjectName>
@@ -78,7 +78,7 @@
                 </LinkList>
               </Hmi.Dynamic.TagBinding>
             </ObjectList>
-          </Hmi.Screen.IoField>
+          </Hmi.Screen.IOField>
           <Hmi.Screen.TextField ID="13" CompositionName="ScreenItems">
             <AttributeList>
               <ObjectName>Label_1</ObjectName>
