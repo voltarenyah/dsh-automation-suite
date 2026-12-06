@@ -24,6 +24,18 @@ import type { ChangeRecord, DiagnosticRecord, JsonRecord, ResultFrame, ToolOutco
 import { changesOf, diagnosticsOf, localFailure } from './protocol.js'
 import { containsFlgNet, problemCounts, validateLadFiles, type LadProblem } from './lad-validate.js'
 import { readNetworkComments, removeDshComments, type NetworkComment } from './network-comments.js'
+import {
+  HARD_LIMIT,
+  HARD_MAX_CHARS,
+  InstructionDataError,
+  loadCorpus,
+  pinRows,
+  readPage,
+  renderDoc,
+  resolveTopic,
+  searchInstructions,
+  type DocSection,
+} from './instruction-tools.js'
 
 /** Dependencies every tool body needs. */
 export interface ToolDependencies {
@@ -1438,6 +1450,144 @@ async function networkCommentsOutcome(
     diagnostics: [],
     error: null,
     durationMs: 0,
+  }
+}
+
+// ------------------------------------------------- instruction knowledge tools
+
+/** Turns a missing or corrupt shipped index into an actionable failure. */
+function instructionDataFailure(operation: string, error: unknown): ToolOutcome {
+  const message = error instanceof InstructionDataError ? error.message : `The instruction data could not be read: ${(error as Error).message}`
+  return localFailure(operation, 'instruction_data_unavailable', message)
+}
+
+/** `instruction_search`: the instruction pane, without the manual text. */
+function instructionSearchOutcome(args: {
+  query: string
+  language?: string
+  cpu?: string
+  limit?: number
+}): ToolOutcome {
+  const operation = 'InstructionSearch'
+  try {
+    const corpus = loadCorpus()
+    const hits = searchInstructions(corpus, {
+      query: args.query,
+      ...(args.language === undefined ? {} : { language: args.language }),
+      ...(args.cpu === undefined ? {} : { cpu: args.cpu }),
+      ...(args.limit === undefined ? {} : { limit: args.limit }),
+    })
+
+    if (hits.length === 0) {
+      const filters = [
+        args.language === undefined ? '' : `language ${args.language}`,
+        args.cpu === undefined ? '' : `cpu ${args.cpu}`,
+      ].filter((value) => value.length > 0)
+      return {
+        ok: true,
+        operation,
+        dryRun: true,
+        summary:
+          `No instruction matches "${args.query}"${filters.length === 0 ? '' : ` (${filters.join(', ')})`}. ` +
+          'Try the XML element name you would write (Eq, Move, S_Move), a shorter fragment, or drop the filters. ' +
+          'The help titles and the XML names differ: "CMP ==" is Eq, "NORM_X" is Normalize.',
+        data: { query: args.query, hits: [] as unknown as JsonValue },
+        changes: [],
+        diagnostics: [],
+        error: null,
+        durationMs: 0,
+      }
+    }
+
+    const lines = [`${hits.length} instruction(s) for "${args.query}":`]
+    for (const hit of hits) {
+      const xml = hit.xmlNames.length === 0 ? '' : `  XML: ${hit.xmlNames.join(' / ')}`
+      lines.push(
+        `  ${hit.name} — ${hit.summary}` + (xml.length > 0 ? xml : '') + `  [${hit.languages.join('/')} · ${hit.cpus.join(', ')} · ${hit.parameterCount} parameter(s)]`,
+      )
+    }
+    lines.push('Open one with instruction_doc to get its parameter table and XML usage.')
+
+    return {
+      ok: true,
+      operation,
+      dryRun: true,
+      summary: lines.join('\n'),
+      data: { query: args.query, hits: hits as unknown as JsonValue },
+      changes: [],
+      diagnostics: [],
+      error: null,
+      durationMs: 0,
+    }
+  } catch (error) {
+    return instructionDataFailure(operation, error)
+  }
+}
+
+/** `instruction_doc`: one instruction's parameters plus our XML notes. */
+function instructionDocOutcome(args: {
+  name: string
+  language?: string
+  include?: string[]
+  max_chars?: number
+}): ToolOutcome {
+  const operation = 'InstructionDoc'
+  try {
+    const corpus = loadCorpus()
+    const resolved = resolveTopic(corpus, args.name, args.language)
+    if (resolved === null) {
+      return localFailure(
+        operation,
+        'instruction_not_found',
+        `No instruction in the V17 index is called "${args.name}". instruction_search accepts an XML element ` +
+          'name (Eq, Move, S_Move) as well as a help title (CMP ==, MOVE, S_MOVE); this name is neither, or the ' +
+          'instruction is not part of the 12 shipped help packages.',
+        { name: args.name },
+      )
+    }
+
+    const page = readPage(resolved.entry.id)
+    const include = (args.include ?? ['parameters', 'example', 'enhance']).filter(
+      (value): value is DocSection => value === 'parameters' || value === 'example' || value === 'enhance',
+    )
+    const rendered = renderDoc(corpus, resolved.entry, page, {
+      include: include.length === 0 ? ['parameters', 'example', 'enhance'] : include,
+      ...(args.max_chars === undefined ? {} : { maxChars: args.max_chars }),
+    })
+
+    const others = resolved.others.map((entry) => `${entry.name} [${entry.languages.join('/')} · ${entry.cpus.join(', ')}]`)
+    const summary =
+      rendered.text +
+      (others.length === 0
+        ? ''
+        : `\n\nOther builds of the same title (pass language to switch): ${others.join('; ')}`)
+
+    return {
+      ok: true,
+      operation,
+      dryRun: true,
+      summary,
+      data: {
+        id: resolved.entry.id,
+        name: resolved.entry.name,
+        languages: resolved.entry.languages,
+        cpus: resolved.entry.cpus,
+        // The pin count, not the row count: footnotes are dropped here as well
+        // (see isFootnoteRow) so the number matches what the table shows.
+        parameterCount: pinRows(page).length,
+        truncated: rendered.truncated,
+        hasEnhancement: rendered.hasEnhancement,
+        verified: rendered.verified ?? null,
+        otherBuilds: resolved.others.map((entry) => entry.id),
+        pageFound: page !== null,
+      } as unknown as JsonRecord,
+      changes: [],
+      diagnostics: [],
+      error: null,
+      durationMs: 0,
+    }
+  } catch (error) {
+    return instructionDataFailure(operation, error)
   }
 }
 
@@ -3909,6 +4059,102 @@ export function registerTools(ctx: Context, dependencies: ToolDependencies): str
       },
       async execute(args, exec) {
         return asJsonOutcome(await networkCommentsOutcome(dependencies, args, exec))
+      },
+    }),
+  )
+
+  register(
+    defineTool({
+      name: 'instruction_search',
+      description:
+        'Find the Siemens instruction that does a job, before writing any XML. This is the instruction pane: it ' +
+        'searches a shipped copy of the TIA Portal V17 instruction help by name, by XML element name and by ' +
+        'one-line purpose, and returns titles with scope only — never the manual text, so one call cannot flood the ' +
+        'context. ' +
+        '**Search by the XML name you would write.** The help titles the two namespaces differently: `Eq` is ' +
+        'published as "CMP ==", `Move` as "MOVE", `Normalize` as "NORM_X". `instructions/aliases.json` bridges the ' +
+        'pairs that have been verified, and each hit reports the `xmlNames` that reach it. Near-miss names are NOT ' +
+        'the same instruction: `Move` (value) vs `S_Move` (string), `Contact` (normally open; a normally closed ' +
+        'contact is `Contact` plus `<Negated>`) vs `NContact` (negative edge), `Runtime` vs `RTM`. ' +
+        'Filter with `language` (LAD/FBD/SCL/STL) and `cpu` (e.g. S7-1500) when the target PLC is known. ' +
+        'Follow up with instruction_doc for the parameter table and the XML usage notes.',
+      parameters: {
+        query: {
+          type: 'string',
+          required: true,
+          description:
+            "What to look for: an instruction name ('TON'), an XML element name ('Eq', 'S_Move'), or a phrase from " +
+            "the purpose ('on-delay', 'character string'). Case-insensitive.",
+        },
+        language: {
+          type: 'string',
+          description: 'Only instructions offered by this editor: LAD, FBD, SCL or STL.',
+        },
+        cpu: {
+          type: 'string',
+          description: "Only instructions the help scope lists for this CPU, e.g. 'S7-1500' or 'S7-1200'.",
+        },
+        limit: {
+          type: 'number',
+          description: `Maximum hits to return, default 20, hard cap ${HARD_LIMIT}.`,
+        },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => [{ type: 'text', text: renderValue(value, verbose) }],
+      },
+      async execute(args) {
+        return asJsonOutcome(instructionSearchOutcome(args))
+      },
+    }),
+  )
+
+  register(
+    defineTool({
+      name: 'instruction_doc',
+      description:
+        'Open one instruction: its parameter table, whether the manual has an example, and **our own XML usage ' +
+        'notes** — the part the manual never says, namely how the instruction is spelled in SIMATIC ML, which pins ' +
+        'are required, and which Part Version it carries. ' +
+        'Accepts either name: the help title ("CMP ==") or the XML element name ("Eq"). When several pages share a ' +
+        'title (the LAD and FBD builds, or the S7-300/400 variant) the `language` argument picks one and the rest ' +
+        'are reported. ' +
+        'The example text is deliberately NOT included: Siemens manual prose is not shipped with this package ' +
+        '(decisions D40), so the result tells you whether the page has an example and nothing more. ' +
+        'The XML notes carry a `verified` marker — `compiled` means it was imported into TIA and compiled clean, ' +
+        '`export-only` means it was only analysed from an export and has never been round-tripped. **When no note ' +
+        'exists, the result says so and you must copy the shape from a block that already uses the instruction ' +
+        'rather than invent it.**',
+      parameters: {
+        name: {
+          type: 'string',
+          required: true,
+          description: "Instruction to open: help title ('CMP =='), XML element name ('Eq'), or an index id.",
+        },
+        language: {
+          type: 'string',
+          description: 'Preferred editor build when several pages share the title: LAD, FBD, SCL or STL.',
+        },
+        include: {
+          type: 'array',
+          items: {
+            type: 'string',
+            enum: ['parameters', 'example', 'enhance'],
+          },
+          description:
+            'Sections to include. Defaults to all three; narrow it when only the parameter table is needed.',
+        },
+        max_chars: {
+          type: 'number',
+          description: `Maximum characters of rendered text, default 8000, hard cap ${HARD_MAX_CHARS}. Cuts are reported, never silent.`,
+        },
+      },
+      output: {
+        schema: OUTCOME_SCHEMA,
+        render: (_args, value) => [{ type: 'text', text: renderValue(value, verbose) }],
+      },
+      async execute(args) {
+        return asJsonOutcome(instructionDocOutcome(args))
       },
     }),
   )

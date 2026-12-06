@@ -90,6 +90,8 @@ export const EXPECTED_TOOLS = [
   'hardware_view',
   'project_library',
   'network_comments',
+  'instruction_search',
+  'instruction_doc',
   'controller_status',
 ]
 

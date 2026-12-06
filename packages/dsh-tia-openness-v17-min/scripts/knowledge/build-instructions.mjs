@@ -723,6 +723,78 @@ export function verify() {
     problems.push('.gitignore no longer ignores instructions/.prose — the prose copy would be committed')
   }
 
+  problems.push(...verifyAliases(index, seen))
+
+  return problems
+}
+
+/**
+ * Validates the hand-curated `instructions/aliases.json`.
+ *
+ * `aliases.json` is NOT a build artifact — `--build` never writes it and this
+ * check must survive its absence, so a package without one still passes. What is
+ * checked is the part where a hand edit can quietly go wrong:
+ *
+ * 1. every `topic` names a topic that exists (a typo would make a hit unreachable);
+ * 2. no two groups claim the same name, because lookup is case-insensitive inside
+ *    a group and a collision would make `S_Move` resolve to `Move` — the exact
+ *    mistake the file documents;
+ * 3. no `xml` name is blank.
+ *
+ * @param {object[]} index - the committed index.
+ * @param {Set<string>} pageIds - ids of the committed pages.
+ * @returns {string[]} problems; empty when the file is consistent.
+ */
+function verifyAliases(index, pageIds) {
+  const problems = []
+  const file = join(INSTRUCTIONS, 'aliases.json')
+  if (!existsSync(file)) return problems
+
+  let parsed
+  try {
+    parsed = JSON.parse(readFileSync(file, 'utf8'))
+  } catch (error) {
+    return [`instructions/aliases.json is not valid JSON: ${error.message}`]
+  }
+  const groups = parsed?.groups
+  if (!Array.isArray(groups)) return ['instructions/aliases.json has no `groups` array']
+  if (groups.length === 0) return ['instructions/aliases.json has an empty `groups` array']
+
+  const byName = new Map(index.map((entry) => [entry.name.toUpperCase(), entry]))
+  const claimed = new Map()
+  for (const group of groups) {
+    const where = `aliases.json group "${group?.xml ?? '(no xml)'}"`
+    if (typeof group?.xml !== 'string' || group.xml.trim().length === 0) {
+      problems.push(`${where}: missing or blank xml name`)
+      continue
+    }
+    if (group.excluded === true) continue
+    if (typeof group.topic !== 'string' || group.topic.trim().length === 0) {
+      problems.push(`${where}: non-excluded group must name a topic`)
+      continue
+    }
+    const entry = byName.get(group.topic.toUpperCase())
+    if (entry === undefined) {
+      problems.push(`${where}: topic "${group.topic}" is not in the index`)
+    } else if (!pageIds.has(entry.id)) {
+      problems.push(`${where}: topic "${group.topic}" resolves to ${entry.id}, whose page file is missing`)
+    }
+
+    for (const name of [group.xml, ...(group.also ?? [])]) {
+      if (typeof name !== 'string' || name.trim().length === 0) continue
+      const key = name.trim().replace(/\s+/g, ' ').toUpperCase()
+      const previous = claimed.get(key)
+      if (previous !== undefined && previous !== group.xml) {
+        problems.push(
+          `${where}: the name "${name}" is already claimed by group "${previous}" — lookup folds case inside a ` +
+            'group, so a shared name would resolve to the wrong instruction',
+        )
+      } else {
+        claimed.set(key, group.xml)
+      }
+    }
+  }
+
   return problems
 }
 

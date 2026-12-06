@@ -10,7 +10,7 @@
 > whose preview carries information are dry-run by default.
 >
 > 插件由**五个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
-> 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 39 个 PLC 侧工具，
+> 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 PLC 侧工具，
 > HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，Web 行（`./web`,`src/web-entry.ts`）是 5 个 AWP
 > 页面工具（**唯一不依赖控制器的一行**），命令行（`./commands`）是 7 个 `/tia-…` 斜线指令。
 > 前述三条工具行**由 agent preset 决定要不要声明** —— 主 agent（leader）声明它们、子 agent（expert）
@@ -238,7 +238,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 
 ## 4. 工具
 
-工具行（`./tools`）注册的 39 个 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具、Web 行（`./web`）的 5 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
+工具行（`./tools`）注册的 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具、Web 行（`./web`）的 5 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
 每个工具对应控制器的一个白名单操作，参数与返回结构见
 [`docs/EXTENDED-SURFACE.md`](docs/EXTENDED-SURFACE.md)。
 
@@ -252,6 +252,20 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 | `compile_plc` | 编译 PLC 软件并返回编译结果 | 是（编译状态） | —（无 `dry_run`） |
 | `close_project` | 关闭项目（可选保存、可选关掉 TIA Portal 实例） | 是（保存/关闭会话） | **是** |
 | `controller_status` | 报告控制器子进程与 Openness 环境状态 | 否 | —（不启动控制器） |
+
+**指令知识（v0.2.8 新增，纯本地、不经过控制器）**
+
+| 工具 | 作用 | 写入 | 默认 dry-run |
+|---|---|---|---|
+| `instruction_search` | 在随包分发的 V17 指令索引里按名称、**XML 元素名**或一句功能筛指令，只回标题与适用范围，不回正文 | 否 | —（只读） |
+| `instruction_doc` | 打开一条指令：参数表 + 是否有示例 + **我们自己的 XML 用法**（`Part` 名、Version、必填引脚、错误形态） | 否 | —（只读） |
+| `network_comments` | 列出 / 清除网络注释里的 `[dsh …]` 批注（用户自己写的注释任何路径都不删） | 是（改写 XML 文件） | **是** |
+
+> 指令名有两套：帮助标题是 `CMP ==` / `MOVE` / `S_MOVE` / `NORM_X`，导出的 XML 元素是
+> `Eq` / `Move` / `S_Move` / `Normalize`。`instructions/aliases.json` 承载这层对照并逐条注明依据；
+> **近似名不等于同一指令**（`Move` 与 `S_Move`、`Contact` 与 `NContact`、`Runtime` 与 `RTM` 都是不同元素），
+> 所以大小写折叠只在别名组内进行。
+> 帮助正文（Description / Example）**不随包分发**（决策 D40）：工具只报告"该页有没有示例"。
 
 **工程与工程数据（v0.2 新增）**
 

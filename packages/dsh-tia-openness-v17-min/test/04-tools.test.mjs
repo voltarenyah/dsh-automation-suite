@@ -325,7 +325,7 @@ test('controller_status never talks to the controller and hides the captured out
   const verboseValue = await byName['controller_status'].execute({ include_controller_output: true }, {})
   assert.deepEqual(verboseValue.data.stderrTail, ['a stderr line'])
 
-  assert.equal(context.definitions.length, 40)
+  assert.equal(context.definitions.length, 42)
 })
 
 test('show_blocks_in_editor sends the batch and renders every opened block', async (t) => {
@@ -420,7 +420,7 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
   // controller: `controller_status` reads the row's own snapshot, and
   // `network_comments` edits exported XML on disk (D37 — the annotation itself
   // is written by the agent, so no controller operation is involved either way).
-  const localTools = ['controller_status', 'network_comments']
+  const localTools = ['controller_status', 'network_comments', 'instruction_search', 'instruction_doc']
   for (const name of localTools) {
     assert.deepEqual(toolNames.filter((candidate) => candidate === name), [name], `${name} is a local-only tool`)
   }
