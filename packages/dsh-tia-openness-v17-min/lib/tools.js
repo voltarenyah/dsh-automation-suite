@@ -17,6 +17,7 @@ import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { defineTool } from '@deepseek-ai/dsh-tools';
 import { changesOf, diagnosticsOf, localFailure } from './protocol.js';
 import { containsFlgNet, problemCounts, validateLadFiles } from './lad-validate.js';
+import { readNetworkComments, removeDshComments } from './network-comments.js';
 /** The controller payload is JSON by construction; this only satisfies the type system. */
 function asJson(value) {
     return value;
@@ -1153,6 +1154,228 @@ function libraryOutputPath(args, exec) {
         return join(workspace, LIBRARY_DIR_NAME, 'master-copies', `${name}.xml`);
     }
     return join(workspace, LIBRARY_DIR_NAME, 'types', `${name}@${safeLibrarySegment(args.version ?? 'default')}.xml`);
+}
+// ----------------------------------------------------------------- network comments
+/** Folder below the workspace root that holds a managed project's exported sources. */
+const SOURCE_DIR_NAME = 'source';
+/** Folder below a device's export that holds the block XML files. */
+const BLOCKS_DIR_NAME = 'blocks';
+/** Files one comment listing reads, so a stray path cannot walk a whole disk. */
+const MAX_COMMENT_FILES = 400;
+/**
+ * Collects the Simatic ML files a comment request addresses.
+ *
+ * A block comment lives on a network of one block, so the caller names either a
+ * file or a block plus the directory to look in. Both are resolved against the
+ * workspace, never against the controller's process directory: the export is a
+ * workspace artifact (the same rule the hardware readers follow).
+ *
+ * @param args - `file`, or `block` plus `source_dir`.
+ * @param exec - the per-call execution context, for the workspace root.
+ * @returns the absolute candidate paths, an empty list when the request names
+ *   nothing, or `null` when no workspace is available to resolve a relative path.
+ */
+function commentTargets(args, exec) {
+    const workspace = sessionCwd(exec);
+    const resolve = (value) => isAbsolute(value) ? value : workspace === undefined ? null : join(workspace, value);
+    const explicitFile = typeof args.file === 'string' ? args.file.trim() : '';
+    if (explicitFile.length > 0) {
+        const resolved = resolve(explicitFile);
+        return resolved === null ? null : { paths: [resolved], all: false };
+    }
+    const block = typeof args.block === 'string' ? args.block.trim() : '';
+    const dir = typeof args.source_dir === 'string' && args.source_dir.trim().length > 0 ? args.source_dir.trim() : SOURCE_DIR_NAME;
+    if (block.length === 0) {
+        const resolved = resolve(dir);
+        return resolved === null ? null : { paths: [resolved], all: true };
+    }
+    const base = resolve(dir);
+    if (base === null)
+        return null;
+    const name = extname(block).toLowerCase() === '.xml' ? block : `${block}.xml`;
+    // A block name may be a group path (`Motors/FB_Motor`), so try it as written
+    // before falling back to the workspace-wide search the caller asked for.
+    return { paths: [join(base, name), join(base, name.split(/[\\/]/).pop() ?? name)], all: false };
+}
+/** Reads the block XML files among `paths`, honouring `all_blocks` for directories. */
+async function collectBlockXml(paths, recursive) {
+    const found = [];
+    const seen = new Set();
+    /** True for a path that is a directory the caller wants walked. */
+    const visit = async (path, walk) => {
+        if (found.length >= MAX_COMMENT_FILES)
+            return;
+        let info;
+        try {
+            info = await stat(path);
+        }
+        catch {
+            return;
+        }
+        if (info.isFile()) {
+            if (extname(path).toLowerCase() !== '.xml' || seen.has(path))
+                return;
+            seen.add(path);
+            try {
+                found.push({ path, text: await readFile(path, 'utf8') });
+            }
+            catch {
+                // Unreadable files are reported as missing by the caller's summary.
+            }
+            return;
+        }
+        if (!info.isDirectory() || !walk)
+            return;
+        let entries;
+        try {
+            entries = await readdir(path, { withFileTypes: true });
+        }
+        catch {
+            return;
+        }
+        for (const entry of entries) {
+            if (found.length >= MAX_COMMENT_FILES)
+                return;
+            const child = join(path, entry.name);
+            if (entry.isDirectory())
+                await visit(child, true);
+            else if (entry.isFile())
+                await visit(child, false);
+        }
+    };
+    for (const path of paths)
+        await visit(path, recursive);
+    return found;
+}
+/** Reads and clears annotations across one request's files. */
+async function networkCommentsOutcome(dependencies, args, exec) {
+    const operation = 'NetworkComments';
+    const dryRun = args.action === 'list' ? true : args.dry_run !== false;
+    const targets = commentTargets(args, exec);
+    if (targets === null) {
+        return localFailure(operation, 'scope_unavailable', 'Comment work is done on exported block XML inside the workspace, but this session supplied no working directory. ' +
+            'Pass an absolute `file` or `source_dir`.');
+    }
+    const files = await collectBlockXml(targets.paths, targets.all || args.all_blocks === true);
+    if (files.length === 0) {
+        const where = targets.paths.join(', ');
+        dependencies.log.warn(`network-comments: no block XML found at ${where}`);
+        return localFailure(operation, 'no_files_found', `No block XML file was found at ${where}. Export the block first (export_blocks) and pass the file or its ` +
+            'directory; nothing was read.', { searched: targets.paths });
+    }
+    const wanted = typeof args.network === 'number' && args.network > 0 ? args.network : undefined;
+    const collected = [];
+    const changes = [];
+    const filesChanged = [];
+    let kept = 0;
+    let compileUnits = 0;
+    let withoutComment = 0;
+    let scanned = 0;
+    for (const entry of files) {
+        const scan = readNetworkComments(entry.path, entry.text);
+        // A file with no CompileUnit is not a program block (a DB, a type); it holds
+        // no networks, so it is not a candidate and costs no report line.
+        if (scan.compileUnits === 0)
+            continue;
+        scanned += 1;
+        compileUnits += scan.compileUnits;
+        withoutComment += scan.withoutComment;
+        const relevant = wanted === undefined ? scan.comments : scan.comments.filter((comment) => comment.network === wanted);
+        collected.push(...relevant);
+        if (args.action !== 'remove')
+            continue;
+        const removal = removeDshComments(entry.text, wanted);
+        kept += removal.kept;
+        if (!removal.changed)
+            continue;
+        filesChanged.push({ file: entry.path, removed: removal.removed.length });
+        if (dryRun)
+            continue;
+        try {
+            await writeFile(entry.path, removal.text, 'utf8');
+        }
+        catch (error) {
+            return localFailure(operation, 'write_failed', `The annotations were cleared in memory but ${entry.path} could not be rewritten: ${error.message}`);
+        }
+        for (const line of removal.removed) {
+            changes.push({ kind: 'network_comment', target: entry.path, action: 'removed', detail: line });
+        }
+    }
+    const annotations = collected.filter((comment) => comment.dsh);
+    const userLines = collected.filter((comment) => !comment.dsh);
+    const removedTotal = filesChanged.reduce((total, entry) => total + entry.removed, 0);
+    if (args.action === 'list') {
+        const scope = wanted === undefined ? '' : ` on network ${wanted}`;
+        const lines = [
+            `Scanned ${scanned} block file(s), ${compileUnits} network(s)${scope}.`,
+            `${annotations.length} "${'[dsh '}" annotation line(s), ${userLines.length} user comment line(s).`,
+            withoutComment > 0 ? `${withoutComment} network(s) carry no Comment element at all.` : '',
+        ].filter((line) => line.length > 0);
+        for (const comment of annotations.slice(0, MAX_LISTED)) {
+            lines.push(`  ${comment.file} · network ${comment.network} · ${comment.culture || 'no culture'}`);
+            lines.push(`    ${comment.text.trim()}`);
+        }
+        if (annotations.length > MAX_LISTED)
+            lines.push(`  … and ${annotations.length - MAX_LISTED} more annotation(s).`);
+        if (annotations.length === 0) {
+            lines.push('Nothing was annotated yet. Annotations are written by you, not by a tool: after changing a network, add a ' +
+                '`[dsh YYYY-MM-DD HH:mm · why]` line to that network\'s Comment and import the block again.');
+        }
+        return {
+            ok: true,
+            operation,
+            dryRun: true,
+            summary: lines.join('\n'),
+            data: {
+                files: scanned,
+                compileUnits,
+                networksWithoutComment: withoutComment,
+                annotations: annotations.length,
+                userComments: userLines.length,
+                items: annotations.slice(0, MAX_LISTED).map((comment) => ({
+                    file: comment.file,
+                    compileUnit: comment.compileUnit,
+                    network: comment.network,
+                    culture: comment.culture,
+                    text: comment.text.trim(),
+                })),
+            },
+            changes: [],
+            diagnostics: [],
+            error: null,
+            durationMs: 0,
+        };
+    }
+    const lines = [
+        dryRun
+            ? `Dry run: ${removedTotal} annotation line(s) in ${filesChanged.length} file(s) would be removed; nothing was written.`
+            : `Removed ${removedTotal} annotation line(s) from ${filesChanged.length} file(s).`,
+        `${kept} user comment line(s) kept — lines without the "${'[dsh '}" prefix are never touched.`,
+        `Scanned ${scanned} block file(s), ${compileUnits} network(s).`,
+    ];
+    for (const entry of filesChanged.slice(0, MAX_LISTED)) {
+        lines.push(`  ${entry.file}: ${entry.removed} line(s)`);
+    }
+    if (filesChanged.length === 0)
+        lines.push('There was nothing to remove.');
+    return {
+        ok: true,
+        operation,
+        dryRun,
+        summary: lines.join('\n'),
+        data: {
+            dryRun,
+            files: scanned,
+            compileUnits,
+            annotationsRemoved: removedTotal,
+            userCommentsKept: kept,
+            fileChanges: filesChanged,
+        },
+        changes,
+        diagnostics: [],
+        error: null,
+        durationMs: 0,
+    };
 }
 // ----------------------------------------------------------------- the tools
 /** The canonical output envelope every tool declares. */
@@ -3428,6 +3651,62 @@ export function registerTools(ctx, dependencies) {
                     set('dry_run', args.dry_run ?? true);
             }
             return asJsonOutcome(await runOperation(dependencies, 'ProjectLibrary', params, exec.signal));
+        },
+    }));
+    register(defineTool({
+        name: 'network_comments',
+        description: 'Read or clear the `[dsh …]` annotations that belong to a network comment in exported block XML. ' +
+            'WRITING AN ANNOTATION IS YOUR JOB, NOT THIS TOOL\'S: after you change a network, add one line to that ' +
+            "network's Comment (see the package's docs/NETWORK-COMMENT-CONVENTION.md) giving the time and **why** the " +
+            'network changed, then import the block. A tool can only restate the edit; the reason lives with you. ' +
+            "`action=list` reports every annotation with its block, network, culture and text, plus how many user " +
+            'comment lines sit alongside them. `action=remove` deletes only lines that start with "[dsh " — lines the ' +
+            'user wrote are never touched on any path — and leaves the `<Text>` element in place (empty) so the XML ' +
+            'keeps its shape. Removal follows the same accumulation rule the annotations do: a network edited three ' +
+            'times has three lines, and all of them are removed together. ' +
+            'Works on files on disk: export the block with export_blocks first, then pass its `file`, or a `block` name ' +
+            'plus the exported tree to search. Nothing here talks to TIA Portal, and `dry_run` defaults to true. ' +
+            'Fails with scope_unavailable, no_files_found or write_failed.',
+        parameters: {
+            action: {
+                type: 'string',
+                required: true,
+                enum: ['list', 'remove'],
+                description: "'list' to report annotations, 'remove' to delete them.",
+            },
+            file: {
+                type: 'string',
+                description: 'One exported block XML file. Relative paths resolve against the workspace.',
+            },
+            block: {
+                type: 'string',
+                description: 'Block name to look for instead of a file, e.g. FB_Motor or Motors/FB_Motor. Requires source_dir to be ' +
+                    'useful; the `.xml` suffix is added when missing.',
+            },
+            source_dir: {
+                type: 'string',
+                description: "Exported source tree to search. Defaults to the workspace's `source/` directory; relative paths resolve " +
+                    'against the workspace.',
+            },
+            all_blocks: {
+                type: 'boolean',
+                description: 'True to walk source_dir recursively for every block XML instead of resolving one block name.',
+            },
+            network: {
+                type: 'number',
+                description: 'Restrict the report or the removal to one 1-based network ordinal inside each file.',
+            },
+            dry_run: {
+                type: 'boolean',
+                description: 'For action=remove: true (the default) reports what would go without writing. Pass false to write.',
+            },
+        },
+        output: {
+            schema: OUTCOME_SCHEMA,
+            render: (_args, value) => [{ type: 'text', text: renderValue(value, verbose) }],
+        },
+        async execute(args, exec) {
+            return asJsonOutcome(await networkCommentsOutcome(dependencies, args, exec));
         },
     }));
     register(defineTool({

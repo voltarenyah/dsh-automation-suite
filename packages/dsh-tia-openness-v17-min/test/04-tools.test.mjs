@@ -325,7 +325,7 @@ test('controller_status never talks to the controller and hides the captured out
   const verboseValue = await byName['controller_status'].execute({ include_controller_output: true }, {})
   assert.deepEqual(verboseValue.data.stderrTail, ['a stderr line'])
 
-  assert.equal(context.definitions.length, 39)
+  assert.equal(context.definitions.length, 40)
 })
 
 test('show_blocks_in_editor sends the batch and renders every opened block', async (t) => {
@@ -416,11 +416,16 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
   ]
 
   const toolNames = context.definitions.map((definition) => definition.name)
-  // `controller_status` is answered by the plugin itself and never reaches the
-  // controller, so it is the one tool without a matching operation.
-  assert.deepEqual(toolNames.filter((name) => name === 'controller_status'), ['controller_status'])
+  // Two tools are answered entirely by the plugin and never reach the
+  // controller: `controller_status` reads the row's own snapshot, and
+  // `network_comments` edits exported XML on disk (D37 — the annotation itself
+  // is written by the agent, so no controller operation is involved either way).
+  const localTools = ['controller_status', 'network_comments']
+  for (const name of localTools) {
+    assert.deepEqual(toolNames.filter((candidate) => candidate === name), [name], `${name} is a local-only tool`)
+  }
   assert.equal(
-    toolNames.length - 1,
+    toolNames.length - localTools.length,
     WHITELIST.length - serviceOnly.length - otherRows.length,
     'one tool per whitelisted operation, except the service-only operations and the HMI row',
   )
@@ -433,7 +438,7 @@ test('every tool maps onto exactly one whitelisted controller operation', async 
   }
 
   for (const name of toolNames) {
-    if (name === 'controller_status') continue
+    if (localTools.includes(name)) continue
     assert.ok(
       WHITELIST.includes(operationOf(name)),
       `the tool ${name} maps onto ${operationOf(name)}, which the controller whitelist does not carry`,
@@ -727,6 +732,7 @@ test('every tool returns a canonical value that matches its declared output sche
     ['safety_status', {}],
     ['set_safety_settings', { safety_modifications_possible: false }],
     ['safety_signatures', {}],
+    ['network_comments', { action: 'list', source_dir: 'C:\\nope' }],
   ]
 
   for (const [name, args] of invocations) {
