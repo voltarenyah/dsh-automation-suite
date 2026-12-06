@@ -668,6 +668,159 @@
       ],
       "summary": "Return from the block when the RLO is 1.",
       "evidence": "corpus 2 uses; measured 2026-12-07 in Moulex_Cycle.xml: <Part Name=\"Return\" UId=\"39\" /> with a single pin, in"
+    },
+    {
+      "xml": "MoveBlockU",
+      "topic": "UMOVE_BLK",
+      "also": [
+        "UMOVE_BLK",
+        "Move block uninterruptible"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: `<Part Name=\"MoveBlockU\">` — the menu U-prefix is an element suffix"
+    },
+    {
+      "xml": "FillBlockI",
+      "topic": "FILL_BLK",
+      "also": [
+        "FILL_BLK",
+        "Fill block"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: self-closing Part, pins en/in/count/out"
+    },
+    {
+      "xml": "FillBlockU",
+      "topic": "UFILL_BLK",
+      "also": [
+        "UFILL_BLK",
+        "Fill block uninterruptible"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: `<Part Name=\"FillBlockU\">`"
+    },
+    {
+      "xml": "MOVE_BLK_VARIANT",
+      "topic": "MOVE_BLK_VARIANT",
+      "also": [
+        "MOVE_BLK_VARIANT"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", no TemplateValue, no Instance"
+    },
+    {
+      "xml": "?=",
+      "topic": "AssignmentAttempt",
+      "also": [
+        "?=",
+        "Attempt assignment of a VARIANT to a reference"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: element name is the literal symbol `?=`, TemplateValue src_type=Variant, pins en/IN/OUT"
+    },
+    {
+      "xml": "SCATTER",
+      "topic": "SCATTER",
+      "also": [
+        "SCATTER",
+        "Parse the bit sequence into individual bits"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", src_type=Word dest_type=Bool, pins en/IN/OUT"
+    },
+    {
+      "xml": "SCATTER_BLK",
+      "topic": "SCATTER_BLK",
+      "also": [
+        "SCATTER_BLK"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", adds count_type=USInt"
+    },
+    {
+      "xml": "GATHER",
+      "topic": "GATHER",
+      "also": [
+        "GATHER",
+        "Merge individual bits into a bit sequence"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", src_type=Bool dest_type=Byte, no count_type"
+    },
+    {
+      "xml": "GATHER_BLK",
+      "topic": "GATHER_BLK",
+      "also": [
+        "GATHER_BLK"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", count_type=UInt, pin COUNT_OUT"
+    },
+    {
+      "xml": "Swap",
+      "topic": "SWAP",
+      "also": [
+        "SWAP",
+        "Swap"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: `<Part Name=\"Swap\">`, SrcType=Word, pins en/in/out"
+    },
+    {
+      "xml": "Deserialize",
+      "topic": "Deserialize",
+      "also": [
+        "Deserialize"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"2.2\", src_type/dest_type both Variant"
+    },
+    {
+      "xml": "Serialize",
+      "topic": "Serialize",
+      "also": [
+        "Serialize"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"2.2\", same shape as Deserialize"
+    },
+    {
+      "xml": "ReadFromArrayDB",
+      "topic": "ReadFromArrayDB",
+      "also": [
+        "ReadFromArrayDB",
+        "Read from ARRAY data block"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.1\", no Instance, Ret_Val and value are both outputs"
+    },
+    {
+      "xml": "WriteToArrayDB",
+      "topic": "WriteToArrayDB",
+      "also": [
+        "WriteToArrayDB",
+        "Write to ARRAY data block"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", value is an input here"
+    },
+    {
+      "xml": "ReadFromArrayDBL",
+      "topic": "ReadFromArrayDBL",
+      "also": [
+        "ReadFromArrayDBL"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", NEEDS an Instance, ptr_type=DB_ANY"
+    },
+    {
+      "xml": "WriteToArrayDBL",
+      "topic": "WriteToArrayDBL",
+      "also": [
+        "WriteToArrayDBL"
+      ],
+      "summary": "",
+      "evidence": "operator-built 2026-12-07: Version=\"1.2\", NEEDS an Instance, ptr_type=DB_ANY"
     }
   ],
   "$notCovered": [
