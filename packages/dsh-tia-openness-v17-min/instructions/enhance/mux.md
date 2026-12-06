@@ -1,7 +1,7 @@
 ---
 instruction: MUX
 tiaVersion: V17
-partVersion: "none"
+partVersion: none
 verified: compiled
 verifiedAt: 2026-12-06
 verifiedIn: LGF_Demo

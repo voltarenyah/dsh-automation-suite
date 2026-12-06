@@ -645,6 +645,29 @@
       ],
       "summary": "Program alarm with associated values.",
       "evidence": "corpus 284 uses; index id program-alarm"
+    },
+    {
+      "xml": "Jump",
+      "topic": "---( JMP )",
+      "also": [
+        "JMP",
+        "--(JMP)--",
+        "Jump if RLO = 1",
+        "conditional jump"
+      ],
+      "summary": "Jump to a label when the RLO is 1.",
+      "evidence": "corpus 1 use (POS_CMD_TOR_FEEDBACK_ANA.xml); measured 2026-12-07: <Part Name=\"Jump\" UId=\"29\" /> with pins in/label"
+    },
+    {
+      "xml": "Return",
+      "topic": "--(RET)",
+      "also": [
+        "RET",
+        "--(RET)--",
+        "Return"
+      ],
+      "summary": "Return from the block when the RLO is 1.",
+      "evidence": "corpus 2 uses; measured 2026-12-07 in Moulex_Cycle.xml: <Part Name=\"Return\" UId=\"39\" /> with a single pin, in"
     }
   ],
   "$notCovered": [

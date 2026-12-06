@@ -499,11 +499,15 @@ namespace TiaOpennessV17Min.Controller
 
         private void DeleteOne(DeleteTarget target)
         {
+            // `FindBlock` / `FindType` / `FindTagTable` answer with the wrapper that
+            // also carries the group path, so the handle has to be unwrapped here.
+            // Casting the wrapper itself threw InvalidCastException and made every
+            // block/type/tag-table delete fail before the transaction committed.
             switch (target.Kind)
             {
-                case "block": _host.DeleteBlock((PlcBlock)target.Handle); break;
-                case "type": _host.DeleteType((PlcType)target.Handle); break;
-                case "tag_table": _host.DeleteTagTable((PlcTagTable)target.Handle); break;
+                case "block": _host.DeleteBlock(((BlockRef)target.Handle).Block); break;
+                case "type": _host.DeleteType(((PlcTypeRef)target.Handle).Type); break;
+                case "tag_table": _host.DeleteTagTable(((PlcTagTableRef)target.Handle).Table); break;
                 case "tag": _host.DeleteTag((PlcTag)target.Handle, target.Group); break;
                 case "user_constant": _host.DeleteUserConstant((PlcUserConstant)target.Handle, target.Group); break;
                 case "watch_table": _host.DeleteWatchTable((PlcWatchTable)target.Handle); break;
