@@ -1,7 +1,7 @@
 /**
- * Builds the demo AWP site: five pages, one sidebar, no external files.
+ * Builds the demo AWP site: four pages, one sidebar, no external files.
  *
- * Why a script and not a folder of HTML: every page repeats the same ~6 KB of chrome, and the
+ * Why a script and not a folder of HTML: every page repeats the same ~7 KB of chrome, and the
  * sidebar has to be identical on all of them or the "you are here" marker drifts. Generating
  * the set from one navigation definition is the only way to keep that honest — edit `NAV`
  * once and every page follows.
@@ -38,12 +38,15 @@ const NAV = [
     label: 'Overview',
     links: [
       { label: 'Line status', href: 'index.html' },
-      { label: 'Alarms', href: 'alarm.html' },
+      { label: 'Alarms', href: 'alarms.html' },
     ],
   },
   {
     label: 'Diagnostics',
-    links: [{ label: 'Alarm buffer', href: 'buffer.html' }],
+    links: [
+      { label: 'Alarm buffer', href: 'buffer.html' },
+      { label: 'Members', href: 'members.html' },
+    ],
   },
 ]
 
@@ -62,6 +65,9 @@ const ENUMS = [
   { name: 'ONOFF', values: { 0: 'Off', 1: 'On' } },
 ]
 
+/** Which maps each page needs. Declaring all three everywhere costs ~90 B per page. */
+const ALL = ENUMS
+
 const layout = (active) => ({
   brand: 'PEI SinoARP',
   tagline: 'SWT2 · Line A',
@@ -73,7 +79,8 @@ const PAGES = [
   {
     file: 'index.html',
     title: 'Line status',
-    subtitle: 'The four values an operator checks first.',
+    kicker: 'PEI SinoARP · SWT2',
+    subtitle: 'The values an operator checks at the start of a shift.',
     refreshSeconds: 5,
     note: 'Read by the CPU on each request; the page refreshes itself every 5 s.',
     sections: [
@@ -95,9 +102,10 @@ const PAGES = [
     ],
   },
   {
-    file: 'alarm.html',
+    file: 'alarms.html',
     title: 'Alarms',
-    subtitle: 'Program diagnostics from the running PLC.',
+    kicker: 'PEI SinoARP · Diagnostics',
+    subtitle: 'Program diagnostics from the running PLC, newest slot first.',
     refreshSeconds: 5,
     note: 'An empty message means that slot holds no alarm.',
     sections: [
@@ -121,6 +129,7 @@ const PAGES = [
   {
     file: 'buffer.html',
     title: 'Alarm buffer',
+    kicker: 'PEI SinoARP · Diagnostics',
     subtitle: 'The two handshakes that drive the alarm instance.',
     refreshSeconds: 10,
     note: 'These members are flagged web-accessible in the block; only the five on the other pages have been measured end to end.',
@@ -142,6 +151,31 @@ const PAGES = [
       },
     ],
   },
+  {
+    file: 'members.html',
+    title: 'Members',
+    kicker: 'PEI SinoARP · Reference',
+    subtitle: 'Every member this page set reads, and what it means.',
+    note: 'A reference sheet: it tells you which DB members the other pages depend on.',
+    sections: [
+      {
+        title: 'Read paths',
+        items: [
+          { path: 'OperateMode', label: 'Operate mode', enumRef: 'OPERATE_MODE' },
+          { path: 'State', label: 'Alarm state', enumRef: 'ALARM_STATE' },
+          { path: 'PRIO', label: 'Priority' },
+          { path: 'ProducerID', label: 'Producer ID' },
+        ],
+      },
+      {
+        title: 'Strings',
+        items: [
+          { path: 'AlarmText1', label: 'Alarm text 1', kind: 'text' },
+          { path: 'AlarmText2', label: 'Alarm text 2', kind: 'text' },
+        ],
+      },
+    ],
+  },
 ]
 
 /** Sample values for `--preview`. Only used to eyeball the design; never deployed. */
@@ -150,7 +184,7 @@ const SAMPLE = {
   State: 'Active',
   PRIO: '2',
   AlarmText1: 'Cavity A: preheat below setpoint',
-  AlarmText2: '',
+  AlarmText2: 'Waiting for cycle start',
   startAlarmWatcher: 'On',
   startAlarmBuffer: 'Off',
   ProducerID: '1',
@@ -171,6 +205,8 @@ function substitute(html) {
       .replace(/'/gu, '&#x27;')
     out = out.split(reference).join(escaped)
   }
+  // Enum references render the mapped word; the sample already used the word, so the raw
+  // substitution above is enough for a visual check.
   return out
 }
 
@@ -189,9 +225,10 @@ for (const page of PAGES) {
   }))
   const html = renderSitePage({
     title: page.title,
+    kicker: page.kicker,
     subtitle: page.subtitle,
     layout: layout(page.file),
-    enums: ENUMS,
+    enums: ALL,
     sections,
     refreshSeconds: page.refreshSeconds,
     note: page.note,

@@ -263,3 +263,65 @@ test('duplicate or malformed enum definitions are refused', () => {
     /not a usable/u,
   )
 })
+
+test('the shipped demo site has no dead links and no orphaned pages', async () => {
+  // A renamed page leaves the old file behind and the nav pointing at a page that is not
+  // there. The operator gets a 404 from the CPU with no hint that the nav was the problem,
+  // so this is checked rather than trusted.
+  //
+  // The site is built here rather than read from `templates/awp-site/out/`, because that
+  // directory is gitignored — a fresh checkout would have no files to check, and the test
+  // would pass over an empty set.
+  const { execFileSync } = await import('node:child_process')
+  const { mkdtempSync, readdirSync, readFileSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join } = await import('node:path')
+
+  const out = mkdtempSync(join(tmpdir(), 'awp-site-'))
+  try {
+    const script = new URL('../templates/awp-site/build.mjs', import.meta.url).pathname.replace(
+      /^\/([A-Za-z]:)/u,
+      '$1',
+    )
+    execFileSync(process.execPath, [script, '--out', out], { stdio: 'pipe' })
+
+    const files = readdirSync(out).filter((name) => name.endsWith('.html'))
+    assert.ok(files.length > 0, 'the demo site generated no pages')
+
+    const linked = new Set()
+    for (const file of files) {
+      const html = readFileSync(join(out, file), 'utf8')
+      for (const href of html.matchAll(/class="itm[^"]*" href="([^"]+)"/gu)) {
+        linked.add(href[1])
+      }
+    }
+
+    // Every page must be reachable from the nav, and every nav link must resolve to a page.
+    assert.deepEqual(
+      [...linked].sort(),
+      [...files].sort(),
+      'the nav and the generated files disagree: ' +
+        `linked=${[...linked].sort().join(',')} files=${[...files].sort().join(',')}`,
+    )
+
+    // And every page carries the same nav, so no page is a dead end.
+    for (const file of files) {
+      const html = readFileSync(join(out, file), 'utf8')
+      assert.equal(
+        (html.match(/class="itm on"/gu) ?? []).length,
+        1,
+        `${file} must mark exactly one nav link current`,
+      )
+      // Each generated page must also be a valid AWP page: this is the check that ties the
+      // shipped content to the rules, not just the renderer's unit cases.
+      assert.deepEqual(
+        validateAwp({ path: file, text: html }).problems,
+        [],
+        `${file} does not pass the AWP validator`,
+      )
+    }
+  } finally {
+    rmSync(out, { recursive: true, force: true })
+  }
+})
+

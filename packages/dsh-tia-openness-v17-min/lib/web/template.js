@@ -27,8 +27,16 @@
  *
  * The budget that matters is `AWP_LIMITS.fragmentBytes` (64 KB per fragment): the whole page
  * including CSS has to be cut into fragments that are each under it. Measured on the reference
- * project: this chrome plus a 12-card page comes out around 6 KB, so a page would need roughly
- * 1000 values before fragmenting is a concern — the limit is real but rarely the binding one.
+ * project: this chrome plus a 12-card page comes out around 7 KB, so a page would need roughly
+ * 900 values before fragmenting is a concern — the limit is real but rarely the binding one.
+ *
+ * Design direction: an instrument faceplate, not a dashboard. Warm bone paper rather than the
+ * usual near-black, one brass accent rather than a rainbow of category colours, DIN-lineage
+ * condensed type (Bahnschrift) for anything numeric, hairline rules instead of shadows, and
+ * corner register marks on each readout as the one recurring piece of texture. The sidebar is
+ * a dark chassis rail against that light face, which is what makes the page read as a panel
+ * bolted into a cabinet rather than a web page. Everything is system fonts — the CPU is on a
+ * plant network with no internet, so a webfont would simply never arrive.
  */
 import { htmlEscape, renderEnumDef, renderEnumRef, renderRead, } from './awp.js';
 const ENUM_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/u;
@@ -40,98 +48,111 @@ const ENUM_NAME = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/u;
  * That is the whole reason the emitted CSS is ~30% smaller than this file while staying
  * readable here.
  *
- * Palette: a dark cabinet, hairline structure, one amber signal colour. Deliberately no
- * rounded cards and no shadows — the grid gaps are 1px over a border colour, which draws the
- * hairline lattice for free and is what gives the panel its instrument-rack feel.
+ * Palette: a warm bone faceplate, a near-black chassis rail for the sidebar, and exactly one
+ * accent — brass. Deliberately no rounded corners, no shadows and no colour-coded categories:
+ * the section numbers and hairlines carry the structure, so the page cannot turn into a
+ * rainbow, and a value can never be mistaken for a status light.
  */
 const CSS = `
 :root{
---bg:#0b0f14;--panel:#0d131a;--sunk:#090d12;--line:#19222d;--line2:#243141;
---fg:#dde5ed;--dim:#7d8b9a;--faint:#4a5765;
---amber:#ffb020;--cyan:#4fd6e8;--violet:#a78bfa;--green:#3fb950;
---mono:ui-monospace,"Cascadia Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
---sans:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
---nav:230px;
+--ink:#111614;--ink2:#18201c;--ink3:#252e29;--inkTxt:#cfd6d0;--inkDim:#78837b;
+--paper:#f1eee5;--card:#faf8f2;--rule:#d9d3c3;--rule2:#c0b8a4;
+--fg:#1b211e;--dim:#6a6e64;--faint:#9b9d92;
+--brass:#a3702f;--brass2:#c89a52;--ok:#4c7a5b;
+--sans:"Segoe UI Variable Text","Segoe UI",system-ui,"Noto Sans SC","Microsoft YaHei",sans-serif;
+--cond:"Bahnschrift Condensed",Bahnschrift,"Arial Narrow","Segoe UI",sans-serif;
+--mono:"Cascadia Mono",Consolas,ui-monospace,monospace;
+--nav:248px;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);font:14px/1.55 var(--sans);
+body{background:var(--paper);color:var(--fg);font:14px/1.6 var(--sans);
 -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
 .side{position:fixed;top:0;left:0;bottom:0;width:var(--nav);display:flex;flex-direction:column;
-background:linear-gradient(180deg,#0e141b,#0a0e13);border-right:1px solid var(--line);z-index:10}
-.brand{display:flex;align-items:center;gap:10px;padding:20px 18px 18px;border-bottom:1px solid var(--line)}
-.mark{width:13px;height:13px;flex:none;background:var(--amber);clip-path:polygon(0 0,100% 0,0 100%)}
+background:var(--ink);border-right:1px solid var(--ink3);z-index:10}
+.side::after{content:"";position:absolute;top:0;right:0;bottom:0;width:2px;
+background:linear-gradient(180deg,var(--brass2),rgba(200,154,82,0) 42%)}
+.brand{display:flex;align-items:center;gap:11px;padding:22px 20px 20px;border-bottom:1px solid var(--ink3)}
+.mark{width:15px;height:15px;flex:none;border:1px solid var(--brass2);position:relative}
+.mark::before{content:"";position:absolute;inset:3px;background:var(--brass2)}
 .brandTxt{min-width:0}
-.brandTxt b{display:block;font:600 14px/1.2 var(--sans);letter-spacing:.01em;
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brandTxt i{display:block;margin-top:3px;font:400 10px/1.2 var(--mono);font-style:normal;
-letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
-.nav{flex:1;overflow-y:auto;padding:8px 0 16px}
-.grp{padding:18px 18px 7px;font:600 9px/1 var(--sans);letter-spacing:.19em;
-text-transform:uppercase;color:var(--faint)}
-.itm{display:flex;align-items:baseline;gap:9px;padding:8px 18px 8px 15px;border-left:2px solid transparent;
-color:var(--dim);text-decoration:none;font:13px/1.45 var(--sans);transition:background .12s,color .12s}
-.itm em{font:500 9px/1 var(--mono);font-style:normal;color:var(--faint);letter-spacing:.04em}
-.itm:hover{color:var(--fg);background:#131b24}
-.itm.on{color:var(--fg);border-left-color:var(--amber);
-background:linear-gradient(90deg,rgba(255,176,32,.10),rgba(255,176,32,0) 72%)}
-.itm.on em{color:var(--amber)}
-.sideFoot{padding:12px 18px;border-top:1px solid var(--line);font:10px/1.5 var(--mono);
-color:var(--faint);letter-spacing:.03em}
+.brandTxt b{display:block;font:600 14px/1.2 var(--cond);letter-spacing:.09em;text-transform:uppercase;
+color:#f2f0e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandTxt i{display:block;margin-top:4px;font:400 9px/1.2 var(--mono);font-style:normal;
+letter-spacing:.14em;text-transform:uppercase;color:var(--inkDim)}
+.nav{flex:1;overflow-y:auto;padding:6px 0 18px}
+.grp{padding:20px 20px 8px;font:600 9px/1 var(--sans);letter-spacing:.2em;
+text-transform:uppercase;color:#5f6b63}
+.itm{display:flex;align-items:baseline;gap:10px;padding:9px 20px 9px 18px;
+border-left:2px solid transparent;color:var(--inkTxt);text-decoration:none;
+font:13px/1.4 var(--sans);transition:background .14s,color .14s}
+.itm em{font:400 9px/1 var(--mono);font-style:normal;color:#556058;letter-spacing:.06em}
+.itm:hover{color:#fff;background:var(--ink2)}
+.itm.on{color:#fff;border-left-color:var(--brass2);
+background:linear-gradient(90deg,rgba(200,154,82,.14),rgba(200,154,82,0) 78%)}
+.itm.on em{color:var(--brass2)}
+.sideFoot{padding:14px 20px 0;border-top:1px solid var(--ink3);font:400 9px/1.6 var(--mono);
+color:#5f6b63;letter-spacing:.1em;text-transform:uppercase}
+.scale{height:11px;margin:10px 20px 14px;opacity:.8;
+background:repeating-linear-gradient(90deg,#39443d 0 1px,rgba(0,0,0,0) 1px 9px)}
 main{margin-left:var(--nav);min-height:100vh;display:flex;flex-direction:column;
-background-image:linear-gradient(rgba(36,49,65,.30) 1px,transparent 1px),linear-gradient(90deg,rgba(36,49,65,.30) 1px,transparent 1px);
-background-size:32px 32px;background-position:-1px -1px}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;justify-content:space-between;
-gap:16px;flex-wrap:wrap;padding:22px 32px 16px;background:rgba(11,15,20,.9);
--webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.crumb{font:10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
-.crumb s{text-decoration:none;color:var(--faint);opacity:.6;padding:0 5px}
-h1{margin:0;font:600 20px/1.25 var(--sans);letter-spacing:.005em}
-.sub{margin:7px 0 0;max-width:62ch;color:var(--dim);font:13px/1.6 var(--sans)}
-.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border:1px solid var(--line2);
-color:var(--dim);font:10px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase}
-.chip::before{content:"";width:5px;height:5px;background:var(--green);border-radius:50%}
-.sec{padding:26px 32px 0}
-.secHd{display:flex;align-items:center;gap:12px;margin:0 0 13px}
-.secHd h2{margin:0;flex:none;font:600 11px/1 var(--sans);letter-spacing:.15em;
-text-transform:uppercase;color:var(--dim)}
-.secHd::after{content:"";flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:1px}
+background-image:radial-gradient(circle at 1px 1px,rgba(27,33,30,.055) 1px,rgba(0,0,0,0) 0);
+background-size:24px 24px}
+.wrap{flex:1;width:100%;max-width:1160px;margin:0 auto;padding:0 34px}
+.top{padding:30px 0 20px;border-bottom:1px solid var(--rule2);display:flex;
+align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.kick{font:400 9px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
+h1{margin:11px 0 0;font:600 30px/1.05 var(--cond);letter-spacing:.02em;text-transform:uppercase}
+.sub{margin:9px 0 0;max-width:58ch;color:var(--dim);font:13px/1.62 var(--sans)}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;padding:6px 11px;
+border:1px solid var(--rule2);background:var(--card);color:var(--dim);
+font:400 9px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ok)}
+.sec{padding:30px 0 0}
+.secHd{display:flex;align-items:center;gap:13px;margin:0 0 15px}
+.secHd em{font:400 10px/1 var(--mono);font-style:normal;color:var(--brass);letter-spacing:.1em}
+.secHd h2{margin:0;flex:none;font:600 11px/1 var(--sans);letter-spacing:.17em;
+text-transform:uppercase;color:var(--fg)}
+.secHd i{flex:1;height:1px;background:var(--rule2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:0}
 .card{position:relative;grid-column:span 1;display:flex;flex-direction:column;
-padding:14px 16px 15px;background:var(--panel);min-height:94px;
-box-shadow:0 0 0 1px var(--line2),inset 0 1px 0 var(--bar,var(--line2))}
+padding:15px 17px 16px;background:var(--card);min-height:92px;
+box-shadow:0 0 0 1px var(--rule2)}
 .card.w{grid-column:span 2}
-.sec:nth-of-type(4n+1) .card{--bar:var(--amber)}
-.sec:nth-of-type(4n+2) .card{--bar:var(--cyan)}
-.sec:nth-of-type(4n+3) .card{--bar:var(--violet)}
-.sec:nth-of-type(4n+4) .card{--bar:var(--green)}
-.k{font:500 10px/1.35 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
-.v{margin-top:auto;padding-top:12px;display:flex;align-items:baseline;gap:7px;min-width:0}
-.v b{font:600 29px/1.05 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.025em;
+.card::before,.card::after{content:"";position:absolute;width:8px;height:8px;
+border-style:solid;border-color:var(--brass2);opacity:.45}
+.card::before{top:0;left:0;border-width:1px 0 0 1px}
+.card::after{bottom:0;right:0;border-width:0 1px 1px 0}
+.k{font:500 9px/1.4 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+.v{margin-top:auto;padding-top:14px;display:flex;align-items:baseline;gap:7px;min-width:0}
+.v b{font:600 32px/1 var(--cond);font-variant-numeric:tabular-nums;letter-spacing:.005em;
 color:var(--fg);overflow-wrap:anywhere;min-width:0}
-.v i{font:400 11px/1 var(--sans);font-style:normal;color:var(--faint);flex:none}
-.card.t .v b{font:400 15px/1.5 var(--sans);letter-spacing:0;overflow-wrap:anywhere}
-.card.t .v{padding-top:9px}
-.card.e .v b{font:600 19px/1.25 var(--sans);letter-spacing:-.005em;font-variant-numeric:normal}
-.hint{margin-top:7px;font:10px/1.4 var(--mono);color:var(--faint);letter-spacing:.02em}
-.foot{margin-top:auto;padding:30px 32px 26px;display:flex;justify-content:space-between;
-gap:16px;flex-wrap:wrap;color:var(--faint);font:11px/1.6 var(--mono);letter-spacing:.02em}
-.foot p{margin:0;max-width:72ch}
-@media (max-width:880px){
-.side{position:static;width:auto;flex-direction:column;border-right:0;border-bottom:1px solid var(--line)}
-.nav{display:flex;flex-wrap:wrap;padding:4px 8px 10px}
-.grp{flex-basis:100%}
+.v i{font:400 10px/1 var(--mono);font-style:normal;color:var(--faint);flex:none;letter-spacing:.06em}
+.card.e .v b{font:600 21px/1.2 var(--cond);letter-spacing:.05em;text-transform:uppercase;
+font-variant-numeric:normal}
+.card.t .v{padding-top:11px}
+.card.t .v b{font:400 14px/1.55 var(--sans);letter-spacing:0;text-transform:none}
+.hint{margin-top:8px;font:400 9px/1.45 var(--mono);color:var(--faint);letter-spacing:.04em}
+.foot{padding:34px 0 28px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+color:var(--faint);font:400 10px/1.65 var(--mono);letter-spacing:.04em}
+.foot p{margin:0;max-width:64ch}
+@media (max-width:900px){
+.side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--ink3)}
+.side::after{display:none}
+.nav{display:flex;flex-wrap:wrap;padding:2px 10px 12px}
+.grp{flex-basis:100%;padding-left:10px}
 .itm{border-left:0;border-bottom:2px solid transparent}
-.itm.on{border-bottom-color:var(--amber);background:none}
+.itm.on{border-bottom-color:var(--brass2);background:none}
+.scale,.sideFoot{display:none}
 main{margin-left:0}
-.top,.sec,.foot{padding-left:18px;padding-right:18px}
+.wrap{padding:0 20px}
+h1{font-size:25px}
 .card{grid-column:span 1}
 }
 @media print{
 .side{position:static;width:auto}
 main{margin-left:0;background-image:none}
-.top{position:static}
 }
 `;
 /** Drops the newline and the following indent. Safe because every CSS line ends on `{;,}`. */
@@ -145,7 +166,14 @@ function minify(css) {
 export function chromeBytes(layout) {
     return Buffer.byteLength(renderSidebar(layout) + minify(CSS), 'utf8');
 }
+/** Two-digit index used by both the sidebar and the section headings. */
+function ordinal(n) {
+    return n < 10 ? `0${n}` : String(n);
+}
 function renderSidebar(layout) {
+    // One running counter across all groups, so the numbers read 01, 02, 03 down the rail
+    // rather than restarting per group — a cabinet legend numbers its lamps once.
+    let seq = 0;
     const groups = layout.groups
         .map((group) => {
         const heading = group.label === undefined
@@ -153,9 +181,10 @@ function renderSidebar(layout) {
             : `\n      <div class="grp">${htmlEscape(group.label)}</div>`;
         const links = group.links
             .map((link) => {
+            seq += 1;
             const current = layout.active !== undefined && link.href === layout.active;
             return (`\n      <a class="itm${current ? ' on' : ''}" href="${htmlEscape(link.href)}">` +
-                `<em>${htmlEscape(link.href.replace(/\.html?$/iu, ''))}</em>` +
+                `<em>${ordinal(seq)}</em>` +
                 `<span>${htmlEscape(link.label)}</span></a>`);
         })
             .join('');
@@ -169,6 +198,7 @@ function renderSidebar(layout) {
     </div>
     <nav class="nav">${groups}
     </nav>
+    <div class="scale"></div>
     <div class="sideFoot">AWP &middot; S7-1500</div>
   </aside>`;
 }
@@ -190,10 +220,11 @@ function renderCard(item, known) {
         `\n        <div class="v">${enumRef}<b>${renderRead(item)}</b>${unit}</div>${hint}` +
         `\n      </article>`);
 }
-function renderSection(section, known) {
+function renderSection(section, index, known) {
     const heading = section.title === undefined
         ? ''
-        : `\n    <div class="secHd"><h2>${htmlEscape(section.title)}</h2></div>`;
+        : `\n    <div class="secHd"><em>${ordinal(index)}</em>` +
+            `<h2>${htmlEscape(section.title)}</h2><i></i></div>`;
     const cards = section.items.map((item) => renderCard(item, known)).join('');
     return `\n  <section class="sec">${heading}\n    <div class="grid">${cards}\n    </div>\n  </section>`;
 }
@@ -228,11 +259,12 @@ function renderEnums(enums) {
     return lines.length === 0 ? '' : `\n${lines.join('\n')}`;
 }
 /**
- * Renders a complete page: sidebar, sticky header with a breadcrumb, one hairline grid of
- * readouts per section, and a footer.
+ * Renders a complete page: sidebar, plate header with a kicker and a breadcrumb-free title,
+ * one numbered section per group of readouts, and a footer.
  *
- * The breadcrumb is `brand / title` so a printed or screenshotted page still says where it
- * came from — there is no browser chrome to lean on when this is on a panel in a cabinet.
+ * The kicker names the plant and the title names the page, so a printed or screenshotted page
+ * still says where it came from — there is no browser chrome to lean on when this is on a
+ * panel in a cabinet.
  */
 export function renderSitePage(page) {
     if (page.sections.length === 0)
@@ -243,34 +275,39 @@ export function renderSitePage(page) {
     const refresh = page.refreshSeconds === undefined
         ? ''
         : `\n<meta http-equiv="refresh" content="${Math.max(1, Math.round(page.refreshSeconds))}">`;
-    const subtitle = page.subtitle === undefined ? '' : `\n      <p class="sub">${htmlEscape(page.subtitle)}</p>`;
+    const subtitle = page.subtitle === undefined ? '' : `\n          <p class="sub">${htmlEscape(page.subtitle)}</p>`;
     const note = page.note === undefined
         ? 'Values are read by the CPU when the page is requested.'
         : htmlEscape(page.note);
     const enums = page.enums ?? [];
     const known = new Set(enums.map((map) => map.name));
+    const kicker = htmlEscape(page.kicker ?? page.layout.brand);
+    const badge = htmlEscape(page.badge ?? 'static · no scripts');
     return `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta http-equiv="content-type" content="text/html; charset=utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">${refresh}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">${refresh}
 <title>${htmlEscape(page.title)}</title>
 <style>${minify(CSS)}</style>
 </head>
 <body>${renderEnums(enums)}
 ${renderSidebar(page.layout)}
   <main>
-    <div class="top">
-      <div>
-        <div class="crumb">${htmlEscape(page.layout.brand)}<s>/</s>${htmlEscape(page.title)}</div>
-        <h1>${htmlEscape(page.title)}</h1>${subtitle}
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <div class="kick">${kicker}</div>
+          <h1>${htmlEscape(page.title)}</h1>${subtitle}
+        </div>
+        <span class="chip">${badge}</span>
       </div>
-      <span class="chip">static &middot; no scripts</span>
-    </div>
-${page.sections.map((section) => renderSection(section, known)).join('')}
-    <div class="foot">
-      <p>${note}</p>
-      <p>AWP &middot; ${htmlEscape(page.layout.brand)}</p>
+${page.sections.map((section, index) => renderSection(section, index + 1, known)).join('')}
+      <div class="foot">
+        <p>${note}</p>
+        <p>AWP &middot; ${htmlEscape(page.layout.brand)}</p>
+      </div>
     </div>
   </main>
 </body>
