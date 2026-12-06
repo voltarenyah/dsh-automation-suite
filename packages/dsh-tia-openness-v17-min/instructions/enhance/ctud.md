@@ -2,7 +2,7 @@
 instruction: CTUD
 tiaVersion: V17
 partVersion: unverified
-verified: export-only
+verified: unverified
 source: none
 ---
 

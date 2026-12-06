@@ -624,7 +624,9 @@ export function renderDoc(
       const state =
         verified === 'compiled'
           ? 'compiled in the instruction lab — safe to copy'
-          : verified === 'export-only'
+          : verified === 'unverified'
+            ? 'NOT OBSERVED IN ANY EXPORT — no sample exists, every detail below is extrapolated; do not write XML from this'
+            : verified === 'export-only'
             ? 'ANALYSED FROM AN EXPORT ONLY — never imported back into TIA, so a mistake here is unverified'
             : 'no verified marker in its frontmatter'
       lines.push(`XML usage (${enhancement.fields.instruction ?? entry.name}${version === undefined ? '' : `, Part Version ${version}`}): ${state}`)

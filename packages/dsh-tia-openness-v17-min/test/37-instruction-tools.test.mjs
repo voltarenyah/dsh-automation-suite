@@ -237,13 +237,24 @@ test('a missing enhancement is stated, and the model is told not to invent XML',
 
 test('a shipped enhancement replaces the empty state for its instruction', async () => {
   // Batch A (issue #22) ships these; the empty-state test above must not be the
-  // only thing the suite knows about enhancement rendering.
+  // only thing the suite knows about enhancement rendering. Issue #23 compiled
+  // them, so the marker is `compiled` now — what this test is for is that the
+  // marker reaches the model at all, not which value it holds.
   const { value, text } = await invoke('instruction_doc', { name: 'TON', language: 'LAD' })
   assert.equal(value.data.hasEnhancement, true, 'TON ships an enhance document')
-  assert.equal(value.data.verified, 'export-only', 'the verified marker comes through')
-  assert.match(text, /1\.0/, 'both observed timer versions are mentioned')
-  assert.match(text, /1\.4/, 'both observed timer versions are mentioned')
+  assert.equal(value.data.verified, 'compiled', 'the verified marker comes through')
+  assert.match(text, /1\.0/, 'the compiled version is named')
   assert.doesNotMatch(text, /none recorded yet/i)
+});
+
+test('the TON note separates the failsafe 1.4 from the standard 1.0', async () => {
+  // The note used to present 1.4 as "the other version of TON". Issue #23 measured
+  // that 1.4 only exists inside F_LAD safety networks and fails to import into a
+  // standard block, so the note has to say so — a model that follows the old text
+  // silently produces an import that cannot succeed.
+  const { text } = await invoke('instruction_doc', { name: 'TON', language: 'LAD' })
+  assert.match(text, /F_LAD|failsafe|故障安全/i, 'the safety-only scope of 1.4 is stated')
+  assert.match(text, /Cannot find an instruction/i, 'the measured failure is quoted')
 });
 
 test('an enhancement renders its verified marker, clearly distinguished', async () => {
@@ -300,6 +311,36 @@ test('export-only is never presented as verified', async () => {
     const page = instructions.readPage(resolved.entry.id, directory)
     const rendered = instructions.renderDoc(corpus, resolved.entry, page, { directory })
     assert.match(rendered.text, /never imported back into TIA/)
+    assert.doesNotMatch(rendered.text, /safe to copy/)
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+});
+
+test('an unverified note says it was never observed, not merely un-imported', async () => {
+  // `CTD`/`CTUD` have zero occurrences in the corpus, so there is no export to
+  // analyse. Rendering them as `export-only` would claim an analysis that never
+  // happened; the two states have to read differently.
+  const directory = await mkdtemp(join(tmpdir(), 'dsh-enhance-'))
+  try {
+    const { readFile } = await import('node:fs/promises')
+    for (const name of ['index.json', 'aliases.json']) {
+      await writeFile(join(directory, name), await readFile(join(instructions.INSTRUCTIONS_DIR, name), 'utf8'))
+    }
+    await mkdir(join(directory, 'pages'), { recursive: true })
+    await writeFile(
+      join(directory, 'pages', 'ton--kop.json'),
+      JSON.stringify({ id: 'ton--kop', name: 'TON', summary: 'Generate on-delay', languages: ['LAD'], cpus: ['S7-1500'], parameters: [], tiaVersion: 'V17' }),
+    )
+    await mkdir(join(directory, 'enhance'), { recursive: true })
+    await writeFile(join(directory, 'enhance', 'TON.md'), '---\nverified: unverified\npartVersion: "unverified"\n---\n\nbody\n')
+
+    const corpus = instructions.loadCorpus(directory)
+    const resolved = instructions.resolveTopic(corpus, 'TON')
+    const page = instructions.readPage(resolved.entry.id, directory)
+    const rendered = instructions.renderDoc(corpus, resolved.entry, page, { directory })
+    assert.match(rendered.text, /NOT OBSERVED IN ANY EXPORT/)
+    assert.doesNotMatch(rendered.text, /never imported back into TIA/, 'unverified is not export-only')
     assert.doesNotMatch(rendered.text, /safe to copy/)
   } finally {
     await rm(directory, { recursive: true, force: true })

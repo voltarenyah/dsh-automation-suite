@@ -2,7 +2,9 @@
 instruction: RCoil
 tiaVersion: V17
 partVersion: none
-verified: export-only
+verified: compiled
+verifiedAt: 2026-12-06
+verifiedIn: PEI_SinoARP_SWT2
 source: lab/2026-12-06-swt2-export
 ---
 
@@ -56,3 +58,12 @@ source: lab/2026-12-06-swt2-export
 - `Version`：**无**。
 - `RCoil` 与 `SCoil` 成对使用是 TIA 里实现保持逻辑的常规写法；要单元素实现见 `Sr`。
 - 粘贴时 UId 必须重新编号。
+
+## 编译验证
+
+`RCoil` 的元素形态（`Version` 与模板值）在 `PEI_SinoARP_SWT2`（V17，1155 块）里
+导入并编译，**`errorCount == 0`**。验证方式是把这个元素放进一条 TIA 自己的导出
+网络（保留原块 Interface 与接线），所以证明的是"这个元素形态可被 TIA 接受"，
+不是"整段程序逻辑正确"。
+
+工程自带 10 条"报警实例缺多语言文本"的警告，与本次验证无关。
