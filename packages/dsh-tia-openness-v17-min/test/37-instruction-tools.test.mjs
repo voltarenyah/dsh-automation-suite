@@ -227,10 +227,23 @@ test('the example is reported as present but its text is not shipped', async () 
 });
 
 test('a missing enhancement is stated, and the model is told not to invent XML', async () => {
-  const { value, text } = await invoke('instruction_doc', { name: 'TON', language: 'LAD' })
-  assert.equal(value.data.hasEnhancement, false, 'no enhance document ships yet')
+  // Batch A ships `enhance/` for the common instructions, so the absent case
+  // has to be asked for by name: `LIMIT` has a help page but no document yet.
+  const { value, text } = await invoke('instruction_doc', { name: 'LIMIT', language: 'LAD' })
+  assert.equal(value.data.hasEnhancement, false, 'LIMIT has no enhance document yet')
   assert.match(text, /none recorded yet/i)
   assert.match(text, /Do NOT invent/, 'the absence is actionable rather than silent')
+});
+
+test('a shipped enhancement replaces the empty state for its instruction', async () => {
+  // Batch A (issue #22) ships these; the empty-state test above must not be the
+  // only thing the suite knows about enhancement rendering.
+  const { value, text } = await invoke('instruction_doc', { name: 'TON', language: 'LAD' })
+  assert.equal(value.data.hasEnhancement, true, 'TON ships an enhance document')
+  assert.equal(value.data.verified, 'export-only', 'the verified marker comes through')
+  assert.match(text, /1\.0/, 'both observed timer versions are mentioned')
+  assert.match(text, /1\.4/, 'both observed timer versions are mentioned')
+  assert.doesNotMatch(text, /none recorded yet/i)
 });
 
 test('an enhancement renders its verified marker, clearly distinguished', async () => {
