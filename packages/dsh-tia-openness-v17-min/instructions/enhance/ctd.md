@@ -1,44 +1,77 @@
 ---
 instruction: CTD
 tiaVersion: V17
-partVersion: unverified
-verified: unverified
-source: none
+partVersion: "1.0"
+verified: compiled
+verifiedAt: 2026-12-06
+verifiedIn: LGF_Demo
+source: lab/2026-12-06-lgf-gap-export
 ---
 
 ## 最小 XML 片段
 
-**本批次没有样本。**
+减计数器。取自 `LGF_Demo` 的 `FB_DSH_BasicInstructions_Gap`（操作员手写、编译通过）：
 
-`PEI_SinoARP_SWT2` 语料的 471 个含代码块里，`<Part Name="CTD">` 出现 **0 次**
-（对照 `CTU` 2 次）。没有现成的 XML 形态可抄。
+```xml
+<Part Name="CTD" Version="1.0" UId="26">
+  <Instance Scope="GlobalVariable" UId="27">
+    <Component Name="IEC_Counter_0_DB" />
+  </Instance>
+  <TemplateValue Name="value_type" Type="Type">Int</TemplateValue>
+</Part>
+```
+
+引脚接线（同一网络里的实际写法）：
+
+```xml
+<Wire UId="28">
+  <Powerrail />
+  <NameCon UId="25" Name="in" />
+</Wire>
+<Wire UId="30">
+  <NameCon UId="25" Name="out" />
+  <NameCon UId="26" Name="CD" />
+</Wire>
+<Wire UId="31">
+  <IdentCon UId="22" />
+  <NameCon UId="26" Name="LD" />
+</Wire>
+<Wire UId="32">
+  <IdentCon UId="23" />
+  <NameCon UId="26" Name="PV" />
+</Wire>
+<Wire UId="33">
+  <NameCon UId="26" Name="CV" />
+  <IdentCon UId="24" />
+</Wire>
+```
 
 ## 必填引脚与默认值
 
-**未验证。** 依据 `CTU` 的实测形态（`CU` / `R` / `PV` / `Q` / `CV`）与 IEC 61131-3 的
-`CTD` 语义，**推测**为：
+| 引脚 | 方向 | 必填 | 说明 |
+|---|---|---|---|
+| `CD` | 输入 | **是** | 减计数脉冲（**大写**）|
+| `LD` | 输入 | **是** | 装载 `PV`，`CTD` 独有 |
+| `PV` | 输入 | **是** | 预设值，类型由 `value_type` 决定 |
+| `Q` | 输出 | 否 | `CV <= 0` 时为真（本样例未接）|
+| `CV` | 输出 | 否 | 当前值 |
 
-| 引脚 | 推测 | 依据 |
+| 模板值 | 必填 | 说明 |
 |---|---|---|
-| `CD` | 减计数脉冲 | 与 `CTU.CU` 对称 |
-| `LD` | 装载 `PV` | `CTD` 独有 |
-| `PV` | 预设值 | 同 `CTU` |
-| `Q` | `CV <= 0` 时为真 | `CTU` 的镜像 |
-| `CV` | 当前值 | 同 `CTU` |
-
-模板值**推测**为 `value_type`（与 `CTU` 一致）。
-
-**以上全部是推测，不是实测。**
+| `value_type` | **是** | 计数数据类型（`Int` / `DInt` / `SInt` / `USInt` / `UInt` / `UDInt`）|
 
 ## 常见错误形态
 
-- **照抄本文件当已知事实**：这是本批唯一一类"零样本"条目，写出的任何片段都没有语料背书。
-- **把 `CTU` 的引脚直接改成 `CTD`**：`CTD` 用 `CD` / `LD`，`CTU` 用 `CU` / `R`。直接改名会失败。
-- **以为 `CTU` 与 `CTD` 只差一个字母**：两者的装载语义不同（`CTD` 有 `LD`）。
+- **缺 `<Instance>`**：计数器必须有实例（全局 DB 或多重实例）。本样例是
+  `<Instance Scope="GlobalVariable">` 指向 `IEC_Counter_0_DB`。
+- **引脚写成小写 `cd` / `ld` / `pv`**：`CTD` 的引脚全大写，与 `Mux` 的
+  `k`/`in0`/`out` 小写形成对照。
+- **`LD` 不接**：这个引脚不能悬空，它决定何时把 `PV` 装进 `CV`。要"不装载"就接一个常 FALSE。
+- **`value_type` 与实际变量类型不符**：`PV`/`CV` 共用这个模板值，写 `Int` 却接 `DInt` 变量会失败。
 
 ## 备注
 
-- `partVersion`：**未验证**（语料 0 处）。
-- **补齐方式**：用户已计划单独新建一个 TIA 项目针对性补充缺失指令。建好后在那边放一条
-  `CTD`、导出、按本条目模板回填即可，同时把 `verified` 改为 `compiled`（在 #23 的编译验证流程里）。
-- 在补齐之前，模型**不应**凭本文件写出 `CTD` 的 XML；应提示用户"该指令无实测样本"。
+- 本条目此前是 `unverified`（PEI_SinoARP_SWT2 语料里 `CTD` 出现 **0 次**）。2026-12-06 由
+  操作员在 `LGF_Demo` 中手写并编译通过，现升为 `compiled`。
+- `CTD` 与 `CTU` 的区别只在计数方向与 `LD` 引脚：`CTU` 有 `R`（复位）和 `CU`，没有 `LD`。
+- 粘贴时 UId 必须重新编号；`<Powerrail />` 只出现在网络最左端那根线上。

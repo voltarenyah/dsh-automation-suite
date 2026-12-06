@@ -1,0 +1,199 @@
+# TIA Portal V17 · Basic instructions — transcribed from the operator's screenshots.
+#
+# This is the authoritative list for 0.2.8 acceptance. Anywhere it disagrees with
+# the help index, this file wins: the screenshots show the palette a programmer
+# actually sees, which is what the model has to be able to write for.
+#
+# Format: GROUP | NAME | DESCRIPTION | VERSION (empty when the palette shows none)
+# The `--|X|--` / `--(X)--` spellings are kept verbatim: they are how the palette
+# labels contact and coil variants, and several of them have no mnemonic at all.
+
+Basic instructions	General	| 
+Basic instructions	Bit logic operations	| V1.0
+Basic instructions	Timer operations	| V1.0
+Basic instructions	Counter operations	| V1.0
+Basic instructions	Comparator operations	| 
+Basic instructions	Math functions	| V1.0
+Basic instructions	Move operations	| V2.5
+Basic instructions	Conversion operations	| 
+Basic instructions	Program control operations	| V1.1
+Basic instructions	Word logic operations	| V1.4
+Basic instructions	Shift and rotate	| 
+Basic instructions	Legacy	| V2.6
+
+Bit logic operations	--| |--	Normally open contact [F9]	
+Bit logic operations	--|/|--	Normally closed contact [F10]	
+Bit logic operations	--|NOT|--	Invert RLO	
+Bit logic operations	--( )--	Assignment [Shift+F7]	
+Bit logic operations	--(/)--	Negate assignment	
+Bit logic operations	--(R)--	Reset output	
+Bit logic operations	--(S)--	Set output	
+Bit logic operations	SET_BF	Set bit field	
+Bit logic operations	RESET_BF	Reset bit field	
+Bit logic operations	SR	Set/reset flip-flop	
+Bit logic operations	RS	Reset/set flip-flop	
+Bit logic operations	--|P|--	Scan operand for positive signal edge	
+Bit logic operations	--|N|--	Scan operand for negative signal edge	
+Bit logic operations	--(P)--	Set operand on positive signal edge	
+Bit logic operations	--(N)--	Set operand on negative signal edge	
+Bit logic operations	P_TRIG	Scan RLO for positive signal edge	
+Bit logic operations	N_TRIG	Scan RLO for negative signal edge	
+Bit logic operations	R_TRIG	Detect positive signal edge	V1.0
+Bit logic operations	F_TRIG	Detect negative signal edge	V1.0
+
+Timer operations	TP	Generate pulse	V1.0
+Timer operations	TON	Generate on-delay	V1.0
+Timer operations	TOF	Generate off-delay	V1.0
+Timer operations	TONR	Time accumulator	V1.0
+Timer operations	--(TP)--	Start pulse timer	
+Timer operations	--(TON)--	Start on-delay timer	
+Timer operations	--(TOF)--	Start off-delay timer	
+Timer operations	--(TONR)--	Time accumulator	
+Timer operations	--(RT)--	Reset timer	
+Timer operations	--(PT)--	Load time duration	
+Timer operations	S_PULSE	Assign pulse timer parameters and start	
+Timer operations	S_PEXT	Assign extended pulse timer parameters and start	
+Timer operations	S_ODT	Assign on-delay timer parameters and start	
+Timer operations	S_ODTS	Assign retentive on-delay timer parameters and start	
+Timer operations	S_OFFDT	Assign off-delay timer parameters and start	
+Timer operations	--(SP)--	Start pulse timer	
+Timer operations	--(SE)--	Start extended pulse timer	
+Timer operations	--(SD)--	Start on-delay timer	
+Timer operations	--(SS)--	Start retentive on-delay timer	
+Timer operations	--(SF)--	Start off-delay timer	
+
+Counter operations	CTU	Count up	V1.0
+Counter operations	CTD	Count down	V1.0
+Counter operations	CTUD	Count up and down	V1.0
+Counter operations	S_CU	Assign parameters and count up	
+Counter operations	S_CD	Assign parameters and count down	
+Counter operations	S_CUD	Assign parameters and count up / down	
+Counter operations	--(SC)--	Set counter value	
+Counter operations	--(CU)--	Count up	
+Counter operations	--(CD)--	Count down	
+
+Comparator operations	CMP ==	Equal	
+Comparator operations	CMP <>	Not equal	
+Comparator operations	CMP >=	Greater or equal	
+Comparator operations	CMP <=	Less or equal	
+Comparator operations	CMP >	Greater than	
+Comparator operations	CMP <	Less than	
+Comparator operations	IN_Range	Value within range	
+Comparator operations	OUT_Range	Value outside range	
+Comparator operations	--|OK|--	Check validity	
+Comparator operations	--|NOT_OK|--	Check invalidity	
+Comparator operations	EQ_Type	Compare data type for EQUAL with the data type of a tag	
+Comparator operations	NE_Type	Compare data type for UNEQUAL with the data type of a tag	
+Comparator operations	EQ_ElemType	Compare data type of an ARRAY element for EQUAL with the data type of a tag	
+Comparator operations	NE_ElemType	Compare data type of an ARRAY element for UNEQUAL with the data type of a tag	
+Comparator operations	IS_NULL	Check for EQUALS NULL pointer	
+Comparator operations	NOT_NULL	Check for UNEQUALs NULL pointer	
+Comparator operations	IS_ARRAY	Check for ARRAY	
+Comparator operations	EQ_TypeOfDB	Compare data type of an indirectly addressed DB for EQUAL with a data type	
+Comparator operations	NE_TypeOfDB	Compare data type of an indirectly addressed DB for UNEQUAL with a data type	
+
+Math functions	CALCULATE	Calculate	
+Math functions	ADD	Add	
+Math functions	SUB	Subtract	
+Math functions	MUL	Multiply	
+Math functions	DIV	Divide	
+Math functions	MOD	Return remainder of division	
+Math functions	NEG	Create twos complement	
+Math functions	INC	Increment	
+Math functions	DEC	Decrement	
+Math functions	ABS	Form absolute value	
+Math functions	MIN	Get minimum	V1.0
+Math functions	MAX	Get maximum	V1.0
+Math functions	LIMIT	Set limit value	V1.0
+Math functions	SQR	Form square	
+Math functions	SQRT	Form square root	
+Math functions	LN	Form natural logarithm	
+Math functions	EXP	Form exponential value	
+Math functions	SIN	Form sine value	
+Math functions	COS	Form cosine value	
+Math functions	TAN	Form tangent value	
+Math functions	ASIN	Form arcsine value	
+Math functions	ACOS	Form arccosine value	
+Math functions	ATAN	Form arctangent value	
+Math functions	FRAC	Return fraction	
+Math functions	EXPT	Exponentiate	
+
+Move operations	MOVE	Move value	V2.5
+Move operations	Deserialize	Deserialize	V2.2
+Move operations	Serialize	Serialize	V2.2
+Move operations	MOVE_BLK	Move block	
+Move operations	MOVE_BLK_VARIANT	Move block	V1.2
+Move operations	UMOVE_BLK	Move block uninterruptible	
+Move operations	?=	Attempt assignment of a VARIANT to a reference	
+Move operations	FILL_BLK	Fill block	
+Move operations	UFILL_BLK	Fill block uninterruptible	
+Move operations	SCATTER	Parse the bit sequence into individual bits	V1.2
+Move operations	SCATTER_BLK	Parse elements of an ARRAY of bit sequence into individual bits	V1.2
+Move operations	GATHER	Merge individual bits into a bit sequence	V1.2
+Move operations	GATHER_BLK	Merge individual bits into multiple elements of an ARRAY of bit sequence	V1.2
+Move operations	SWAP	Swap	
+Move operations	ReadFromArrayDB	Read from ARRAY data block	V1.1
+Move operations	WriteToArrayDB	Write to ARRAY data block	V1.2
+Move operations	ReadFromArrayDBL	Read from ARRAY data block in load memory	V1.2
+Move operations	WriteToArrayDBL	Write to ARRAY data block in load memory	V1.2
+Move operations	VariantGet	Read out VARIANT tag value	
+Move operations	VariantPut	Write VARIANT tag value	
+Move operations	CountOfElements	Get number of ARRAY elements	
+Move operations	LOWER_BOUND	Read out ARRAY low limit	
+Move operations	UPPER_BOUND	Read out ARRAY high limit	
+Move operations	FieldRead	Read field	
+Move operations	FieldWrite	Write field	
+Move operations	BLKMOV	Move block	V1.1
+Move operations	UBLKMOV	Move block uninterruptible	V1.1
+Move operations	FILL	Fill block	V1.1
+
+Conversion operations	CONVERT	Convert value	
+Conversion operations	ROUND	Round numerical value	
+Conversion operations	CEIL	Generate next higher integer from floating-point number	
+Conversion operations	FLOOR	Generate next lower integer from floating-point number	
+Conversion operations	TRUNC	Truncate numerical value	
+Conversion operations	SCALE_X	Scale	
+Conversion operations	NORM_X	Normalize	
+Conversion operations	SCALE	Scale	V1.1
+Conversion operations	UNSCALE	Unscale	V1.2
+
+Program control operations	--(JMP)--	Jump if RLO = 1	
+Program control operations	--(JMPN)--	Jump if RLO = 0	
+Program control operations	LABEL	Jump label	
+Program control operations	JMP_LIST	Define jump list	
+Program control operations	SWITCH	Jump distributor	
+Program control operations	--(RET)--	Return	
+Program control operations	ENDIS_PW	Limit and enable password legitimation	V1.1
+Program control operations	SHUT_DOWN	Shutdown target system	V1.1
+Program control operations	RE_TRIGR	Restart cycle monitoring time	V1.0
+Program control operations	STP	Exit program	V1.0
+Program control operations	GET_ERROR	Get error locally	
+Program control operations	GET_ERR_ID	Get error ID locally	
+Program control operations	INIT_RD	Initialize all retain data	V1.0
+Program control operations	WAIT	Configure time delay	V1.0
+Program control operations	RUNTIME	Measure program runtime	
+
+Word logic operations	AND	AND logic operation	
+Word logic operations	OR	OR logic operation	
+Word logic operations	XOR	EXCLUSIVE OR logic operation	
+Word logic operations	INVERT	Create ones complement	
+Word logic operations	DECO	Decode	V1.2
+Word logic operations	ENCO	Encode	V1.1
+Word logic operations	SEL	Select	V1.4
+Word logic operations	MUX	Multiplex	
+Word logic operations	DEMUX	Demultiplex	
+
+Shift and rotate	SHR	Shift right	
+Shift and rotate	SHL	Shift left	
+Shift and rotate	ROR	Rotate right	
+Shift and rotate	ROL	Rotate left	
+
+Legacy	DRUM	Implement sequencer	V2.6
+Legacy	DCAT	Discrete control-timer alarm	V2.1
+Legacy	MCAT	Motor control-timer alarm	V2.1
+Legacy	IMC	Compare input bits with the bits of a mask	V2.1
+Legacy	SMC	Compare scan matrix	V2.1
+Legacy	LEAD_LAG	Lead and lag algorithm	V2.1
+Legacy	SEG	Create bit pattern for seven-segment display	V2.1
+Legacy	BCDCPL	Create tens complement	V2.1
+Legacy	BITSUM	Count number of set bits	V2.1

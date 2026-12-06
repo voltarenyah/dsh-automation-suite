@@ -34,341 +34,457 @@
     {
       "xml": "Contact",
       "topic": "---|   |---",
-      "also": ["Contact", "NO contact"],
+      "also": [
+        "Contact",
+        "NO contact"
+      ],
       "summary": "Normally open contact. A normally CLOSED contact is this same element with a <Negated Name=\"operand\" /> child — there is no separate element for it.",
       "evidence": "corpus 11407 uses; index id contact-no--kop (ProgKOP2MenUS)"
     },
     {
       "xml": "NContact",
       "topic": "--|N|--",
-      "also": ["NContact", "negative edge contact"],
+      "also": [
+        "NContact",
+        "negative edge contact"
+      ],
       "summary": "Negative EDGE contact --|N|--. NOT a normally closed contact; that is Contact + <Negated>.",
       "evidence": "corpus 67 uses, and it coexists with Contact+<Negated> in the same network (AGV_Monitoring.xml); index id edge-negative--kop"
     },
     {
       "xml": "PContact",
       "topic": "--|P|--",
-      "also": ["PContact", "positive edge contact"],
+      "also": [
+        "PContact",
+        "positive edge contact"
+      ],
       "summary": "Positive edge contact --|P|--.",
       "evidence": "corpus 165 uses; index id edge-positive--kop"
     },
     {
       "xml": "Coil",
       "topic": "---(   )---",
-      "also": ["Coil", "assignment coil"],
+      "also": [
+        "Coil",
+        "assignment coil"
+      ],
       "summary": "Assignment coil (=). The inverted coil -(/) is this element with <Negated Name=\"operand\" />.",
       "evidence": "corpus 1890 uses; index id coil--kop"
     },
     {
       "xml": "SCoil",
       "topic": "---( S )---",
-      "also": ["SCoil", "set coil"],
+      "also": [
+        "SCoil",
+        "set coil"
+      ],
       "summary": "Set (latch) coil (S).",
       "evidence": "corpus 992 uses; index id coil-set--kop"
     },
     {
       "xml": "RCoil",
       "topic": "---( R )---",
-      "also": ["RCoil", "reset coil"],
+      "also": [
+        "RCoil",
+        "reset coil"
+      ],
       "summary": "Reset (unlatch) coil (R).",
       "evidence": "corpus 998 uses; index id coil-reset--kop"
     },
     {
       "xml": "O",
       "topic": ">=1",
-      "also": ["O", "OR box"],
+      "also": [
+        "O",
+        "OR box"
+      ],
       "summary": "OR box: parallel branches folded into one element. Cardinality rides in <TemplateValue Name=\"Card\">.",
       "evidence": "corpus 1763 uses carrying <TemplateValue Name=\"Card\">; LAD index id or--instrcem-7 titled '>=1'"
     },
     {
       "xml": "Not",
       "topic": "--|NOT|--",
-      "also": ["Not", "invert RLO"],
+      "also": [
+        "Not",
+        "invert RLO"
+      ],
       "summary": "Invert RLO element.",
       "evidence": "corpus 10 uses; index id not-rlo--kop. The bare word 'NOT' is not an index title, which is why the symbol page is the target."
     },
     {
       "xml": "Move",
       "topic": "MOVE",
-      "also": ["Move"],
+      "also": [
+        "Move"
+      ],
       "summary": "Value move; cardinality in <TemplateValue Name=\"Card\">. Distinct from S_Move (string move).",
       "evidence": "corpus 980 uses; index id move--kop (LAD) and move--fup-2 (FBD)"
     },
     {
       "xml": "S_Move",
       "topic": "S_MOVE",
-      "also": ["S_Move"],
+      "also": [
+        "S_Move"
+      ],
       "summary": "String move, parameters IN/OUT. A different instruction from Move, not a spelling variant.",
       "evidence": "corpus 71 uses; index id s-move, page parameters IN,OUT, summary 'Move character string'"
     },
     {
       "xml": "MoveBlockI",
       "topic": "MOVE_BLK",
-      "also": ["MoveBlockI", "MOVE_BLK", "MoveBlock"],
+      "also": [
+        "MoveBlockI",
+        "MOVE_BLK",
+        "MoveBlock"
+      ],
       "summary": "Block move. The corpus spells the element 'MoveBlockI'; the help calls it MOVE_BLK.",
       "evidence": "corpus 1 use as MoveBlockI (MOVE_BLK itself: 0 uses); index id move-blk--kop"
     },
     {
       "xml": "Convert",
       "topic": "CONVERT",
-      "also": ["Convert"],
+      "also": [
+        "Convert"
+      ],
       "summary": "Type conversion, parameterised by <TemplateValue Name=\"SrcType\"> and \"DestType\".",
       "evidence": "corpus 17 uses with SrcType/DestType; index id convert--kop"
     },
     {
       "xml": "Eq",
       "topic": "CMP ==",
-      "also": ["Eq", "Equal"],
+      "also": [
+        "Eq",
+        "Equal"
+      ],
       "summary": "Equal comparison; typed by <TemplateValue Name=\"SrcType\">.",
       "evidence": "corpus 494 uses; index id cmp--kop (LAD) and cmp--fup-7 (FBD)"
     },
     {
       "xml": "Ne",
       "topic": "CMP <>",
-      "also": ["Ne", "Not equal"],
+      "also": [
+        "Ne",
+        "Not equal"
+      ],
       "summary": "Not-equal comparison.",
       "evidence": "corpus 171 uses; index id cmp--kop-2"
     },
     {
       "xml": "Gt",
       "topic": "CMP >",
-      "also": ["Gt", "Greater than"],
+      "also": [
+        "Gt",
+        "Greater than"
+      ],
       "summary": "Greater-than comparison.",
       "evidence": "corpus 186 uses; index id cmp--kop-5"
     },
     {
       "xml": "Ge",
       "topic": "CMP >=",
-      "also": ["Ge", "Greater or equal"],
+      "also": [
+        "Ge",
+        "Greater or equal"
+      ],
       "summary": "Greater-or-equal comparison.",
       "evidence": "corpus 180 uses; index id cmp--kop-3"
     },
     {
       "xml": "Lt",
       "topic": "CMP <",
-      "also": ["Lt", "Less than"],
+      "also": [
+        "Lt",
+        "Less than"
+      ],
       "summary": "Less-than comparison.",
       "evidence": "corpus 132 uses; index id cmp--kop-6"
     },
     {
       "xml": "Le",
       "topic": "CMP <=",
-      "also": ["Le", "Less or equal"],
+      "also": [
+        "Le",
+        "Less or equal"
+      ],
       "summary": "Less-or-equal comparison.",
       "evidence": "corpus 120 uses; index id cmp--kop-4"
     },
     {
       "xml": "Add",
       "topic": "ADD",
-      "also": ["Add"],
+      "also": [
+        "Add"
+      ],
       "summary": "Addition; cardinality in <TemplateValue Name=\"Card\">.",
       "evidence": "corpus 138 uses; index id add--kop"
     },
     {
       "xml": "Sub",
       "topic": "SUB",
-      "also": ["Sub"],
+      "also": [
+        "Sub"
+      ],
       "summary": "Subtraction.",
       "evidence": "corpus 116 uses; index id sub--kop"
     },
     {
       "xml": "Mul",
       "topic": "MUL",
-      "also": ["Mul"],
+      "also": [
+        "Mul"
+      ],
       "summary": "Multiplication.",
       "evidence": "corpus 31 uses; index id mul--kop"
     },
     {
       "xml": "Div",
       "topic": "DIV",
-      "also": ["Div"],
+      "also": [
+        "Div"
+      ],
       "summary": "Division; carries the QUOT/REM outputs.",
       "evidence": "corpus 33 uses; index id div--kop"
     },
     {
       "xml": "Abs",
       "topic": "ABS",
-      "also": ["Abs"],
+      "also": [
+        "Abs"
+      ],
       "summary": "Absolute value.",
       "evidence": "corpus 3 uses; index id abs--kop"
     },
     {
       "xml": "Neg",
       "topic": "NEG",
-      "also": ["Neg", "Negate"],
+      "also": [
+        "Neg",
+        "Negate"
+      ],
       "summary": "Twos complement. The element name is 'Neg'; the help title is 'NEG'.",
       "evidence": "corpus 9 uses with <TemplateValue Name=\"SrcType\">; index id neg--kop"
     },
     {
       "xml": "Mod",
       "topic": "MOD",
-      "also": ["Mod"],
+      "also": [
+        "Mod"
+      ],
       "summary": "Remainder of division.",
       "evidence": "corpus 1 use with <AutomaticTyped Name=\"SrcType\">; index id mod--kop"
     },
     {
       "xml": "Expt",
       "topic": "EXPT",
-      "also": ["Expt", "Exponentiate"],
+      "also": [
+        "Expt",
+        "Exponentiate"
+      ],
       "summary": "Exponentiation.",
       "evidence": "corpus 2 uses with SrcType/DestType; index id expt--kop"
     },
     {
       "xml": "Inc",
       "topic": "INC",
-      "also": ["Inc", "Increment"],
+      "also": [
+        "Inc",
+        "Increment"
+      ],
       "summary": "Increment; writes back through <TemplateValue Name=\"DestType\">.",
       "evidence": "corpus 5 uses with DestType; index id inc--kop"
     },
     {
       "xml": "Calc",
       "topic": "CALCULATE",
-      "also": ["Calc", "Calculate"],
+      "also": [
+        "Calc",
+        "Calculate"
+      ],
       "summary": "Multi-operand arithmetic: the formula rides in an <Equation> child, operands in <TemplateValue Name=\"Card\">.",
       "evidence": "corpus 167 uses carrying <Equation>; index id calculate--kop"
     },
     {
       "xml": "InRange",
       "topic": "IN_RANGE",
-      "also": ["InRange"],
+      "also": [
+        "InRange"
+      ],
       "summary": "Range check min <= x <= max.",
       "evidence": "corpus 76 uses; index id in-range--kop"
     },
     {
       "xml": "OutRange",
       "topic": "OUT_RANGE",
-      "also": ["OutRange"],
+      "also": [
+        "OutRange"
+      ],
       "summary": "Outside-range check.",
       "evidence": "corpus 16 uses; index id out-range--kop"
     },
     {
       "xml": "Limit",
       "topic": "LIMIT",
-      "also": ["Limit"],
+      "also": [
+        "Limit"
+      ],
       "summary": "Clamp a value between a low and a high limit.",
       "evidence": "corpus 2 uses as 'Limit'; index id limit--kop"
     },
     {
       "xml": "Scale_X",
       "topic": "SCALE_X",
-      "also": ["Scale_X"],
+      "also": [
+        "Scale_X"
+      ],
       "summary": "Scale a normalised value into a range.",
       "evidence": "corpus 1 use with SrcType/DestType; index id scale-x--kop"
     },
     {
       "xml": "Normalize",
       "topic": "NORM_X",
-      "also": ["Normalize", "NORM_X"],
+      "also": [
+        "Normalize",
+        "NORM_X"
+      ],
       "summary": "Normalise a value to 0..1. Element 'Normalize', help title 'NORM_X'.",
       "evidence": "corpus 1 use; index id norm-x--kop"
     },
     {
       "xml": "Trunc",
       "topic": "TRUNC",
-      "also": ["Trunc"],
+      "also": [
+        "Trunc"
+      ],
       "summary": "Truncate toward zero.",
       "evidence": "corpus 2 uses with SrcType/DestType; index id trunc--kop"
     },
     {
       "xml": "Round",
       "topic": "ROUND",
-      "also": ["Round"],
+      "also": [
+        "Round"
+      ],
       "summary": "Round to nearest.",
-      "evidence": "corpus 0 uses (no ROUND element observed); index id round--kop exists. Element spelling follows the measured typed math boxes.",
-      "unconfirmed": true
+      "evidence": "corpus 0 uses; measured in LGF_Demo/FB_DSH_BasicInstructions_Gap (2026-12-06): <Part Name=\"Round\" UId=\"…\" DisabledENO=\"true\"> with SrcType/DestType TemplateValues, no Version attribute"
     },
     {
       "xml": "Sel",
       "topic": "SEL",
-      "also": ["Sel"],
+      "also": [
+        "Sel"
+      ],
       "summary": "Binary select.",
-      "evidence": "corpus 0 uses; index id sel--kop exists.",
-      "unconfirmed": true
+      "evidence": "corpus 0 uses; measured in LGF_Demo/FB_DSH_BasicInstructions_Gap (2026-12-06): <Part Name=\"SEL\" Version=\"1.4\"> — the 1.4 is required, 1.0 is rejected"
     },
     {
       "xml": "Mux",
       "topic": "MUX",
-      "also": ["Mux"],
+      "also": [
+        "Mux"
+      ],
       "summary": "Multiplex by index K.",
-      "evidence": "corpus 0 uses; index id mux--kop, parameters K / IN0..INn / ELSE / OUT.",
-      "unconfirmed": true
+      "evidence": "corpus 0 uses; measured in LGF_Demo/FB_DSH_BasicInstructions_Gap (2026-12-06): <Part Name=\"Mux\" UId=\"…\"> with Card/SrcType TemplateValues, no Version attribute"
     },
     {
       "xml": "TON",
       "topic": "TON",
-      "also": ["Ton"],
+      "also": [
+        "Ton"
+      ],
       "summary": "On-delay timer. Needs an <Instance> child; Version is per-instruction (1.4 measured).",
       "evidence": "corpus 210 uses as <Part Name=\"TON\" Version=\"1.4\">; index id ton--kop"
     },
     {
       "xml": "TOF",
       "topic": "TOF",
-      "also": ["Tof"],
+      "also": [
+        "Tof"
+      ],
       "summary": "Off-delay timer; same <Instance> shape as TON.",
       "evidence": "corpus 45 uses, Version 1.4; index id tof--kop"
     },
     {
       "xml": "TP",
       "topic": "TP",
-      "also": ["Tp"],
+      "also": [
+        "Tp"
+      ],
       "summary": "Pulse timer.",
       "evidence": "corpus 2 uses; index id tp--kop"
     },
     {
       "xml": "TONR",
       "topic": "TONR",
-      "also": ["Tonr"],
+      "also": [
+        "Tonr"
+      ],
       "summary": "Retentive on-delay / time accumulator.",
       "evidence": "corpus 49 uses; index id tonr--kop"
     },
     {
       "xml": "CTU",
       "topic": "CTU",
-      "also": ["Ctu"],
+      "also": [
+        "Ctu"
+      ],
       "summary": "Count up; needs an <Instance>.",
       "evidence": "corpus 10 uses; index id ctu--kop"
     },
     {
       "xml": "CTD",
       "topic": "CTD",
-      "also": ["Ctd"],
+      "also": [
+        "Ctd"
+      ],
       "summary": "Count down.",
-      "evidence": "corpus 0 uses; index id ctd--kop exists.",
-      "unconfirmed": true
+      "evidence": "corpus 0 uses; measured in LGF_Demo/FB_DSH_BasicInstructions_Gap (2026-12-06): <Part Name=\"CTD\" Version=\"1.0\"> with an Instance and value_type"
     },
     {
       "xml": "CTUD",
       "topic": "CTUD",
-      "also": ["Ctud"],
+      "also": [
+        "Ctud"
+      ],
       "summary": "Count up/down.",
-      "evidence": "corpus 0 uses; index id ctud--kop exists.",
-      "unconfirmed": true
+      "evidence": "corpus 0 uses; measured in LGF_Demo/FB_DSH_BasicInstructions_Gap (2026-12-06): <Part Name=\"CTUD\" Version=\"1.0\"> with an Instance and value_type"
     },
     {
       "xml": "Sr",
       "topic": "SR",
-      "also": ["Sr", "SR"],
+      "also": [
+        "Sr",
+        "SR"
+      ],
       "summary": "Set-dominant flip-flop. Element 'Sr', help title 'SR'.",
       "evidence": "corpus 17 uses as <Part Name=\"Sr\">; index id sr--kop"
     },
     {
       "xml": "Rs",
       "topic": "RS",
-      "also": ["Rs", "RS"],
+      "also": [
+        "Rs",
+        "RS"
+      ],
       "summary": "Reset-dominant flip-flop. Element 'Rs', help title 'RS'.",
       "evidence": "corpus 1 use as <Part Name=\"Rs\">; index id rs--kop"
     },
     {
       "xml": "R_TRIG",
       "topic": "R_TRIG",
-      "also": ["R_Trig", "RTrig"],
+      "also": [
+        "R_Trig",
+        "RTrig"
+      ],
       "summary": "RLO positive edge detector box.",
       "evidence": "corpus 1 use; index id r-trig--kop"
     },
     {
       "xml": "P_TRIG",
       "topic": "P_TRIG",
-      "also": ["P_Trig", "PTrig"],
+      "also": [
+        "P_Trig",
+        "PTrig"
+      ],
       "summary": "RLO positive edge (legacy spelling alongside R_TRIG).",
       "evidence": "corpus 0 uses; index id p-trig--kop exists.",
       "unconfirmed": true
@@ -376,7 +492,10 @@
     {
       "xml": "N_TRIG",
       "topic": "N_TRIG",
-      "also": ["N_Trig", "NTrig"],
+      "also": [
+        "N_Trig",
+        "NTrig"
+      ],
       "summary": "RLO negative edge.",
       "evidence": "corpus 0 uses; index id n-trig--kop exists.",
       "unconfirmed": true
@@ -384,7 +503,10 @@
     {
       "xml": "F_TRIG",
       "topic": "F_TRIG",
-      "also": ["F_Trig", "FTrig"],
+      "also": [
+        "F_Trig",
+        "FTrig"
+      ],
       "summary": "RLO falling edge detector box.",
       "evidence": "corpus 0 uses; index id f-trig--kop exists.",
       "unconfirmed": true
@@ -392,105 +514,135 @@
     {
       "xml": "PBox",
       "topic": "--(P)--",
-      "also": ["PBox"],
+      "also": [
+        "PBox"
+      ],
       "summary": "Set operand on a positive signal edge (coil form). Distinct from P_TRIG, which detects an RLO edge.",
       "evidence": "corpus 41 uses; index id coil-edge-positive"
     },
     {
       "xml": "NBox",
       "topic": "--(N)--",
-      "also": ["NBox"],
+      "also": [
+        "NBox"
+      ],
       "summary": "Set operand on a negative signal edge (coil form).",
       "evidence": "corpus 1 use; index id coil-edge-negative"
     },
     {
       "xml": "S_CONV",
       "topic": "S_CONV",
-      "also": ["S_Conv"],
+      "also": [
+        "S_Conv"
+      ],
       "summary": "String conversion box.",
       "evidence": "corpus 4 uses, Version 1.1; index id s-conv--extinstr"
     },
     {
       "xml": "T_CONV",
       "topic": "T_CONV",
-      "also": ["T_Conv"],
+      "also": [
+        "T_Conv"
+      ],
       "summary": "Time conversion box.",
       "evidence": "corpus 10 uses; index id t-conv--extinstr"
     },
     {
       "xml": "T_ADD",
       "topic": "T_ADD",
-      "also": ["T_Add"],
+      "also": [
+        "T_Add"
+      ],
       "summary": "Add times.",
       "evidence": "corpus 3 uses; index id t-add--extinstr"
     },
     {
       "xml": "T_SUB",
       "topic": "T_SUB",
-      "also": ["T_Sub"],
+      "also": [
+        "T_Sub"
+      ],
       "summary": "Subtract times.",
       "evidence": "corpus 3 uses; index id t-sub--extinstr"
     },
     {
       "xml": "T_DIFF",
       "topic": "T_DIFF",
-      "also": ["T_Diff"],
+      "also": [
+        "T_Diff"
+      ],
       "summary": "Time difference.",
       "evidence": "corpus 1 use, Version 2.1; index id t-diff--extinstr"
     },
     {
       "xml": "T_COMP",
       "topic": "T_COMP",
-      "also": ["T_Comp"],
+      "also": [
+        "T_Comp"
+      ],
       "summary": "Time comparison; the operator rides in <TemplateValue Name=\"relation\"> (EQ/NE/...).",
       "evidence": "corpus 1 use with relation=EQ; index id t-comp--extinstr"
     },
     {
       "xml": "S_COMP",
       "topic": "S_COMP",
-      "also": ["S_Comp"],
+      "also": [
+        "S_Comp"
+      ],
       "summary": "String comparison; the operator rides in <TemplateValue Name=\"relation\"> (EQ/NE/...).",
       "evidence": "corpus 2 uses with relation=NE; index id s-comp--extinstr"
     },
     {
       "xml": "RD_SYS_T",
       "topic": "RD_SYS_T",
-      "also": ["Rd_Sys_T"],
+      "also": [
+        "Rd_Sys_T"
+      ],
       "summary": "Read system time.",
       "evidence": "corpus 1 use; index id rd-sys-t--extinstr"
     },
     {
       "xml": "WR_SYS_T",
       "topic": "WR_SYS_T",
-      "also": ["Wr_Sys_T"],
+      "also": [
+        "Wr_Sys_T"
+      ],
       "summary": "Set system time.",
       "evidence": "corpus 1 use; index id wr-sys-t--extinstr"
     },
     {
       "xml": "RD_LOC_T",
       "topic": "RD_LOC_T",
-      "also": ["Rd_Loc_T"],
+      "also": [
+        "Rd_Loc_T"
+      ],
       "summary": "Read local time.",
       "evidence": "corpus 2 uses; index id rd-loc-t"
     },
     {
       "xml": "RDREC",
       "topic": "RDREC",
-      "also": ["RdRec"],
+      "also": [
+        "RdRec"
+      ],
       "summary": "Read a data record; needs an <Instance>.",
       "evidence": "corpus 1 use; index id rdrec--extinstr"
     },
     {
       "xml": "Runtime",
       "topic": "RUNTIME",
-      "also": ["Runtime"],
+      "also": [
+        "Runtime"
+      ],
       "summary": "Measure program runtime. NOT the RTM runtime-meter instruction, which is a different element.",
       "evidence": "corpus 18 uses as <Part Name=\"Runtime\">; index id runtime--kop"
     },
     {
       "xml": "Program_Alarm",
       "topic": "Program_Alarm",
-      "also": ["ProgramAlarm"],
+      "also": [
+        "ProgramAlarm"
+      ],
       "summary": "Program alarm with associated values.",
       "evidence": "corpus 284 uses; index id program-alarm"
     }
