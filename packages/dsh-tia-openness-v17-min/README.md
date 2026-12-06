@@ -11,7 +11,7 @@
 >
 > 插件由**五个 Loader 行**组成：宿主行（`.`,`src/index.ts`）持有控制器子进程、`engineeringAccess`
 > 与 `projectTextAccess` 服务与知识库；工具行（`./tools`,`src/tools-entry.ts`）是 PLC 侧工具，
-> HMI 行（`./hmi`,`src/hmi-entry.ts`）是 6 个 HMI 工具，Web 行（`./web`,`src/web-entry.ts`）是 5 个 AWP
+> HMI 行（`./hmi`,`src/hmi-entry.ts`）是 8 个 HMI 工具，Web 行（`./web`,`src/web-entry.ts`）是 5 个 AWP
 > 页面工具（**唯一不依赖控制器的一行**），命令行（`./commands`）是 7 个 `/tia-…` 斜线指令。
 > 前述三条工具行**由 agent preset 决定要不要声明** —— 主 agent（leader）声明它们、子 agent（expert）
 > 都不声明，于是子 agent 看不到任何 TIA 工具。见 [§4.0](#40-五个-loader-行宿主行tools-hmiweb-与-commands)。
@@ -200,19 +200,19 @@ plugin_manager(action: "install_bundle", target: "C:\\Users\\Ansel\\dsh-automati
 
 DSH 按**声明作用域**决定工具对谁可见：一行里注册的工具属于该行的作用域。插件原来把全部工具
 和控制器放在同一行，于是它们落在**宿主（全局）平面**上 —— 任何 agent（包括被派生的子 agent）
-都继承。发行版要区分 `leader`（主 agent，保留 39 个工具）与 `expert`（子 agent，不应看到任何
+都继承。发行版要区分 `leader`（主 agent，保留 42 个工具）与 `expert`（子 agent，不应看到任何
 TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三个面，再拆一行：
 
 | 行 | 子路径导出 | `name` | `inject` | 内容 |
 |---|---|---|---|---|
 | 宿主行 | `.`（`lib/index.js`） | `tia-openness-v17` | `[]` | `ControllerProcess` + `ctx.effect` 的所有权、`engineeringAccess` 服务（只读公开缝）、`projectTextAccess` 服务（项目文本/语言/归档/保存的写缝）、`tiaOpennessRuntime`（本包另两行的内部缝）、bundled skill provider |
-| 工具行 | `./tools`（`lib/tools-entry.js`） | `tia-openness-v17-tools` | `['tools', 'tiaOpennessRuntime']` | 39 个模型可见工具（`src/tools.ts`） |
-| HMI 行 | `./hmi`（`lib/hmi-entry.js`） | `tia-openness-v17-hmi` | `['tools', 'tiaOpennessRuntime']` | 6 个经典 HMI 工具（`src/hmi/tools.ts`），见 [§4.8](#48-hmi-能力hmi-行) |
+| 工具行 | `./tools`（`lib/tools-entry.js`） | `tia-openness-v17-tools` | `['tools', 'tiaOpennessRuntime']` | 42 个模型可见工具（`src/tools.ts`） |
+| HMI 行 | `./hmi`（`lib/hmi-entry.js`） | `tia-openness-v17-hmi` | `['tools', 'tiaOpennessRuntime']` | 8 个经典 HMI 工具（`src/hmi/tools.ts`），见 [§4.8](#48-hmi-能力hmi-行) |
 | Web 行 | `./web`（`lib/web-entry.js`） | `tia-openness-v17-web` | **`['tools']`** | 5 个 AWP 用户页面工具（`src/web/tools.ts`）：页面校验、标签可读性预检、页面生成（含**左侧导航模板**）、**Web 配置判读**、**真机在线验收**。**唯一不依赖控制器的工具行** —— 前四个是纯文本判定，没有 TIA Portal 也能用；第五个直连 CPU 的 web 服务器，也绕开控制器，见 [§4.9](#49-awp-用户页面web-行) |
 | 命令行 | `./commands`（`lib/commands-entry.js`） | `tia-openness-v17-commands` | `['commands', 'tiaOpennessRuntime']` | 7 个 `/tia-…` 斜线指令（`src/commands.ts`，复用工具的操作与渲染） |
 
-- **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明 `/tools` 与 `/hmi` → 保留 39 + 6 个工具；
-  `expert` 都不声明 → 一个 TIA 工具都没有。宿主行对所有 agent 都加载，因为控制器与会话是
+- **只有该看到 TIA 的 preset 才声明工具行**：`leader` 声明 `/tools`、`/hmi` 与 `/web` → 保留
+  42 + 8 + 5 个工具；`expert` 都不声明 → 一个 TIA 工具都没有。宿主行对所有 agent 都加载，因为控制器与会话是
   composition 级资源。
 - **HMI 单独一行而不是塞进 `/tools`**：HMI 是"整屏 XML 读写 + 编译"的高危写面，与在线/硬件同口径
   （D31 第 2 条）；拆成独立行后"PLC only 的会话看不到任何 HMI 工具"是**声明层面**成立的，
@@ -238,7 +238,7 @@ TIA 工具），所以注册被拆成两行；**人**用的斜线指令是第三
 
 ## 4. 工具
 
-工具行（`./tools`）注册的 PLC 侧工具、HMI 行（`./hmi`）的 6 个 HMI 工具、Web 行（`./web`）的 5 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
+工具行（`./tools`）注册的 PLC 侧工具、HMI 行（`./hmi`）的 8 个 HMI 工具、Web 行（`./web`）的 5 个 AWP 页面工具，统一返回同一个信封（`ok` / `summary` / `data` / `changes` / `diagnostics` / `error`）。
 每个工具对应控制器的一个白名单操作，参数与返回结构见
 [`docs/EXTENDED-SURFACE.md`](docs/EXTENDED-SURFACE.md)。
 
@@ -471,7 +471,7 @@ commit `b5c7041`）**逐字**打进包里，并注册成模型可见的**一个*
 - **失败语义与 §8 一致**：操作级失败（TIA 拒绝、块不存在）返回 `ok:false` + 结构化 `error`；
   传输级失败（找不到 exe、超时、协议不匹配）**抛出**。
 - **不新增模型工具**：新增的 `readPlcChecksum` / `syncScan` 落在两个**服务专用**操作上
-  （`PlcChecksum` / `SyncScan`），模型面工具数不因此增加（当前 39 个）；操作数为 40（v0.1 5 个 + v0.2 20 个 + F/版本取证 2 个 + 在线/下载/接管 6 个 + 硬件 5 个 + 块编辑器 1 个 + 项目库 1 个）。
+  （`PlcChecksum` / `SyncScan`），模型面工具数不因此增加（当前 42 个）；操作数为 48（v0.1 5 个 + v0.2 20 个 + F/版本取证 2 个 + 在线/下载/接管 6 个 + 硬件 5 个 + 块编辑器 1 个 + 项目库 1 个 + HMI 8 个）。
   这两个操作刻意不注册成工具：逐块比对指纹是版本管理工作流的一步，不应由模型手工编排。
 - **它是可选的**：消费方按名取（`ctx.get('engineeringAccess')`），取不到就降级 ——
   读上一次的指纹工件并**明确报过期**，而不是装作数据是新的。
@@ -985,7 +985,7 @@ npm run test:controller  # 只跑 C# 控制器自检
 
 | 文件 | 覆盖 |
 |---|---|
-| `01-load.test.mjs` | **加载与拆分契约**：两行的模块级 `name`/`inject`/`apply`（宿主行 `inject: []`，工具行 `['tools', 'tiaOpennessRuntime']`）；工具行按注册顺序注册相同的 39 个工具、宿主行一个工具都不注册、缺少宿主行时工具行报错；参数与输出 schema 用**真实** `@deepseek-ai/dsh-tools` 编译器编译；校验器拒绝缺参/错类型/越界枚举；工具描述包含 dry-run 策略与错误码；工具返回值通过 output schema 校验；控制器缺失时宿主行仍能加载并给出结构化原因 |
+| `01-load.test.mjs` | **加载与拆分契约**：两行的模块级 `name`/`inject`/`apply`（宿主行 `inject: []`，工具行 `['tools', 'tiaOpennessRuntime']`）；工具行按注册顺序注册相同的 42 个工具、宿主行一个工具都不注册、缺少宿主行时工具行报错；参数与输出 schema 用**真实** `@deepseek-ai/dsh-tools` 编译器编译；校验器拒绝缺参/错类型/越界枚举；工具描述包含 dry-run 策略与错误码；工具返回值通过 output schema 校验；控制器缺失时宿主行仍能加载并给出结构化原因 |
 | `02-lifecycle.test.mjs` | **生命周期测试**：用真实 exe 启动控制器，断言操作系统可见该进程；`ctx.effect` 的 disposer 卸载后断言**进程已消失**；卸载幂等；配置了不存在的路径时调用失败为 `controller_not_found`。注意：触发卸载的是测试里忠实模拟 `ctx.effect` 语义的 disposer，不是真实 DSH loader 的 HMR 路径（该环待人工验证） |
 | `03-controller-protocol.test.mjs` | **协议测试**：握手、白名单拒绝、参数校验、`project_not_open`、ASCII 转义、进度帧、请求串行化、队列上限；用 stub 控制器覆盖**卡死超时→终止→重启**、请求中途退出、协议版本不匹配、stdout 噪声（这一组还捕获并回归了一个真实的 bug：被替换的旧子进程的迟到 `exit` 事件会清掉新子进程引用，导致进程泄漏） |
 | `04-tools.test.mjs` | **工具语义**：每个工具发送的参数与默认值、dry-run 只留给预览带信息量的工具（含 `project_library` 的写子面，决策 D22）、只发送白名单操作、`controller_status` 不触碰控制器、渲染文本包含错误码/提示/诊断 |
@@ -993,7 +993,7 @@ npm run test:controller  # 只跑 C# 控制器自检
 | `06-skills.test.mjs` | **知识库（替身注册表）**：宿主行 `ctx.inject(['skills'], …)` 注册；没有 skills 服务的 profile 仍加载控制器与全部工具；目录只多一条且 description ≤ 500；`get()` 正文无 frontmatter、引用的每个上游文件都存在、正文 < 8192；vendored 树与 `UPSTREAM.json` 一致；每个工具描述都指向该 skill |
 | `07-skills-registry.test.mjs` | **知识库（真实注册表）**：把 `@deepseek-ai/dsh-skill` 的真实 `SkillRegistry` 挂到裸 cordis context 上（**不需要**工具注册表，因为宿主行已不含工具），验证 candidate 被真实校验接受、重名注册被拒、`get()` 能加载、`renderSkillContent` 带上 base directory、卸载宿主行后目录项消失 |
 | `08-access-service.test.mjs` | **服务缝**：`engineeringAccess` 每个方法发送与对应工具相同的操作与参数、族信封摊平、截断如实上报、`closeProject` 必须显式给 `dryRun`、操作级失败回数据而传输级失败抛出；宿主行发布内部 `tiaOpennessRuntime` 缝（恰好三个成员）且卸载后消失 |
-| `09-two-rows.test.mjs` | **两行接线的真实服务图**：把两行当**兄弟插件**挂在裸 cordis `Context` 上（只有记录用的 `tools` 服务），断言工具行的 `inject` 由宿主行满足、跨行读到 `tiaOpennessRuntime` 并注册同名同序的 39 个工具；宿主行自己一个工具都不注册，卸载后缝消失 |
+| `09-two-rows.test.mjs` | **两行接线的真实服务图**：把两行当**兄弟插件**挂在裸 cordis `Context` 上（只有记录用的 `tools` 服务），断言工具行的 `inject` 由宿主行满足、跨行读到 `tiaOpennessRuntime` 并注册同名同序的 42 个工具；宿主行自己一个工具都不注册，卸载后缝消失 |
 | `35-instruction-index.test.mjs` | **指令索引**：已提交的 `instructions/` 非空、每条字段齐全、id 唯一且是 slug、全部标 V17；`pages/` 与 `index.json` 1:1；**任何页面都不得携带西门子散文**（D40）；TON 的 IN/PT/Q/ET 与 S7-1200/S7-1500 分列被正确展开（`PT` 在 1500 下接受 `LTIME`）；LEN / CONCAT / `CMP >=` 存在且有参数表；符号命名的主题（触点、线圈）拿到可读 id 而不是哈希；`verify()` 在干净树上返回空、给某个页面塞进 `description` 后报错 |
 
 C# 控制器自检（无需 TIA Portal，20 项）：
@@ -1114,14 +1114,14 @@ pnpm run link:runtime -- --force   # 无视缓存，按当前宿主版本重抽
 ```
 src/
   index.ts             宿主行入口：name / inject[] / Config / apply，ctx.effect 拥有子进程
-  tools-entry.ts       工具行入口（exports["./tools"]）：读 tiaOpennessRuntime，注册 39 个工具
+  tools-entry.ts       工具行入口（exports["./tools"]）：读 tiaOpennessRuntime，注册 42 个工具
   commands-entry.ts    命令行入口（exports["./commands"]）：读 tiaOpennessRuntime，注册 7 个 /tia-… 斜线指令
   runtime-service.ts   宿主行与另两行之间的内部缝 tiaOpennessRuntime（恰好 request/status/verbose）
   config.ts            Schemastery 配置 schema + 归一化（所有字段有默认值）
   controller.ts        C# 控制器的生命周期、NDJSON 帧、串行化、超时与终止
   protocol.ts          线路类型 + 容错帧解析 + 统一结果信封
   skills.ts            知识库：把 skills/ 注册成一个 bundled skill（ctx.inject(['skills'], …)）
-  tools.ts             39 个 defineTool 定义（模型可见描述）与渲染；工具行/命令行共用的唯一实现
+  tools.ts             42 个 defineTool 定义（模型可见描述）与渲染；工具行/命令行共用的唯一实现
   commands.ts          7 个斜线指令：单行语法解析、首行摘要、工作区工程定位
   errors.ts            ToolFailure（传输层错误）
   dsh-runtime.d.ts     本插件用到的 DSH 运行时类型（离线可构建）
