@@ -140,15 +140,26 @@ network_comments({ "action": "remove", "file": "…/FB_Motor.xml", "network": 3,
 - `dry_run` **默认 true**；
 - 只操作**已导出的 XML 文件**，不改 TIA 里的工程。清完要**重新导入**才真正生效。
 
-## 7. 已知风险：知识图谱会把批注当"业务意图"
+## 7. 知识图谱不会读这些批注（实测更正）
 
-`@automation-suite/engineering-graph` 解析网络注释时把它当作业务意图来源（`ProgramBlockLogicYamlWriter`
-与 `ProgramSemanticReference` 都取 `MultilingualText`）。带 `[dsh ` 前缀的批注混进去，会让"这段在工艺上
-做什么"这个信号变弱。
+早期版本这一节写着"`@automation-suite/engineering-graph` 把网络注释当业务意图读，`[dsh ` 会污染该信号"。
+**这句是错的**，2026-12-06 逐行复核后已更正。
 
-**当前处理**：仅在此记录。跨包改动（让图谱跳过或标记 `[dsh ` 行）不在本 issue 范围，另开 issue 处理。
+图谱取的是网络的 `CompositionName="Title"`，**从不读网络的 `CompositionName="Comment"`**：
 
-在图表谱侧改好之前，写批注时**不要**把工艺意图只写进批注——真正的业务说明仍应写进网络标题或块注释。
+- `engine/Parsing/ProgramBlockLogicYamlWriter.cs:119`、`:183` 与
+  `engine/Parsing/ProgramSemanticReference.cs:244` 都调用
+  `GetPreferredMultilingualText(owner, "Title")`；
+- 网络节点的 `title` 属性即该值（`engine/Graph/SemanticPlcGraph.cs:300`）；
+- 全 `engine/**/*.cs` 里对 `"Comment"` 的引用只有两处，都与网络无关：
+  `engine/Parsing/TagTable.cs:172` 只用于 `SW.Tags.PlcTag`（**PLC 标签**的注释），
+  `engine/Parsing/SclRegionSegmenter.cs:122` 是 SCL 源码里 `/* */` 的元素名。
+
+完整论证与回归提示见
+[`../../dsh-engineering-graph/docs/decisions.md`](../../dsh-engineering-graph/docs/decisions.md) **LAD-09**。
+
+**结论**：批注可以放心写工艺意图，不会污染图谱信号。原先"不要把工艺意图只写进批注"的限制**取消**——
+不过"写为什么而不是改动复述"这条格式约定仍然有效（见 §2）。
 
 ## 8. 完整示例
 

@@ -168,3 +168,27 @@
 
 **发现并修掉的缺口：阶梯文本是 ingest 时算好存进属性表的**，所以升级引擎后旧库会继续提供没有 Boxes 段的旧文本。第一轮真机验收里模型据此写下"该网络没有盒子"——结论错，是数据旧。现在每条阶梯文本旁存 `ladderViewVersion`（当前 `2`）；读取时若该网络有 ladderText 却没有标记，`knowledge_network` 明确输出
 `Rung notation: STALE — … Re-run knowledge_ingest …`，把"重新建库"和"重新读"分开。HF48e 重建后：3667 条带版本标记、3979 个网络里 **2103 个**含 Boxes 段。
+
+## LAD-09 · 网络 `Comment` 不进图谱，`[dsh …]` 批注不会污染业务意图 ✅
+
+- **日期**：2026-12-06
+- **背景**：0.2.8 引入网络段批注（`[dsh YYYY-MM-DD HH:mm · 为什么]`，见
+  `@automation-suite/tia-openness-v17-min/docs/NETWORK-COMMENT-CONVENTION.md`）。接口插件的文档当时写着
+  "engineering-graph 把网络注释当业务意图读，批注会污染该信号"，并据此建议"不要把工艺意图只写进批注"。
+  **这条提醒基于一个未核实的假设。**
+- **决定**：不改图谱代码，因为没有需要修的东西。图谱**从不读取网络的 `CompositionName="Comment"`**。
+- **证据**（2026-12-06 逐一复核；范围为 `engine/**/*.cs`，不含 `engine/fixtures/` 测试数据）：
+  - 网络标题只从 `Title` 取：`Parsing/ProgramBlockLogicYamlWriter.cs:119`（SCL 分段）、
+    `:183`（`ParseNetwork`）、`Parsing/ProgramSemanticReference.cs:244`；三处都调用
+    `GetPreferredMultilingualText(owner, "Title")`。
+  - 网络节点的 `title` 属性就是那个值：`Graph/SemanticPlcGraph.cs:300`。
+  - 全 `engine/**/*.cs` 里对 `"Comment"` 的引用只有两处，都与网络无关：
+    `Parsing/TagTable.cs:172` 在 `GetPreferredComment(XElement tag)` 里，只被
+    `:135` 的 `SW.Tags.PlcTag` 循环调用（**PLC 标签**的注释）；
+    `Parsing/SclRegionSegmenter.cs:122` 是 SCL 源码里 `/* */` 的 `<Comment>` 元素名，属语言层。
+  - SCL 正文取自 `<NetworkSource>`（`ProgramBlockLogicYamlWriter.cs:438` `GetCompactSclSource`），
+    不是 `Comment`。
+- **附带结论**：`commentedLogic` / `logicCommented`（`SemanticPlcGraph.cs:343-346`）承载的是
+  **整段被注释掉的源码**，同样来自 `NetworkSource`。它也不受批注影响。
+- **影响**：批注可以放心写工艺意图；`NETWORK-COMMENT-CONVENTION.md` §7 的原风险提示已按本条更正。
+- **回归**：若将来有人给网络 `Comment` 加读取路径，本条即失效——改代码时请同步改这里。
