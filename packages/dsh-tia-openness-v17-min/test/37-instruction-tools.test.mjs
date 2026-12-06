@@ -375,3 +375,38 @@ test('an unknown instruction fails with a name that explains both namespaces', a
   assert.equal(value.error.code, 'instruction_not_found')
   assert.match(value.error.message, /XML element name/)
 });
+
+test('a described need reaches the instruction, not a legacy namesake', async () => {
+  // Real requests arrive as descriptions, not element names. "on-delay timer"
+  // used to answer with the retired SD/SS coils; TON never appeared.
+  const { value } = await invoke('instruction_search', { query: 'on-delay timer', language: 'LAD', limit: 3 })
+  const hits = value.data.hits
+  assert.equal(hits[0].name, '---( TON )---', 'the live instruction comes first')
+  assert.ok(
+    hits.slice(1).every((hit) => hit.legacy === true),
+    'anything left behind an IEC timer is marked retired',
+  )
+});
+
+test('a multi-word need ranks by how much of it the summary accounts for', async () => {
+  // "compare equal": CMP == summarises as "Equal" (no extra words), CMP <= as
+  // "Less or equal" (one word the query never asked for). Alphabetical order
+  // used to put "<=" first, which answers a question nobody asked.
+  const { value } = await invoke('instruction_search', { query: 'compare equal', language: 'LAD', limit: 3 })
+  assert.equal(value.data.hits[0].name, 'CMP ==')
+  assert.equal(value.data.hits[0].summary, 'Equal')
+});
+
+test('an older index without tocPath still searches, and claims nothing retired', async () => {
+  // tocPath is optional: an index built before the field existed must not throw,
+  // and must not mark anything as retired without the breadcrumbs to prove it.
+  const corpus = instructions.loadCorpus()
+  const stripped = {
+    ...corpus,
+    index: corpus.index.map(({ tocPath: _ignored, ...rest }) => rest),
+  }
+  const hits = instructions.searchInstructions(stripped, { query: 'on-delay timer', language: 'LAD', limit: 10 })
+  assert.ok(hits.length > 0, 'the search still answers')
+  assert.ok(hits.every((hit) => hit.legacy === false), 'no breadcrumbs, no retirement claim')
+  assert.ok(hits.some((hit) => hit.name === '---( TON )---'), 'TON is still among the answers')
+});

@@ -1417,7 +1417,8 @@ function instructionSearchOutcome(args) {
         const lines = [`${hits.length} instruction(s) for "${args.query}":`];
         for (const hit of hits) {
             const xml = hit.xmlNames.length === 0 ? '' : `  XML: ${hit.xmlNames.join(' / ')}`;
-            lines.push(`  ${hit.name} — ${hit.summary}` + (xml.length > 0 ? xml : '') + `  [${hit.languages.join('/')} · ${hit.cpus.join(', ')} · ${hit.parameterCount} parameter(s)]`);
+            const retired = hit.legacy ? '  RETIRED — the help files this under a legacy section; prefer the live instruction' : '';
+            lines.push(`  ${hit.name} — ${hit.summary}` + (xml.length > 0 ? xml : '') + `  [${hit.languages.join('/')} · ${hit.cpus.join(', ')} · ${hit.parameterCount} parameter(s)]` + retired);
         }
         lines.push('Open one with instruction_doc to get its parameter table and XML usage.');
         return {

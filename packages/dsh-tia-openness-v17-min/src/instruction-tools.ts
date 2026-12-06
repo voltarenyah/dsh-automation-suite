@@ -75,6 +75,11 @@ export interface InstructionEntry {
   cpus: string[]
   /** Help package it came from. */
   zip: string
+  /**
+   * Table-of-contents breadcrumbs. Optional because an older index may predate
+   * the field; the legacy check simply reports nothing then.
+   */
+  tocPath?: string[]
   /** Parameter rows parsed out of the page, as a count only. */
   parameterCount: number
   /** Always `V17`; the index is built from that help set only. */
@@ -170,6 +175,12 @@ export interface SearchHit {
   matched: 'name' | 'alias' | 'summary'
   /** The XML element name(s) that reach this topic, when the alias table knows any. */
   xmlNames: string[]
+  /**
+   * True when the help files this instruction under a retired-technology section
+   * (`Legacy`, `SIMATIC Timers`). Those pages describe instructions that a new
+   * program should not use, so they rank behind the live ones and say so.
+   */
+  legacy: boolean
 }
 
 /** Everything the two tools need, loaded once per call from disk. */
@@ -348,6 +359,21 @@ export function searchInstructions(corpus: InstructionCorpus, request: SearchReq
     } else if (fold(entry.summary).includes(needle)) {
       rank = 4
       matched = 'summary'
+    } else if (needle.includes(' ') && mentionsEveryWord(entry, needle)) {
+      // A multi-word query describes a need ("compare equal", "on-delay timer")
+      // rather than naming an instruction. Rank by how much of the query the
+      // short summary accounts for: `CMP ==` summarises as "Equal", covering
+      // half of "compare equal", while `CMP <=` ("Less or equal") covers the same
+      // number of tokens but adds one the query never asked for — so a summary
+      // whose excess is smallest wins, and alphabetical order stops deciding it.
+      const summaryWords = fold(entry.summary).split(/[^A-Z0-9]+/).filter((word) => word.length > 0)
+      const asked = needle.split(/\s+/).filter((term) => term.length > 0)
+      const hits = asked.filter((term) =>
+        summaryWords.some((word) => word === term || word.startsWith(term.slice(0, Math.max(3, Math.ceil(term.length * 0.6))))),
+      ).length
+      const excess = Math.max(summaryWords.length - hits, 0)
+      rank = 5 + excess
+      matched = 'summary'
     } else {
       continue
     }
@@ -363,12 +389,60 @@ export function searchInstructions(corpus: InstructionCorpus, request: SearchReq
         parameterCount: pinCount(entry.id),
         matched,
         xmlNames: xmlNamesFor(entry.name, corpus.aliases),
+        legacy: isLegacy(entry),
       },
     })
   }
 
-  ranked.sort((left, right) => left.rank - right.rank || left.hit.name.localeCompare(right.hit.name))
+  // A retired instruction can out-rank a live one only on its own merits: the
+  // `Legacy` sort key sits after `rank`, so an exact name match still wins, but
+  // among summary matches the live instruction comes first. Searching
+  // "on-delay timer" used to answer with `---( SD )---` (legacy) and never reach
+  // `TON`.
+  ranked.sort(
+    (left, right) =>
+      left.rank - right.rank ||
+      Number(left.hit.legacy) - Number(right.hit.legacy) ||
+      left.hit.name.localeCompare(right.hit.name),
+  )
   return ranked.slice(0, limit).map((entry) => entry.hit)
+}
+
+/**
+ * Whether the help places this topic under a retired-technology section.
+ *
+ * The TOC path is the only signal available: the page title for `---( SD )---`
+ * is just "Start on-delay timer", identical in shape to `TON`'s, so the section
+ * it lives in is what tells them apart.
+ */
+/**
+ * Whether every word of a folded query appears somewhere in the entry.
+ *
+ * Two departures from a plain substring test, both needed for real queries:
+ *
+ * - words are compared on a shared stem, because `compare` is not a substring of
+ *   `comparator` even though the help calls that section "Comparator operations";
+ * - a word may hit any part of the entry, because `on-delay` lives in the summary
+ *   and `timer` in the breadcrumbs.
+ */
+function mentionsEveryWord(entry: InstructionEntry, needle: string): boolean {
+  // `fold` upper-cases, so every token comparison below is case-insensitive by
+  // working on the upper-case form rather than assuming lower case.
+  const haystack = fold([entry.name, entry.summary, ...(entry.tocPath ?? [])].join(' '))
+  const words = haystack.split(/[^A-Z0-9]+/).filter((word) => word.length > 0)
+  return needle
+    .split(/\s+/)
+    .every((term) => {
+      if (term.length === 0) return true
+      if (haystack.includes(term)) return true
+      const stem = term.slice(0, Math.max(3, Math.ceil(term.length * 0.6)))
+      return words.some((word) => word.startsWith(stem))
+    })
+}
+
+function isLegacy(entry: InstructionEntry): boolean {
+  const crumbs = entry.tocPath ?? []
+  return crumbs.some((crumb) => /^(Legacy|SIMATIC Timers)\b/i.test(crumb.trim()))
 }
 
 /**
