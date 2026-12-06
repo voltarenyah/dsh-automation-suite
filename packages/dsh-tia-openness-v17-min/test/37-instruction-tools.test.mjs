@@ -227,10 +227,12 @@ test('the example is reported as present but its text is not shipped', async () 
 });
 
 test('a missing enhancement is stated, and the model is told not to invent XML', async () => {
-  // Batch A ships `enhance/` for the common instructions, so the absent case
-  // has to be asked for by name: `LIMIT` has a help page but no document yet.
-  const { value, text } = await invoke('instruction_doc', { name: 'LIMIT', language: 'LAD' })
-  assert.equal(value.data.hasEnhancement, false, 'LIMIT has no enhance document yet')
+  // Batches A and B ship `enhance/` for the instructions the corpus exercises, so
+  // the absent case has to be asked for by name. `MUX` is a deliberate example:
+  // it has a help page but zero occurrences in the corpus, so it is one of the
+  // instructions left for the project the user will build to fill the gaps.
+  const { value, text } = await invoke('instruction_doc', { name: 'MUX', language: 'LAD' })
+  assert.equal(value.data.hasEnhancement, false, 'MUX has no enhance document yet')
   assert.match(text, /none recorded yet/i)
   assert.match(text, /Do NOT invent/, 'the absence is actionable rather than silent')
 });
