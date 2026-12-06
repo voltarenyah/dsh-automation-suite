@@ -1,0 +1,30 @@
+{
+  "id": "navigating-in-the-detailed-comparison",
+  "name": "Navigating in the detailed comparison",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/10866627595.htm",
+    "tocPath": [
+      "Comparing PLC programs",
+      "Comparing blocks",
+      "Performing detailed block comparisons"
+    ]
+  },
+  "tiaVersion": "V17"
+}

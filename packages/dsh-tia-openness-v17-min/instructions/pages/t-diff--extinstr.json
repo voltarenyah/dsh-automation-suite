@@ -1,0 +1,71 @@
+{
+  "id": "t-diff--extinstr",
+  "name": "T_DIFF",
+  "summary": "Time difference",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Minuend",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DTL, DATE, TOD"
+        },
+        "S7-1500": {
+          "dataType": "DTL, DATE, DT, TOD, LTOD, LDT"
+        }
+      },
+      "dataType": "DTL, DATE, TOD"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Subtrahend",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DTL, DATE, TOD"
+        },
+        "S7-1500": {
+          "dataType": "DTL, DATE, DT, TOD, LTOD, LDT"
+        }
+      },
+      "dataType": "DTL, DATE, TOD"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Difference of input parameters",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME, INT"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME, INT"
+        }
+      },
+      "dataType": "TIME, INT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17022018059.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

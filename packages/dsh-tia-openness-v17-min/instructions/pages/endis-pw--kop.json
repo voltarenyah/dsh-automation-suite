@@ -1,0 +1,110 @@
+{
+  "id": "endis-pw--kop",
+  "name": "ENDIS_PW",
+  "summary": "Limit and enable password legitimation",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "When the REQ parameter has the signal state \"0\", the currently set signal state of the passwords is queried.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "F_PWD",
+      "declaration": "Input",
+      "description": "Read/write access including fail-safe F_PWD = \"0\": Do not allow password F_PWD = \"1\": Allow password",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "FULL_PWD",
+      "declaration": "Input",
+      "description": "Read/write access FULL_PWD = \"0\": Do not allow password FULL_PWD = \"1\": Allow password",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R_PWD",
+      "declaration": "Input",
+      "description": "Read access R_PWD = \"0\": Do not allow password R_PWD = \"1\": Allow password",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "HMI_PWD",
+      "declaration": "Input",
+      "description": "HMI access HMI_PWD = \"0\": Do not allow password HMI_PWD = \"1\": Allow password",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "F_PWD_ON",
+      "declaration": "Output",
+      "description": "Read/write access including fail-safe F_PWD_ON = \"0\": Password not allowed F_PWD_ON = \"1\": Password allowed",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "FULL_PWD_ON",
+      "declaration": "Output",
+      "description": "Read/write access status FULL_PWD_ON = \"0\": Password not allowed FULL_PWD_ON = \"1\": Password allowed",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R_PWD_ON",
+      "declaration": "Output",
+      "description": "Read-access status R_PWD_ON = \"0\": Password not allowed R_PWD_ON = \"1\": Password allowed",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "HMI_PWD_ON",
+      "declaration": "Output",
+      "description": "HMI-access status HMI_PWD_ON = \"0\": Password not allowed HMI_PWD_ON = \"1\": Password allowed",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/52385784203.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)",
+      "Runtime control (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

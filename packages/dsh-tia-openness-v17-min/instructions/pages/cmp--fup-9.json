@@ -1,0 +1,39 @@
+{
+  "id": "cmp--fup-9",
+  "name": "CMP >=",
+  "summary": "Greater or equal",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First comparison value",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second value to compare",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10524982539.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

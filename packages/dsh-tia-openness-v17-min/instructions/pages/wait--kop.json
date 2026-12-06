@@ -1,0 +1,46 @@
+{
+  "id": "wait--kop",
+  "name": "WAIT",
+  "summary": "Configure time delay",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "WT",
+      "declaration": "Input",
+      "description": "Time delay in microseconds (μs)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38346440715.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)",
+      "Runtime control (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

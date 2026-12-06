@@ -1,0 +1,75 @@
+{
+  "id": "rd-lgadr--extinstr34-2",
+  "name": "RD_LGADR",
+  "summary": "Determine all logical addresses of a module",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Address area identifier: B#16#00: Bit15 of LADDR specifies whether an input (Bit 15=0) or output address (Bit 15=1) is present. B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "One logical address",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PEADDR",
+      "declaration": "Output",
+      "description": "Array for the PI addresses, array elements  must be of the WORD data type.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PECOUNT",
+      "declaration": "Output",
+      "description": "Number of returned PI addresses",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PAADDR",
+      "declaration": "Output",
+      "description": "Array for the PQ addresses, array elements  must be of the WORD data type.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PACOUNT",
+      "declaration": "Output",
+      "description": "Number of returned PQ addresses",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769590283.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Addressing (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

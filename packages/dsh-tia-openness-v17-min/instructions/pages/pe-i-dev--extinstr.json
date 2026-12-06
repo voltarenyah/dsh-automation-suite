@@ -1,0 +1,104 @@
+{
+  "id": "pe-i-dev--extinstr",
+  "name": "PE_I_DEV",
+  "summary": "Control PROFIenergy commands in the I-Device",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "RESET",
+      "declaration": "Input",
+      "description": "Resets the instruction.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Address of the transfer area, which is supplied in the IO controller with the data for PROFIenergy. The hardware identifier can be found in the system constants.",
+      "dataType": "HW_SUBMODULE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "VALID",
+      "declaration": "Input",
+      "description": "The response data for the PROFIenergy controller is ready and can be sent.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CMD_PARA",
+      "declaration": "Output",
+      "description": "Parameters for: Get mode: PE_mode_ID Get measurement values: List of Measurement_IDs (list of IDs of the tags to be read; either one tag or multiple tags may be read at any given time). Maximum length: 234 bytes Note: With S7-1200 the pointer must not reference 64-bit data types (in other words not the data types LWORD, LINT and ULINT).",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DATA_ERRORRSP",
+      "declaration": "InOut",
+      "description": "Pointer to the data area containing the acknowledgment data for the PROFIenergy controller. This must correspond to the pointer which is also used with the auxiliary blocks. Note: With S7-1200 the pointer must not reference 64-bit data types (in other words not the data types LWORD, LINT and ULINT).",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Output",
+      "description": "Data record number of the PROFIenergy record (set at 0x80A0)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Output",
+      "description": "Service-Request-ID of the PROFIenergy command in accordance with the PROFIenergy profile (see \"CMD and CMD_MODIFIER parameters\"). Further PE commands (Service-Request-IDs) are possible following extensions of the PROFIenergy profile.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD_ MODIFIER",
+      "declaration": "Output",
+      "description": "PROFIenergy sub-command: Only when CMD=3 or CMD=16; see \"CMD and CMD_MODIFIER parameters\". For all other commands: \"0\". Further sub-commands are possible following extensions of the PROFIenergy profile.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "NEW",
+      "declaration": "Output",
+      "description": "New data available from the PROFIenergy controller.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Command completed with error.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error information (see \"STATUS parameter\").",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41034776331.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "iDevice / iSlave (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

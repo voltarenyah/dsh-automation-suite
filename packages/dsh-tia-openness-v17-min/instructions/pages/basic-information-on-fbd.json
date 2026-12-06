@@ -1,0 +1,27 @@
+{
+  "id": "basic-information-on-fbd",
+  "name": "Basic information on FBD",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/13453486603.htm",
+    "tocPath": [
+      "Creating FBD programs"
+    ]
+  },
+  "tiaVersion": "V17"
+}

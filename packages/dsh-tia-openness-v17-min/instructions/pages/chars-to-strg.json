@@ -1,0 +1,54 @@
+{
+  "id": "chars-to-strg",
+  "name": "Chars_TO_Strg",
+  "summary": "Convert Array of CHAR to character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "CHARS",
+      "declaration": "Input",
+      "description": "Source of the copy operation Array of (W)CHAR / BYTE / WORD from which the characters are copied.",
+      "dataType": "VARIANT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "PCHARS",
+      "declaration": "Input",
+      "description": "Position in the Array of (W)CHAR / BYTE / WORD starting at which the characters are copied.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "CNT",
+      "declaration": "Input",
+      "description": "Number of characters to be copied. Use \"0\" to copy all characters.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "STRG",
+      "declaration": "Output",
+      "description": "Destination of the copy operation Character string with the (W)STRING data type. Observe the maximum length of the data types: STRING: 254 characters WSTRING: 254 characters (default) / 16382 characters (maximum) When using WSTRING, note that you must define a length > 254 characters explicitly with square brackets (e.g., WSTRING[16382]).",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/22874669451.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

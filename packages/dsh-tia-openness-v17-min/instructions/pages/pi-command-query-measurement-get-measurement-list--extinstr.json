@@ -1,0 +1,27 @@
+{
+  "id": "pi-command-query-measurement-get-measurement-list--extinstr",
+  "name": "PI Command \"Query_Measurement\" - \"Get_Measurement_list\"",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/42281387659.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "IO controller (S7-1200, S7-1500)",
+      "PROFIenergy commands (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ack-fct-warn",
+  "name": "ACK_FCT_WARN",
+  "summary": "Acknowledge warning message for exceeding the F-cycle time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "ACK_WARN",
+      "declaration": "Input",
+      "description": "Acknowledgment of the warning message on rising edge",
+      "dataType": "BOOL"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/142297473419.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Safety extensions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

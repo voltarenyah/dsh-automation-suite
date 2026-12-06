@@ -1,0 +1,26 @@
+{
+  "id": "implicit-conversion-of-byte",
+  "name": "Implicit conversion of BYTE",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgConvert15enUS.zip",
+    "topicPath": "39395688971/39398334475.htm",
+    "tocPath": [
+      "Data type conversion for S7-1500: (S7-1500)",
+      "Implicit conversions (S7-1500)",
+      "Binary numbers (S7-1500)",
+      "Bit strings (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

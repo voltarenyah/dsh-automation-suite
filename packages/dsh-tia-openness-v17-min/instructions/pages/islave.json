@@ -1,0 +1,24 @@
+{
+  "id": "islave",
+  "name": "iSlave",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/43418573067.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Additional functions (S7-300)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

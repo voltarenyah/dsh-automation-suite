@@ -1,0 +1,89 @@
+{
+  "id": "pack",
+  "name": "PACK",
+  "summary": "Collect/distribute table data",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "TABLE",
+      "declaration": "Input",
+      "description": "Points to the start of the table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "P_DATA1",
+      "declaration": "Input",
+      "description": "Points to the start of the block whose data will be transferred.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "P_DATA2",
+      "declaration": "Input",
+      "description": "Points to the start of the block whose data will be transferred.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "P_DATA3",
+      "declaration": "Input",
+      "description": "Points to the start of the block whose data will be transferred.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "P_DATA4",
+      "declaration": "Input",
+      "description": "Points to the start of the block whose data will be transferred.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "P_DATA5",
+      "declaration": "Input",
+      "description": "Points to the start of the block whose data will be transferred.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "ERR_CODE",
+      "declaration": "Output",
+      "description": "Returns the value W#16#0000 if the operation executes without errors.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "DIR",
+      "declaration": "Static",
+      "description": "Direction of transfer. The following signal states are possible: 0=to, 1=from.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "declaration": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "description": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "dataType": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "memoryArea": "* Pointer in double-word format for area-crossing, indirect register addressing"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769355659.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Table functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

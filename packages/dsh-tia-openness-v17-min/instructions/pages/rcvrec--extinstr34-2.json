@@ -1,0 +1,112 @@
+{
+  "id": "rcvrec--extinstr34-2",
+  "name": "RCVREC",
+  "summary": "Receive data record",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Mode",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "F_ID",
+      "declaration": "Input",
+      "description": "Subslot in the transfer area of the I-device for the data record to be received (only relevant for MODE=2). The high word is always set to zero.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MLEN",
+      "declaration": "Input",
+      "description": "Maximum length of the data record to be received in bytes",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CODE1",
+      "declaration": "Input",
+      "description": "Zero (for MODE=3) and/or Error Code 1 (for MODE=4)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CODE2",
+      "declaration": "Input",
+      "description": "Zero (for MODE=3) and/or Error Code 2 (forMODE=4)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "NEW",
+      "declaration": "Output",
+      "description": "MODE=0: New data record was received MODE=1 or 2: Data record was transferred to RECORD",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Output",
+      "description": "Identical to F_ID",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Output",
+      "description": "Identical to F_ID",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Output",
+      "description": "Number of the data record received",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Output",
+      "description": "Length of the data record received",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "InOut",
+      "description": "Destination area for the data record received. Note: Note that for S7-300 CPUs the parameter RECORD always requires the full specification of the DB parameters (for example, P#DB13.DBX0.0 Byte 100). The omission of an explicit DB number is only permitted for S7-300 CPUs and results in an error message in the user program.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/20956165515.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)",
+      "I-device / I-slave (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

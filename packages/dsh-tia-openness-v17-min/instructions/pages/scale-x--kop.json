@@ -1,0 +1,67 @@
+{
+  "id": "scale-x--kop",
+  "name": "SCALE_X",
+  "summary": "Scale",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MIN",
+      "declaration": "Input",
+      "description": "Low limit of the value range",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "VALUE",
+      "declaration": "Input",
+      "description": "Value to be scaled. If you enter a constant, you must declare it.",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MAX",
+      "declaration": "Input",
+      "description": "High limit of the value range",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of scaling",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152492299.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Conversion operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

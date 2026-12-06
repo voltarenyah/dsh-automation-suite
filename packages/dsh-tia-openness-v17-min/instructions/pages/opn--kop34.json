@@ -1,0 +1,32 @@
+{
+  "id": "opn--kop34",
+  "name": "---(OPN)",
+  "summary": "Open global data block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Data block>",
+      "declaration": "Input",
+      "description": "Data block to be opened.",
+      "dataType": "DB_ANY",
+      "memoryArea": "DB"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270994955.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

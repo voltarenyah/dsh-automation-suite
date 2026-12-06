@@ -1,0 +1,34 @@
+{
+  "id": "snc-rtcb--extinstr34-2",
+  "name": "SNC_RTCB",
+  "summary": "Synchronize slave clocks",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16762186891.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Time-of-day functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "rs--fup34-4",
+  "name": "RS",
+  "summary": "Reset/set flip-flop",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Enable resetting",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "S1",
+      "declaration": "Input",
+      "description": "Enable setting",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "<Operand>",
+      "declaration": "InOut",
+      "description": "Operand that is reset or set",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Signal state of the operand",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19273598987.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

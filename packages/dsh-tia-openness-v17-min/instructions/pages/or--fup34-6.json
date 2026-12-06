@@ -1,0 +1,60 @@
+{
+  "id": "or--fup34-6",
+  "name": "OR",
+  "summary": "OR logic operation",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First value for logic operation",
+      "dataType": "WORD, DWORD",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second value for logic operation",
+      "dataType": "WORD, DWORD",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the instruction",
+      "dataType": "WORD, DWORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20431214603.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Word logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

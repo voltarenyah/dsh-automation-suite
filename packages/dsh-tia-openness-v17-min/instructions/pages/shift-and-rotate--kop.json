@@ -1,0 +1,23 @@
+{
+  "id": "shift-and-rotate--kop",
+  "name": "Shift and rotate",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10867244683.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

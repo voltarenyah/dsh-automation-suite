@@ -1,0 +1,40 @@
+{
+  "id": "sc--kop34-3",
+  "name": "---( SC )",
+  "summary": "Set counter value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Count value>",
+      "declaration": "Input",
+      "description": "Value with which the counter is preset in the BCD format. (C#0 to C#999)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<Counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter that is preset",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270812811.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "SIMATIC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

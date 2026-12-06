@@ -1,0 +1,25 @@
+{
+  "id": "program-example-for-split",
+  "name": "Program example for SPLIT",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/120589348747.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "SPLIT: Splitting a character array into multiple character strings (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

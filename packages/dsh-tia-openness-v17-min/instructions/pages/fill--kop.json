@@ -1,0 +1,67 @@
+{
+  "id": "fill--kop",
+  "name": "FILL",
+  "summary": "Fill block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BVAL",
+      "declaration": "Input",
+      "description": "Specification of the memory area (source area), the content of which is used to fill the destination area at the BLK parameter.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information: If an error occurs during execution of the instruction, an error code is output at the RET_VAL parameter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "BLK",
+      "declaration": "Output 1)",
+      "description": "Specification of the memory area that will be filled with the content of the source area.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "1) The BLK parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "declaration": "1) The BLK parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "description": "1) The BLK parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "dataType": "1) The BLK parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "memoryArea": "1) The BLK parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38331125899.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

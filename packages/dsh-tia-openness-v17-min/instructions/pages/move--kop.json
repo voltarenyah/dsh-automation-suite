@@ -1,0 +1,79 @@
+{
+  "id": "move--kop",
+  "name": "MOVE",
+  "summary": "Move value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Source value",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, CHAR, WCHAR, STRUCT, ARRAY, IEC data types, PLC data type (UDT)"
+        },
+        "S7-1500": {
+          "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, CHAR; WCHAR, STRUCT, ARRAY, TIMER, COUNTER, IEC data type, PLC data type (UDT)"
+        }
+      },
+      "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, CHAR, WCHAR, STRUCT, ARRAY, IEC data types, PLC data type (UDT)"
+    },
+    {
+      "name": "OUT1",
+      "declaration": "Output",
+      "description": "Operands to which in the source value is transferred.",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, CHAR, WCHAR, STRUCT, ARRAY, IEC data types, PLC data type (UDT)"
+        },
+        "S7-1500": {
+          "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, CHAR; WCHAR, STRUCT, ARRAY, TIMER, COUNTER, IEC data type, PLC data type (UDT)"
+        }
+      },
+      "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, CHAR, WCHAR, STRUCT, ARRAY, IEC data types, PLC data type (UDT)"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/11468655883.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

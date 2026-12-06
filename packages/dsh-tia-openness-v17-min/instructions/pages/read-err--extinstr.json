@@ -1,0 +1,61 @@
+{
+  "id": "read-err--extinstr",
+  "name": "READ_ERR",
+  "summary": "Read out event status register",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PRGFLT_QUERY",
+      "declaration": "Input",
+      "description": "Query programming error",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACCFLT_QUERY",
+      "declaration": "Input",
+      "description": "Query access error",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PRGFLT_CLR",
+      "declaration": "Output",
+      "description": "Programming errors that occurred",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ACCFLT_CLR",
+      "declaration": "Output",
+      "description": "Access errors that occurred",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41060060299.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Synchronous errors (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

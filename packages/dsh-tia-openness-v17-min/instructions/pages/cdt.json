@@ -1,0 +1,75 @@
+{
+  "id": "cdt",
+  "name": "CDT",
+  "summary": "Correlated data tables",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN_TBL",
+      "declaration": "Input",
+      "description": "Points to the start of the input table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "OUT_TBL",
+      "declaration": "Input",
+      "description": "Points to the start of the output table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Points to the input table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Input",
+      "description": "Points to the output table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "E_TYPE",
+      "declaration": "Input",
+      "description": "Specifies the data type of the table entries. The following data types are valid: B#16#05 = INT B#16#07 = DINT B#16#08 = REAL",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Returns the value W#16#0000 if the operation executes without errors.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "declaration": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "description": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "dataType": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "memoryArea": "* Pointer in double-word format for area-crossing, indirect register addressing"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769350539.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Table functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -50,7 +50,8 @@
     "templates",
     "!controller/bin/*.inuse-*",
     "!**/*.pdb",
-    "!templates/**/out"
+    "!templates/**/out",
+    "instructions"
   ],
   "dsh": {
     "manifestVersion": 1,
@@ -82,7 +83,9 @@
     "skills:check": "node scripts/knowledge/build-skills.mjs --check",
     "test": "node --test --test-reporter=spec \"test/*.test.mjs\"",
     "test:controller": "controller/bin/TiaOpennessV17Min.Controller.exe --self-test",
-    "check": "npm run build && npm test && npm run matrix:check && npm run skills:check"
+    "check": "npm run build && npm test && npm run matrix:check && npm run skills:check && npm run instructions:check",
+    "instructions:build": "node scripts/knowledge/build-instructions.mjs",
+    "instructions:check": "node scripts/knowledge/build-instructions.mjs --check"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

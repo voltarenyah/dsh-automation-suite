@@ -1,0 +1,54 @@
+{
+  "id": "protect--fup34-2",
+  "name": "PROTECT",
+  "summary": "Change protection level",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Protection level Possible values: W#16#0000: Setting protection level \"1\" W#16#0001: Setting protection level \"2\" with password authentication W#16#000C: Setting protection level \"3\" with password authentication Constants can also be specified in the MODE parameter.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "If an error occurs during processing, information on the error is output.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282472203.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)",
+      "Runtime control (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

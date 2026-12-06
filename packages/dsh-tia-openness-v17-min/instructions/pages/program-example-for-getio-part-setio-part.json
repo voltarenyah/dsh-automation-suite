@@ -1,0 +1,25 @@
+{
+  "id": "program-example-for-getio-part-setio-part",
+  "name": "Program example for GETIO_PART & SETIO_PART",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/86118112651.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

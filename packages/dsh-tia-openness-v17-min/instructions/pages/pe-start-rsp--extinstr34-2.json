@@ -1,0 +1,83 @@
+{
+  "id": "pe-start-rsp--extinstr34-2",
+  "name": "PE_Start_RSP",
+  "summary": "Generate answer to command at start of pause",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300"
+  ],
+  "parameters": [
+    {
+      "name": "PE_I_DEV_NEW",
+      "declaration": "Input",
+      "description": "The parameter must be interconnected with the NEW output parameter of the \" PE_I_DEV \" instruction. The auxiliary block is only processed if the parameter value is set to \"1\".",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Input",
+      "description": "Service-Request-ID of the PROFIenergy command The parameter must be interconnected with the CMD output parameter of the \" PE_I_DEV \" instruction.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PE_MODE_ID",
+      "declaration": "Input",
+      "description": "PE mode that the process assumes",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACTIVATE",
+      "declaration": "InOut",
+      "description": "The instruction copies the input parameters to the DATA_ERROR_RSP data area at a rising edge at input ACTIVATE. The parameter is then reset by the instruction. The parameter must be set within 10 seconds after a rising edge is detected at parameter NEW of the \" PE_I_DEV \" instruction.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "VALID",
+      "declaration": "InOut",
+      "description": "The parameter must be interconnected with the VALID input of the \" PE_I_DEV \" instruction. The auxiliary block sets the parameter as soon as the response data for the PROFIenergy controller is available and ready for transmission.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DATA_ ERRORRSP",
+      "declaration": "InOut",
+      "description": "Pointer on the data area in which the response data is stored. The parameter is identical to the pointer for DATA_ERRORRSP of the \" PE_I_DEV \" instruction. The addressed data area contains the complete PROFIenergy frame. Minimum length: 244 bytes",
+      "dataType": "ANY",
+      "memoryArea": "D"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "\"0\": No error \"1\": Error occurred.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "\"0\": No error \"0x80B1\": Error in ANY setting, e.g. incorrect range",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/44983560971.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "iDevice / iSlave (S7-300)",
+      "Auxiliary blocks of the instruction PE_I_DEV (S7-300)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

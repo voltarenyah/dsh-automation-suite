@@ -1,0 +1,25 @@
+{
+  "id": "description-of-profienergy--extinstr",
+  "name": "Description of PROFIenergy",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/42320027659.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

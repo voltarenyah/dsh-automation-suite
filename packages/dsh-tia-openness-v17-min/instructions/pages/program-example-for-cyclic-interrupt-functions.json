@@ -1,0 +1,26 @@
+{
+  "id": "program-example-for-cyclic-interrupt-functions",
+  "name": "Program example for cyclic interrupt functions",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/82169758475.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Cyclic interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

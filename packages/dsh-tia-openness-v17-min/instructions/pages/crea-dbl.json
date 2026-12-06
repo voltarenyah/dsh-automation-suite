@@ -1,0 +1,117 @@
+{
+  "id": "crea-dbl",
+  "name": "CREA_DBL",
+  "summary": "Create data block in the load memory",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Request to create the DB",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LOW_LIMIT",
+      "declaration": "Input",
+      "description": "Low limit of the range used by \"CREA_DBL\" to assign a number to your DB",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "UP_LIMIT",
+      "declaration": "Input",
+      "description": "Upper limit of the range used by \"CREA_DBL\" to assign a number to your DB",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "The count value specifies the quantity of data bytes you want to reserve for your DB. Here you must specify an even number of bytes.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "DB properties:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 0 = 1:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 1 = 1:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 2 = 1:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 3 to 7:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SRCBLK",
+      "declaration": "Input",
+      "description": "Pointer to the data block whose values will be used to initialize the created DB",
+      "dataType": "ANY",
+      "memoryArea": "D"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DB_NUM",
+      "declaration": "Output",
+      "description": "Number of the created DB",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767477771.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Data block functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

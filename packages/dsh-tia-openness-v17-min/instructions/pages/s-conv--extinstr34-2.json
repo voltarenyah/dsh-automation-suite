@@ -1,0 +1,47 @@
+{
+  "id": "s-conv--extinstr34-2",
+  "name": "S_CONV",
+  "summary": "Convert character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Value to be converted",
+      "dataType": "STRING*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the conversion.",
+      "dataType": "INT, DINT, REAL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "declaration": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "description": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "dataType": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "memoryArea": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type)."
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16635280779.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "String + Char (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,115 @@
+{
+  "tiaVersion": "V17",
+  "helpRoot": "C:\\Program Files\\Siemens\\Automation\\Portal V17\\Help\\en-US",
+  "prose": "omitted",
+  "packages": [
+    {
+      "zip": "ProgKOP2MenUS.zip",
+      "languages": [
+        "LAD"
+      ],
+      "topics": 186,
+      "instructions": 165
+    },
+    {
+      "zip": "ProgFUP2MenUS.zip",
+      "languages": [
+        "FBD"
+      ],
+      "topics": 191,
+      "instructions": 170
+    },
+    {
+      "zip": "ProgExtInstr2MenUS.zip",
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "topics": 254,
+      "instructions": 207
+    },
+    {
+      "zip": "ProgExtInstr34enUS.zip",
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "topics": 249,
+      "instructions": 207
+    },
+    {
+      "zip": "ProgKOP34enUS.zip",
+      "languages": [
+        "LAD"
+      ],
+      "topics": 139,
+      "instructions": 122
+    },
+    {
+      "zip": "ProgFUP34enUS.zip",
+      "languages": [
+        "FBD"
+      ],
+      "topics": 143,
+      "instructions": 126
+    },
+    {
+      "zip": "ProgConvert15enUS.zip",
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "topics": 75,
+      "instructions": 58
+    },
+    {
+      "zip": "ProgPLCCompareenUS.zip",
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "topics": 23,
+      "instructions": 18
+    },
+    {
+      "zip": "ProgRef2MenUS.zip",
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "topics": 34,
+      "instructions": 29
+    },
+    {
+      "zip": "ProgInstrCEMenUS.zip",
+      "languages": [
+        "LAD",
+        "FBD"
+      ],
+      "topics": 29,
+      "instructions": 21
+    },
+    {
+      "zip": "ProgBlockKOPenUS.zip",
+      "languages": [
+        "LAD"
+      ],
+      "topics": 75,
+      "instructions": 59
+    },
+    {
+      "zip": "ProgBlockFUPenUS.zip",
+      "languages": [
+        "FBD"
+      ],
+      "topics": 68,
+      "instructions": 53
+    }
+  ],
+  "totals": {
+    "packages": 12,
+    "topics": 1466,
+    "instructions": 1235,
+    "withParameters": 848
+  }
+}

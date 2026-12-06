@@ -1,0 +1,60 @@
+{
+  "id": "rd-dparm--extinstr",
+  "name": "RD_DPARM",
+  "summary": "Read data record from configured system data",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Address area identifier: B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ) If the module is a mixed module, the area identifier of the lower address must be specified. If the addresses are identical, specify B#16#54.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the assembly or the module (e.g. input module). The number is automatically assigned.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number (permitted values: 0 to 240)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Length of the data record read in bytes if  the read data record fits in the target range  and no error occurred in the transfer. If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Output",
+      "description": "Target range for the data record read.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41050960267.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Module parameter assignment (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ctu--kop34-3",
+  "name": "CTU",
+  "summary": "Count up",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "CU",
+      "declaration": "Input",
+      "description": "Count input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C, P"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value at which the Q output is set.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Counter status",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/22229309451.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "IEC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

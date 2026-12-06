@@ -1,0 +1,24 @@
+{
+  "id": "simatic-counters--kop34",
+  "name": "SIMATIC Counters",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/15931119883.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

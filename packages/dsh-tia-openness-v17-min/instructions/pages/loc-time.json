@@ -1,0 +1,46 @@
+{
+  "id": "loc-time",
+  "name": "LOC_TIME",
+  "summary": "Calculate local time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code",
+      "dataType": "INT"
+    },
+    {
+      "name": "LT",
+      "declaration": "Output",
+      "description": "Local time ( L ocal T ime)",
+      "dataType": "DATE_AND_TIME"
+    },
+    {
+      "name": "SUMMER",
+      "declaration": "Output",
+      "description": "Daylight saving time identification 0: Winter 1: Summer",
+      "dataType": "BOOL"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634875147.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Local time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

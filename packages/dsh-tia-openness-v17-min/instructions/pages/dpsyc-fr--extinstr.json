@@ -1,0 +1,69 @@
+{
+  "id": "dpsyc-fr--extinstr",
+  "name": "DPSYC_FR",
+  "summary": "Synchronize DP slaves / Freeze inputs",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Level-triggered control parameter REQ = 1: Triggering of the SYNC/FREEZE job",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the DP master interface The number can be taken from the \"System constants\" tab of the standard tag table.",
+      "dataType": "HW_INTERFACE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "GROUP",
+      "declaration": "Input",
+      "description": "Group selection Bit 0 = 1: group 1 selected Bit 1 = 1: group 2 selected : Bit 7 = 1: group 8 selected You can select several groups per job. The value B#16#0 is invalid.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job ID (coding complies with EN 50 170 Volume 2, PROFIBUS) Bit 0: reserved (value 0) Bit 1: reserved (value 0) Bit 2: = 1: UNFREEZE will be executed = 0: no meaning Bit 3: = 1: FREEZE will be executed = 0: no meaning Bit 4: = 1: UNSYNC will be executed = 0: no meaning Bit 5: = 1: SYNC will be executed = 0: no meaning Bit 6: reserved (value 0) Bit 7: reserved (value 0) Possible values: with exactly one ID per job: B#16#04 (UNFREEZE) B#16#08 (FREEZE) B#16#10 (UNSYNC) B#16#20 (SYNC) with more than one ID per job: B#16#14 (UNSYNC, UNFREEZE) B#16#18 (UNSYNC, FREEZE) B#16#24 (SYNC, UNFREEZE) B#16#28 (SYNC, FREEZE)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code. Make sure that you evaluate RET_VAL each time the block has been executed.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY=1: The SYNC/FREEZE job is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40902301067.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)",
+      "PROFIBUS (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

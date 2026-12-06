@@ -1,0 +1,28 @@
+{
+  "id": "displaying-or-hiding-tag-information--blockfup-2",
+  "name": "Displaying or hiding tag information",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/33520683019.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Inserting operands in FBD instructions"
+    ]
+  },
+  "tiaVersion": "V17"
+}

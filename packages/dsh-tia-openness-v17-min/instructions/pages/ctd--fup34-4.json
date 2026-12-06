@@ -1,0 +1,61 @@
+{
+  "id": "ctd--fup34-4",
+  "name": "CTD",
+  "summary": "Count down",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "CD",
+      "declaration": "Input",
+      "description": "Count input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LD",
+      "declaration": "Input",
+      "description": "Load input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C, P"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value to which the CV output is set with LD = 1.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Counter status",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/22231847691.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "IEC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "jmp-list--kop",
+  "name": "JMP_LIST",
+  "summary": "Define jump list",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "K",
+      "declaration": "Input",
+      "description": "Specifies the number of the output and thus the jump that is to be made.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DEST0",
+      "declaration": "-",
+      "description": "First jump label",
+      "dataType": "-",
+      "memoryArea": "-"
+    },
+    {
+      "name": "DEST1",
+      "declaration": "-",
+      "description": "Second jump label",
+      "dataType": "-",
+      "memoryArea": "-"
+    },
+    {
+      "name": "DESTn",
+      "declaration": "-",
+      "description": "Optional jump labels",
+      "dataType": "-",
+      "memoryArea": "-"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/15984260747.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "assignmentattempt--fup-2",
+  "name": "AssignmentAttempt",
+  "summary": "Attempt assignment of a VARIANT to a reference",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "SRC",
+      "declaration": "Input",
+      "description": "Pointer to the source tag whose address will be read out",
+      "dataType": "VARIANT",
+      "memoryArea": "Block interface of an FC: Input, Output, InOut, Temp Block interface of an FB: Input, InOut, Temp"
+    },
+    {
+      "name": "DST",
+      "declaration": "Output",
+      "description": "Reference to which the address of the source tag will be transferred",
+      "dataType": "Reference to: Bit sequences, except BOOL, Integers, Floating-point numbers, Character strings, PLC data types (UDT), System data types (SDT), ARRAYs of the named data types",
+      "memoryArea": "Block interface of an FC: Input, Output, Temp, Return Block interface of an FB: Temp"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/99837359499.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

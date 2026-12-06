@@ -1,0 +1,26 @@
+{
+  "id": "using-the-instructions-set-tint-can-tint-act-tint-qry-tint",
+  "name": "Using the instructions SET_TINT, CAN_TINT, ACT_TINT, QRY_TINT",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19159038219.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Time-of-day interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

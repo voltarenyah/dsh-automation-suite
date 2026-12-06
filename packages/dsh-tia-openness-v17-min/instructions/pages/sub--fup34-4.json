@@ -1,0 +1,60 @@
+{
+  "id": "sub--fup34-4",
+  "name": "SUB",
+  "summary": "Subtract",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Minuend",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Subtrahend",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Difference",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19274314123.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Math functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

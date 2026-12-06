@@ -1,0 +1,96 @@
+{
+  "id": "attr-db",
+  "name": "ATTR_DB",
+  "summary": "Read data block attribute",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Request to read block attributes",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DB_NUMBER",
+      "declaration": "Input",
+      "description": "Number of the DB to be tested",
+      "dataType": "DB_ANY",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DB_LENGTH",
+      "declaration": "Output",
+      "description": "Number of data bytes which the selected DB  contains. \"0\" for data blocks with optimized access and data blocks that are only in load memory.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Output",
+      "description": "DB properties:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Output",
+      "description": "Bit 0*= 0: Attribute \"Only store in load memory\" is not set. Bit 0*= 1: Attribute \"Only store in load memory\" is set.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Output",
+      "description": "Bit 1 = 0: Attribute \"Data block write-protected in the device\" is not set. Bit 1 = 1: Attribute \"Data block write-protected in the device\" is set.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Output",
+      "description": "If bit 0 = 1, then bit 2 is irrelevant and gets the value 1. Bit 2 = 0: Retentive - The DB is regarded as retentive if at least one value has been set as retentive. Bit 2 = 1: Not retentive - The complete DB is not retentive.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Output",
+      "description": "Bit 3*= 0: The DB is either in the load memory (bit 0 = 1) or in the work memory (bit 0 = 0). Bit 3*= 1: The DB is generated in both the load and the work memory",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* The relationship between bit 0 and bit 3 is explained in the parameters of the instruction \" CREATE_DB: Create data block \".",
+      "declaration": "* The relationship between bit 0 and bit 3 is explained in the parameters of the instruction \" CREATE_DB: Create data block \".",
+      "description": "* The relationship between bit 0 and bit 3 is explained in the parameters of the instruction \" CREATE_DB: Create data block \".",
+      "dataType": "* The relationship between bit 0 and bit 3 is explained in the parameters of the instruction \" CREATE_DB: Create data block \".",
+      "memoryArea": "* The relationship between bit 0 and bit 3 is explained in the parameters of the instruction \" CREATE_DB: Create data block \"."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41107908107.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Data block functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

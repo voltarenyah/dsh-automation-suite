@@ -1,0 +1,82 @@
+{
+  "id": "log-geo--extinstr34-2",
+  "name": "LOG_GEO",
+  "summary": "Determine the slot belonging to a logical address",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Any logical address of the module In bit 15 you indicate whether an input address (bit 15 = 0) or an output address (bit 15 = 1) is present.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "AREA",
+      "declaration": "Output",
+      "description": "Area ID: indicates how the remaining output parameters are to be interpreted.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MASTER",
+      "declaration": "Output",
+      "description": "Area ID: 0, if the slot is located in a centralized configuration: Rack 0 to 3 (for S7-300) or 0 to 21 (for S7-400) 1 to 32: DP master system ID of the associated field device if the slot is located in a field device on PROFIBUS 100 to 115: PROFINET IO system ID of the associated field device if the slot is located in a field device on PROFINET",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATION",
+      "declaration": "Output",
+      "description": "No. of the rack when: Area ID = 0 Device number of field device if area ID> 0",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Output",
+      "description": "Slot no.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Output",
+      "description": "Interface module number",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OFFSET",
+      "declaration": "Output",
+      "description": "Offset in user data address area of the associated module",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769574923.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Addressing (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "inserting-complex-lad-instructions",
+  "name": "Inserting complex LAD instructions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/19644587147.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Inserting LAD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

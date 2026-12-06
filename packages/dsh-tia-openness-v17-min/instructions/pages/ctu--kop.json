@@ -1,0 +1,88 @@
+{
+  "id": "ctu--kop",
+  "name": "CTU",
+  "summary": "Count up",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "CU",
+      "declaration": "Input",
+      "description": "Count input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, T, C, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value at which the output Q is set.",
+      "dataType": "Integers",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Counter status",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value",
+      "dataType": "Integers, CHAR, WCHAR, DATE",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10460030219.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

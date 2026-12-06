@@ -1,0 +1,25 @@
+{
+  "id": "invert-pin",
+  "name": "Invert pin",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/131045266059.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "General (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

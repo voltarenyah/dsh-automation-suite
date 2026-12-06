@@ -1,0 +1,26 @@
+{
+  "id": "using-time-delay-interrupts--extinstr34-2",
+  "name": "Using time-delay interrupts",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19159104139.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Time-delay interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

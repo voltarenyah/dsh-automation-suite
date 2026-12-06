@@ -1,0 +1,49 @@
+{
+  "id": "ctrl-rtm",
+  "name": "CTRL_RTM",
+  "summary": "Start and stop runtime meters",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "NR",
+      "declaration": "Input",
+      "description": "Input NR contains the number of the  runtime meter you want to start or stop. The numbering starts with \"0\". For information on the number of runtime meters of your CPU, refer to the technical data.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "S",
+      "declaration": "Input",
+      "description": "Input S starts or stops the runtime meter. Set the signal state to \"0\" when you want to stop the runtime meter. Set the signal state to \"1\" when you want to start the runtime meter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634870027.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Handling of the runtime meter (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

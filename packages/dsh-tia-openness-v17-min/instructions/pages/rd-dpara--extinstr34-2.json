@@ -1,0 +1,67 @@
+{
+  "id": "rd-dpara--extinstr34-2",
+  "name": "RD_DPARA",
+  "summary": "Read module data record asynchronously",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Read request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Any address of the module. For an output address, the most significant bit must be set.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number (permitted values: 0 to 240)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code. If no error occurred during the transmission, the following two cases are distinguished: RET_VAL contains the length of the actually read data record in bytes if the destination area is larger than the read data record. RET_VAL contains \"0\" if the length of the read data record is equal to the length of the destination area.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The job is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Output",
+      "description": "Destination area for the data record read. Only the BYTE data type is permitted. Note: Note that for S7-300 CPUs the parameter RECORD always requires the full specification of the DB parameters (for example, P#DB13.DBX0.0 byte 100). The omission of an explicit DB number is only permitted for S7-300 CPUs and leads to an error message in the user program.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16636926603.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Module parameter assignment (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

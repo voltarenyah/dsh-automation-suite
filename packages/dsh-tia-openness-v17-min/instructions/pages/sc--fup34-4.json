@@ -1,0 +1,47 @@
+{
+  "id": "sc--fup34-4",
+  "name": "SC",
+  "summary": "Set counter value",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value with which the counter is preset in the BCD format. (C#0 to C#999)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<Counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter which is preset.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19274251659.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "SIMATIC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

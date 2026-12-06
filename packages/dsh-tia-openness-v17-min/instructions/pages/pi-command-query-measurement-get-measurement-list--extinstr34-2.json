@@ -1,0 +1,27 @@
+{
+  "id": "pi-command-query-measurement-get-measurement-list--extinstr34-2",
+  "name": "PI Command \"Query_Measurement\" - \"Get_Measurement_list\"",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/44982824459.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)",
+      "PROFIenergy commands (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

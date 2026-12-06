@@ -1,0 +1,32 @@
+{
+  "id": "contact-no--kop34-3",
+  "name": "---|   |---",
+  "summary": "Normally open contact",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Operand whose signal state is queried.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/23674081035.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

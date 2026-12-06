@@ -1,0 +1,34 @@
+{
+  "id": "en-airt--extinstr34-2",
+  "name": "EN_AIRT",
+  "summary": "Enable execution of higher priority interrupts and asynchronous error events",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Number of delays still programmed on  completion of \"EN_AIRT\" or error message.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16762811403.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Asynchronous error event (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

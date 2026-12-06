@@ -1,0 +1,60 @@
+{
+  "id": "in-range--kop",
+  "name": "IN_RANGE",
+  "summary": "Value within range",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Box input",
+      "declaration": "Input",
+      "description": "Result of the previous logic operation",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MIN",
+      "declaration": "Input",
+      "description": "Low limit of the value range",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "VAL",
+      "declaration": "Input",
+      "description": "Comparison value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MAX",
+      "declaration": "Input",
+      "description": "High limit of the value range",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Box output",
+      "declaration": "Output",
+      "description": "Result of the comparison",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152307467.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

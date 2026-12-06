@@ -1,0 +1,64 @@
+{
+  "id": "set-sw-s",
+  "name": "SET_SW_S",
+  "summary": "Set daylight saving time/standard time with time-of-day status",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control of the changeover",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "WS_DAT",
+      "declaration": "Input",
+      "description": "Information on the time zone and daylight-saving/standard time adjustment (rule DB) At parameter WS_DAT, use a pointer to a data block of type \" WS_RULES \".",
+      "dataType": "BLOCK_DB"
+    },
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Number of the time-of-day interrupt to be used",
+      "dataType": "INT"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "INT"
+    },
+    {
+      "name": "ISSUMMER",
+      "declaration": "Output",
+      "description": "It is summer (DST)",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ANN_1",
+      "declaration": "Output",
+      "description": "Notification of the adjustment",
+      "dataType": "BOOL"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634887947.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Local time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

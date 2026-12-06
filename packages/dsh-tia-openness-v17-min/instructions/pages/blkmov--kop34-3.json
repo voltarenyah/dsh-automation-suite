@@ -1,0 +1,67 @@
+{
+  "id": "blkmov--kop34-3",
+  "name": "BLKMOV",
+  "summary": "Move block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SRCBLK",
+      "declaration": "Input",
+      "description": "Specifies the memory area to be moved (source area).",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information: If an error occurs during execution of the instruction, an error code is output at the RET_VAL parameter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "DSTBLK",
+      "declaration": "Output 1)",
+      "description": "Specifies the memory area to which the block is to be moved (destination area).",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "1) The DSTBLK parameter is declared as Output, but it has to be declared as InOut in the block interface.",
+      "declaration": "1) The DSTBLK parameter is declared as Output, but it has to be declared as InOut in the block interface.",
+      "description": "1) The DSTBLK parameter is declared as Output, but it has to be declared as InOut in the block interface.",
+      "dataType": "1) The DSTBLK parameter is declared as Output, but it has to be declared as InOut in the block interface.",
+      "memoryArea": "1) The DSTBLK parameter is declared as Output, but it has to be declared as InOut in the block interface."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270926475.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Move operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

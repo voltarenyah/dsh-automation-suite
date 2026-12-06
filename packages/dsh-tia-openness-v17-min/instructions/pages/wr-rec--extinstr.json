@@ -1,0 +1,68 @@
+{
+  "id": "wr-rec--extinstr",
+  "name": "WR_REC",
+  "summary": "Write data record to I/O",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Write request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the module.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Input",
+      "description": "Data record",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The writing process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40901407883.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

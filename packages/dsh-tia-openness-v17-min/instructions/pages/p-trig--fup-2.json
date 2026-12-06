@@ -1,0 +1,46 @@
+{
+  "id": "p-trig--fup-2",
+  "name": "P_TRIG",
+  "summary": "Scan RLO for positive signal edge",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "CLK",
+      "declaration": "Input",
+      "description": "Current RLO",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "<Operand>",
+      "declaration": "InOut",
+      "description": "Edge memory bit in which the RLO of the previous query is saved.",
+      "dataType": "BOOL",
+      "memoryArea": "M, D"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Result of edge evaluation",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10867086219.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

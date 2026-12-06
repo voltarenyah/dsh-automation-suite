@@ -1,0 +1,41 @@
+{
+  "id": "cmp--instrcem-30",
+  "name": "CMP <",
+  "summary": "Less than",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First comparison value",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second comparison value",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/131045427339.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "Cause instructions (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

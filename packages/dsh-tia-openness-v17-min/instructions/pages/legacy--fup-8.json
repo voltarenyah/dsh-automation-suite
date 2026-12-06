@@ -1,0 +1,22 @@
+{
+  "id": "legacy--fup-8",
+  "name": "Legacy",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/38893919883.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "selecting-a-data-type--blockfup-2",
+  "name": "Selecting a data type",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/11849750539.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Inserting FBD elements",
+      "Selecting the data type of an FBD element"
+    ]
+  },
+  "tiaVersion": "V17"
+}

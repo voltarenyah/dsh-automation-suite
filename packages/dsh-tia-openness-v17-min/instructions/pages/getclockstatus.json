@@ -1,0 +1,37 @@
+{
+  "id": "getclockstatus",
+  "name": "GetClockStatus",
+  "summary": "Read out status of the CPU clock",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "ClockStatus",
+      "declaration": "Output",
+      "description": "Status of the internal CPU clock: Bit0: Information on whether time synchronizations have been missed Bit0 = 1: One or more time synchronizations have been missed. Bit0 = 0: No time synchronization has been missed. Note on evaluating Bit0: You may only evaluate Bit0 when time synchronization is enabled, i.e. when Bit1 = 1 Bit0 is reset to 0 in the following cases: After a CPU restart After the time is set Please note that the earliest change to 1 with an S7-1500 CPU is ca. three minutes after a missed time synchronization. Bit1 = 1: Time synchronization is enabled Bit2 = 1: Daylight saving is active = 0: Standard time is active Bits 3 to 15: 0 (reserved)",
+      "dataType": "WORD"
+    },
+    {
+      "name": "Ret_Val",
+      "declaration": "Output",
+      "description": "Return value",
+      "dataType": "INT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/101195600267.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

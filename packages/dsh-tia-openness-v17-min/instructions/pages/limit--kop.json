@@ -1,0 +1,121 @@
+{
+  "id": "limit--kop",
+  "name": "LIMIT",
+  "summary": "Set limit value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "MN",
+      "declaration": "Input",
+      "description": "Low limit",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+        },
+        "S7-1500": {
+          "dataType": "Integers, floating-point numbers, TIME, LTIME, TOD, LTOD, DATE, LDT, DTL, DT"
+        }
+      },
+      "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+        },
+        "S7-1500": {
+          "dataType": "Integers, floating-point numbers, TIME, LTIME, TOD, LTOD, DATE, LDT, DTL, DT"
+        }
+      },
+      "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+    },
+    {
+      "name": "MX",
+      "declaration": "Input",
+      "description": "High limit",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+        },
+        "S7-1500": {
+          "dataType": "Integers, floating-point numbers, TIME, LTIME, TOD, LTOD, DATE, LDT, DTL, DT"
+        }
+      },
+      "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+        },
+        "S7-1500": {
+          "dataType": "Integers, floating-point numbers, TIME, LTIME, TOD, LTOD, DATE, LDT, DTL, DT"
+        }
+      },
+      "dataType": "Integers, floating-point numbers, TIME, TOD, DATE, DTL, DT"
+    },
+    {
+      "name": "The data types TOD, LTOD, DATE, and LDT can only be used if the IEC test is not enabled.",
+      "declaration": "The data types TOD, LTOD, DATE, and LDT can only be used if the IEC test is not enabled.",
+      "description": "The data types TOD, LTOD, DATE, and LDT can only be used if the IEC test is not enabled.",
+      "memoryArea": "The data types TOD, LTOD, DATE, and LDT can only be used if the IEC test is not enabled.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "The data types TOD, LTOD, DATE, and LDT can only be used if the IEC test is not enabled."
+        }
+      },
+      "dataType": "The data types TOD, LTOD, DATE, and LDT can only be used if the IEC test is not enabled."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/25917089163.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

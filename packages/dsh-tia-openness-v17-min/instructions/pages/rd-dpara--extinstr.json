@@ -1,0 +1,67 @@
+{
+  "id": "rd-dpara--extinstr",
+  "name": "RD_DPARA",
+  "summary": "Read module data record asynchronously",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Read request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the assembly or the module (e.g. input module). The number is automatically assigned.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code. If no error occurred during the transmission, the following cases are distinguished: RET_VAL contains the length of the actually read data record in bytes if the target range is larger than the read data record. RET_VAL contains \"0\" if the length of the read data record is equal to the length of the target range.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The job is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Output",
+      "description": "Target range for the data record read.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41050823563.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Module parameter assignment (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

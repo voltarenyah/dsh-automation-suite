@@ -1,0 +1,76 @@
+{
+  "id": "wr-rec--extinstr34-2",
+  "name": "WR_REC",
+  "summary": "Write data record to I/O",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Write request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Address area identifier: B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ) If the module is a mixed  module, you will have to specify the area identifier of the lower address. If  the addresses are identical, you will have to specify B#16#54.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Logical address of the module. For  a mixed module, the lower of the two  addresses must be specified.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number (permitted values: 2 to 240)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Input",
+      "description": "Data record. Only the BYTE data type is permitted. Note: Note that for S7-300 CPUs the parameter RECORD always requires the full specification of the DB parameters (for example, P#DB13.DBX0.0 byte 100). The omission of an explicit DB number is only permitted for S7-300 CPUs and leads to an error message in the user program.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "Return",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY= 1: The writing process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19436716939.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

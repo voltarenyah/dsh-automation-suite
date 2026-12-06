@@ -1,0 +1,102 @@
+{
+  "id": "fill-blk--fup-2",
+  "name": "FILL_BLK",
+  "summary": "Fill block",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Element used to fill the target range",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR, WCHAR",
+          "memoryArea": "I, Q, M, D, L, P, or constant"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR, WCHAR",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "Number of repeated move operations",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, UINT, UDINT",
+          "memoryArea": "I, Q, M, D, L, P, or constant"
+        },
+        "S7-1500": {
+          "dataType": "USINT, UINT, UDINT, ULINT"
+        }
+      },
+      "dataType": "USINT, UINT, UDINT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Address in target range from which filling starts",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR, WCHAR",
+          "memoryArea": "D, L"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR, WCHAR",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10214312331.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "dis-irt--extinstr",
+  "name": "DIS_IRT",
+  "summary": "Disable interrupt event",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Specifies which interrupts and asynchronous  errors are disabled.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "OB number",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41065664907.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Asynchronous error event (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

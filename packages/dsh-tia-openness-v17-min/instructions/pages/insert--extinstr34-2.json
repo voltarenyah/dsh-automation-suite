@@ -1,0 +1,62 @@
+{
+  "id": "insert--extinstr34-2",
+  "name": "INSERT",
+  "summary": "Insert characters in a character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "STRING tag in which the insertion is made",
+      "dataType": "STRING*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "STRING tag that is to be inserted",
+      "dataType": "STRING*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "P",
+      "declaration": "Input",
+      "description": "Insert position",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Result string",
+      "dataType": "STRING*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "declaration": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "description": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "dataType": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "memoryArea": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type)."
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16635675403.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "String + Char (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

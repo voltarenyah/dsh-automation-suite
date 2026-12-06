@@ -1,0 +1,47 @@
+{
+  "id": "find--extinstr",
+  "name": "FIND",
+  "summary": "Find characters in a character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "String searched through",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Character string that is searched for",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Character position",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17024844427.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

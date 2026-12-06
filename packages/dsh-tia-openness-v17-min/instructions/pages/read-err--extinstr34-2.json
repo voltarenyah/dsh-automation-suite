@@ -1,0 +1,62 @@
+{
+  "id": "read-err--extinstr34-2",
+  "name": "READ_ERR",
+  "summary": "Read out event status register",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "PRGFLT_QUERY",
+      "declaration": "Input",
+      "description": "Query programming error",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACCFLT_QUERY",
+      "declaration": "Input",
+      "description": "Query access error",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PRGFLT_CLR",
+      "declaration": "Output",
+      "description": "Programming errors that occurred",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ACCFLT_CLR",
+      "declaration": "Output",
+      "description": "Access errors that occurred",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16762706443.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Synchronous error events (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

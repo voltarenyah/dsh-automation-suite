@@ -1,0 +1,40 @@
+{
+  "id": "coil-reset--kop",
+  "name": "---( R )---",
+  "summary": "Reset output",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Output",
+      "description": "Operand that is reset when RLO = \"1\".",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/23684476427.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "prvrec--extinstr",
+  "name": "PRVREC",
+  "summary": "Make data record available",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Mode",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "F_ID",
+      "declaration": "Input",
+      "description": "Subslot in the transfer area of the I-device for the data record to be sent (only relevant for MODE=2). The high word is always set to zero. When you call PRVREC to supply an asset management data record to the IO controller (data record no. 0xF880), you must set F_ID = 0. The device is addressed with F_ID = 0. (Only relevant for MODE=2. Please note: When calling with MODE=0, the value 0 is returned for INDEX=0xF880 by PRVREC for SLOT and SUBSLOT.)",
+      "dataType": "HW_SUBMODULE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CODE1",
+      "declaration": "Input",
+      "description": "\"0\" (for MODE=3) and/or Error Code 1 (for MODE=4)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CODE2",
+      "declaration": "Input",
+      "description": "\"0\" (for MODE=3) and/or Error Code 2 (for MODE=4)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Input",
+      "description": "Maximum length of the data record to be sent in bytes",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "NEW",
+      "declaration": "Output",
+      "description": "The new data record was requested by the superordinate controller.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Output",
+      "description": "Identical to F_ID",
+      "dataType": "HW_SUBMODULE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Output",
+      "description": "Identical to F_ID",
+      "dataType": "HW_SUBMODULE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Output",
+      "description": "Number of the data record to be sent",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RLEN",
+      "declaration": "Output",
+      "description": "Length of the data record to be sent",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "InOut",
+      "description": "Data record made available",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40902259851.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)",
+      "iDevice / iSlave (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

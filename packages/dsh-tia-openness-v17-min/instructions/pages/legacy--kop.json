@@ -1,0 +1,23 @@
+{
+  "id": "legacy--kop",
+  "name": "Legacy",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/37962389003.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Timer operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

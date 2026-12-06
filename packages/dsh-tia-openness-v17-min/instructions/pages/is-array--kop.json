@@ -1,0 +1,33 @@
+{
+  "id": "is-array--kop",
+  "name": "IS_ARRAY",
+  "summary": "Check for ARRAY",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Operand that is queried for ARRAY",
+      "dataType": "VARIANT",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/58839798795.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

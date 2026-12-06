@@ -1,0 +1,94 @@
+{
+  "id": "ufill-blk--kop",
+  "name": "UFILL_BLK",
+  "summary": "Fill block uninterruptible",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Element used to fill the target range.",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "Number of repeated move operations",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, UINT, UDINT"
+        },
+        "S7-1500": {
+          "dataType": "USINT, UINT, UDINT, ULINT"
+        }
+      },
+      "dataType": "USINT, UINT, UDINT"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Address in target range from which filling begins.",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152345867.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

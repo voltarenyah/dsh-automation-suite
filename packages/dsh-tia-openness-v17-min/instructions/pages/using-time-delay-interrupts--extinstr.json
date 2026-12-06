@@ -1,0 +1,26 @@
+{
+  "id": "using-time-delay-interrupts--extinstr",
+  "name": "Using time-delay interrupts",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/19164038795.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Time-delay interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

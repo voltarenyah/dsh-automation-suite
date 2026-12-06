@@ -1,0 +1,28 @@
+{
+  "id": "deleting-a-logic-operation-path",
+  "name": "Deleting a logic operation path",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/13389783435.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Logic paths in FBD"
+    ]
+  },
+  "tiaVersion": "V17"
+}

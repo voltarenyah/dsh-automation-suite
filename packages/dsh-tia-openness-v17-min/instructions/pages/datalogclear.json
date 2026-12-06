@@ -1,0 +1,69 @@
+{
+  "id": "datalogclear",
+  "name": "DataLogClear",
+  "summary": "Empty data log",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Execution of the instruction upon a rising edge.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D, T, C or constant (T and C are only available in LAD and FBD with S7-1500)"
+    },
+    {
+      "name": "ID",
+      "declaration": "InOut",
+      "description": "Object ID of the data log",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Instruction was executed successfully.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Execution of the instruction not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "0: No error. 1: An error occurred during execution of the instruction. Detailed information is output at the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display the status, you should therefore copy the STATUS parameter to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41105410059.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Recipes and data logging (S7-1200, S7-1500)",
+      "Data logging (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

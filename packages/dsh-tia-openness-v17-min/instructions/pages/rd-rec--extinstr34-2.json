@@ -1,0 +1,76 @@
+{
+  "id": "rd-rec--extinstr34-2",
+  "name": "RD_REC",
+  "summary": "Read data record from I/O",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Read request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Address area identifier: B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ) If the module is a mixed  module, you will have to specify the area identifier of the lower address. If  the addresses are identical, you will have to specify B#16#54.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Logical address of the module. For  a mixed module, the lower of the two  addresses must be specified.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number (permitted values: 0 to 240)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code. In addition: the length of the data record actually transferred in bytes (possible values: +1 to +240), if the destination area is greater than the transferred data record and if no error occurred during the transfer.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The reading process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Output",
+      "description": "Destination area for the data record read. With asynchronous execution of \"RD_REC\",  make sure that the actual parameters of RECORD have the same length information  for all calls. Only the BYTE data type is permitted. Note: Note that for S7-300 CPUs the parameter RECORD always requires the full specification of the DB parameters (for example, P#DB13.DBX0.0 byte 100). The omission of an explicit DB number is only permitted for S7-300 CPUs and leads to an error message in the user program.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/18075494795.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

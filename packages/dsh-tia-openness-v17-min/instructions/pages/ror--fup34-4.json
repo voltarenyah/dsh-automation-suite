@@ -1,0 +1,60 @@
+{
+  "id": "ror--fup34-4",
+  "name": "ROR",
+  "summary": "Rotate right",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Value to be rotated",
+      "dataType": "BYTE, WORD, DWORD, DINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of bit positions by which the value is rotated",
+      "dataType": "BYTE, WORD, INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the instruction",
+      "dataType": "BYTE, WORD, DWORD, DINT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20431572747.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Shift and Rotate (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

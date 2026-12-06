@@ -1,0 +1,76 @@
+{
+  "id": "scatter--fup-2",
+  "name": "SCATTER",
+  "summary": "Parse the bit sequence into individual bits",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Bit sequence that is parsed. The values must not be located in the I/O area or in the DB of a technology object.",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BYTE, WORD, DWORD"
+        },
+        "S7-1500": {
+          "dataType": "BYTE, WORD, DWORD, LWORD"
+        }
+      },
+      "dataType": "BYTE, WORD, DWORD"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "ARRAY, STRUCT or PLC data type in which the individual bits are stored",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "ARRAY[*] of BOOL, STRUCT or PLC data type *: 8, 16, 32 or 64 elements"
+        }
+      },
+      "dataType": "ARRAY[*] of BOOL, STRUCT or PLC data type *: 8, 16, 32 or 64 elements"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/95273497867.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

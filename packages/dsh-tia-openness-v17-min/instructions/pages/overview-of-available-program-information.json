@@ -1,0 +1,28 @@
+{
+  "id": "overview-of-available-program-information",
+  "name": "Overview of available program information",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgRef2MenUS.zip",
+    "topicPath": "10866800523/13174304779.htm",
+    "tocPath": [
+      "Displaying program information"
+    ]
+  },
+  "tiaVersion": "V17"
+}

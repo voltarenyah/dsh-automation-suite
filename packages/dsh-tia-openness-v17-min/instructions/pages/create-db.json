@@ -1,0 +1,159 @@
+{
+  "id": "create-db",
+  "name": "CREATE_DB",
+  "summary": "Create data block",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Level-triggered control parameter \"request to activate\" REQ = 1: Request to generate the data block",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LOW_LIMIT",
+      "declaration": "Input",
+      "description": "Low limit of the range for the assignment of a DB number. The smallest possible number is 60000.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "UP_LIMIT",
+      "declaration": "Input",
+      "description": "High limit of the area used by \"CREATE_DB\" to assign a number to your DB (largest possible DB number: 60999)",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "The count value specifies the number of bytes which you want to reserve for the DB generated. The number of bytes must be an even number. The maximum length is 65534 bytes.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "You use the first 4 bits of the byte at parameter ATTRIB to define the properties of the data block *:",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 0 = 0: Attribute \"Only store in load memory\" is not set. Bit 0 = 1: Attribute \"Only store in load memory\" is set. With this setting, the DB takes up no space in the work memory and is not included in the program. The DB cannot be accessed with bit commands. When bit 0 = 1, the selection for bit 2 is irrelevant. To ensure compatibility with STEP 7 V5.x, bits 0 and 3 must be considered together (see below).",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 1 = 0: Attribute \"Data block write-protected in the device\" is not set. Bit 1 = 1: Attribute \"Data block write-protected in the device\" is set.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 2 = 0: DB is retentive (only for DBs generated in the load and in the work memory). The DB is regarded as retentive if at least one value has been set as retentive. Bit 2 = 1: DB is not retentive Retentivity is not supported with DBs that are only stored in load memory or only in the work memory. If you call the \"CREATE_DB\" instruction with one of the two combinations \"retentive and only load memory\" or \"retentive and only work memory\" the DB to be generated will not be marked as retentive.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 3 = 0: Creation of the DB either in the load memory or in the work memory (selection using bit 0, see above) Bit 3 = 1: Creation of the DB both in the load memory and in the work memory (bit 0 irrelevant) To ensure compatibility with STEP 7 V5.x, bits 0 and 3 must be used in combination. When bit 3 = 1, bit 0 is irrelevant.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 0",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "0",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "1",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Irrelevant",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "Bit 4 = 0 - No start values specified (input values at the SRCBLK parameter will be ignored). Bit 4 = 1 - Specify start values (values correspond to the DB addressed by the SRCBLK parameter).",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SRCBLK",
+      "declaration": "Input",
+      "description": "Pointer to the data block whose values will be used to initialize the data block to be generated.",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DB_NUM",
+      "declaration": "Output",
+      "description": "Number of the DB created.",
+      "dataType": "DB_DYN (UINT)",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* The properties selected here correspond to the attributes in the properties of a data block.",
+      "declaration": "* The properties selected here correspond to the attributes in the properties of a data block.",
+      "description": "* The properties selected here correspond to the attributes in the properties of a data block.",
+      "dataType": "* The properties selected here correspond to the attributes in the properties of a data block.",
+      "memoryArea": "* The properties selected here correspond to the attributes in the properties of a data block."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41106876683.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Data block functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

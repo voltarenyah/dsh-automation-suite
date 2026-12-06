@@ -1,0 +1,28 @@
+{
+  "id": "fbd-programming-language",
+  "name": "FBD programming language",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/10866643339.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Basic information on FBD"
+    ]
+  },
+  "tiaVersion": "V17"
+}

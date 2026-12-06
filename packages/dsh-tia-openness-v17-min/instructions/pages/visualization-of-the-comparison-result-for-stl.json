@@ -1,0 +1,28 @@
+{
+  "id": "visualization-of-the-comparison-result-for-stl",
+  "name": "Visualization of the comparison result for STL",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/58989345547.htm",
+    "tocPath": [
+      "Comparing PLC programs",
+      "Comparing blocks",
+      "Performing detailed block comparisons",
+      "Visualization of the comparison result"
+    ]
+  },
+  "tiaVersion": "V17"
+}

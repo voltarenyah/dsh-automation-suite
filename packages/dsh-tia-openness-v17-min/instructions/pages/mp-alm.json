@@ -1,0 +1,40 @@
+{
+  "id": "mp-alm",
+  "name": "MP_ALM",
+  "summary": "Multicomputing interrupt",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "JOB",
+      "declaration": "Input",
+      "description": "Job identifier Possible values: 1 to 15",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16763195531.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Multicomputing interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

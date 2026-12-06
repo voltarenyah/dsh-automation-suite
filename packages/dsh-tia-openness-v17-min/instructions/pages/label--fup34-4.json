@@ -1,0 +1,24 @@
+{
+  "id": "label--fup34-4",
+  "name": "LABEL",
+  "summary": "Jump label",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282424075.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

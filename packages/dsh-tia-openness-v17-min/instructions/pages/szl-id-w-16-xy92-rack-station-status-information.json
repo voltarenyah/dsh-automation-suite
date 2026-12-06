@@ -1,0 +1,26 @@
+{
+  "id": "szl-id-w-16-xy92-rack-station-status-information",
+  "name": "SZL-ID W#16#xy92 - rack / station status information",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19556614667.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)",
+      "System status list (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

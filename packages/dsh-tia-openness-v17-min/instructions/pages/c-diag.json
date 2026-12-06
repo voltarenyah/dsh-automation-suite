@@ -1,0 +1,67 @@
+{
+  "id": "c-diag",
+  "name": "C_DIAG",
+  "summary": "Determine current connection status",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter request to activate REQ=1: Initialize the job, if not already started",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job identifier Possible values: B#16#00: \"C_DIAG\" does not copy connection data, but merely transfers acknowledgement information to the operating system. B#16#01: Regardless of the status change, \"C_DIAG\" copies all connection data to the user program and transfers an acknowledgement information to the operating system. B#16#02: If connection data have changed, \"C_DIAG\" will copy them to the user program. If not changed, they are not copied. \"In both cases, C_DIAG\" transfers an acknowledgement information to the operating system. B#16#03: \"C_DIAG\" copies the connection data to the user program, independent of its change status. It does not transfer acknowledgement information to the operating system.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Return value (error code or job status)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY=1: The job is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "N_CON",
+      "declaration": "Output",
+      "description": "Index of the last structure in CON_ARR, with .DIS_PCON or .DIS_CON = TRUE . This means only the first N_CON elements of CON_ARR need to be checked in the user program. Note: The first structure in the CON_ARR array has the index \"1\".",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CON_ARR",
+      "declaration": "Output",
+      "description": "Destination area for the read connection data. Only the BYTE data type is permitted. A structure is assigned to each connection. Choose a target range size that can receive all structures even at the maximum number of possible connections for your CPU. This is particularly important after a CPU replacement when the new CPU which has greater connection resources than the previous one.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767220235.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "comparator-operations--instrcem-5",
+  "name": "Comparator operations",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/131034198155.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "Cause instructions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

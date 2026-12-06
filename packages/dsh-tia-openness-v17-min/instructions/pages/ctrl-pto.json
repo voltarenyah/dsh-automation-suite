@@ -1,0 +1,67 @@
+{
+  "id": "ctrl-pto",
+  "name": "CTRL_PTO",
+  "summary": "Output a pulse sequence with a preset frequency",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ=1: Sets the frequency of the pulse generator to the value of FREQUENCY REQ=1 and FREQUENCY=0: Deactivates the pulse generator REQ=0: No change at pulse generator",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "PTO",
+      "declaration": "Input",
+      "description": "Hardware identifier of the pulse generator This can be taken from the properties of the pulse generator in the device view or the list of system constants.",
+      "dataType": "HW_PTO"
+    },
+    {
+      "name": "FREQUENCY",
+      "declaration": "Input",
+      "description": "Frequency of the pulse sequence to be output in Hz",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Status parameter with the following values: 0: Job not yet started or still in progress 1: Job completed without error",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Processing status Since the S7-1200 enables the pulse generator when the \"CTRL_PTO\" instruction is executed, BUSY always has the value FALSE with the S7-1200.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error 1: An error occurred during execution of the instruction.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status of the instruction (see below)",
+      "dataType": "WORD"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/84014698379.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Pulse (S7-1200)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "qry-cint",
+  "name": "QRY_CINT",
+  "summary": "Query cyclic interrupt parameters",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "OB number (<32768) or symbolic addressing via the name of the OB (e.g. OB_MyOB)",
+      "dataType": "OB_CYCLIC (INT)",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CYCLE",
+      "declaration": "Output",
+      "description": "Cycle time in microseconds",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PHASE",
+      "declaration": "Output",
+      "description": "Phase offset",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status of the cyclic interrupt: Bit 0 to bit 4: see parameter STATUS Other bits: Always \"0\"",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17035290763.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Cyclic interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "sr--kop34-3",
+  "name": "SR",
+  "summary": "Set/reset flip-flop",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "S",
+      "declaration": "Input",
+      "description": "Enable setting",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "R1",
+      "declaration": "Input",
+      "description": "Enable resetting",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "<Operand>",
+      "declaration": "InOut",
+      "description": "Operand that is set or reset.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Signal state of the operand",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/23674079499.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

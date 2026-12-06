@@ -1,0 +1,61 @@
+{
+  "id": "set-addr",
+  "name": "SET_ADDR",
+  "summary": "Setting network address as own iSlave",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ=1: Function call",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Logical base address",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ADDR",
+      "declaration": "Input",
+      "description": "New device address",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY=1: The job is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/17379252619.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Additional functions (S7-300)",
+      "iSlave (S7-300)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

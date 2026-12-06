@@ -1,0 +1,46 @@
+{
+  "id": "p-trig--kop",
+  "name": "P_TRIG",
+  "summary": "Scan RLO for positive signal edge",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "CLK",
+      "declaration": "Input",
+      "description": "Current RLO",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<Operand>",
+      "declaration": "InOut",
+      "description": "Edge memory bit in which the RLO of the previous query is saved.",
+      "dataType": "BOOL",
+      "memoryArea": "M, D"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Result of edge evaluation",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10867193099.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

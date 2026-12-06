@@ -1,0 +1,54 @@
+{
+  "id": "tof--fup34-6",
+  "name": "TOF",
+  "summary": "Generate off-delay",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "PT",
+      "declaration": "Input",
+      "description": "Duration of the off delay The value of the PT parameter must be positive.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Output that is reset when the timer PT expires.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ET",
+      "declaration": "Output",
+      "description": "Current timer value",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20725627019.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Timer operations (S7-300, S7-400)",
+      "IEC Timers (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "rd-dparm--extinstr34-2",
+  "name": "RD_DPARM",
+  "summary": "Read data record from configured system data",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Address area identifier: B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ) If the module is a mixed module, the area identifier of the lower address must be specified. If the addresses are identical, specify B#16#54.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Logical base address of the module. For a mixed module, the lower of the two addresses must be specified.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RECNUM",
+      "declaration": "Input",
+      "description": "Data record number (permitted values: 0 to 240)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Length of the data record read in bytes if  the read data record fits in the destination area  and no error occurred in the transfer. If an error occurs while the instruction is  being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Output",
+      "description": "Destination area for the data record read. Only the BYTE data type is permitted.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16636957323.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Module parameter assignment (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

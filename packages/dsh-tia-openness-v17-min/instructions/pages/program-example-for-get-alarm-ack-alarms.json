@@ -1,0 +1,25 @@
+{
+  "id": "program-example-for-get-alarm-ack-alarms",
+  "name": "Program example for Get_Alarm & Ack_Alarms",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/90334347915.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Alarms (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

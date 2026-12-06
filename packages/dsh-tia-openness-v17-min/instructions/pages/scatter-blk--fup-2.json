@@ -1,0 +1,88 @@
+{
+  "id": "scatter-blk--fup-2",
+  "name": "SCATTER_BLK",
+  "summary": "Parse elements of an ARRAY of bit sequence into individual bits",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "ARRAY of <bit sequence> that is parsed. The values must not be located in the I/O area or in the DB of a technology object.",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Element of an ARRAY[*] of <bit sequence>"
+        }
+      },
+      "dataType": "Element of an ARRAY[*] of <bit sequence>"
+    },
+    {
+      "name": "COUNT_IN",
+      "declaration": "Input",
+      "description": "Counter for the number of elements of the source ARRAY that are going to be parsed. The value must not be in the I/O area or in the database of a technology object.",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, UINT, UDINT"
+        },
+        "S7-1500": {
+          "dataType": "USINT, UINT, UDINT, ULINT"
+        }
+      },
+      "dataType": "USINT, UINT, UDINT"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "ARRAY, STRUCT or PLC data type in which the individual bits are stored",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Element of an ARRAY[*] of BOOL, STRUCT or PLC data type"
+        }
+      },
+      "dataType": "Element of an ARRAY[*] of BOOL, STRUCT or PLC data type"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/95320072459.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

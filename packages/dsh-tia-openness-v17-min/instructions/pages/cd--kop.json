@@ -1,0 +1,32 @@
+{
+  "id": "cd--kop",
+  "name": "---( CD )",
+  "summary": "Count down",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter whose value is decremented.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38316274059.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

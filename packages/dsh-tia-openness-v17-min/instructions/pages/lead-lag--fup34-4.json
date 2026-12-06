@@ -1,0 +1,102 @@
+{
+  "id": "lead-lag--fup34-4",
+  "name": "LEAD_LAG",
+  "summary": "Lead and lag algorithm",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "The input value of the current sample time (cycle time) to be processed.",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "SAMPLE_T",
+      "declaration": "Input",
+      "description": "Sample time",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the instruction",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "ERR_CODE",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "LD_TIME",
+      "declaration": "Static",
+      "description": "Lead time in the same unit as sample time.",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "LG_TIME",
+      "declaration": "Static",
+      "description": "Lag time in the same unit as sample time",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "GAIN",
+      "declaration": "Static",
+      "description": "Gain as % / % (the ratio of the change in output to a change in input as a steady state).",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "PREV_IN",
+      "declaration": "Static",
+      "description": "Previous input",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "PREV_OUT",
+      "declaration": "Static",
+      "description": "Previous output",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282784651.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

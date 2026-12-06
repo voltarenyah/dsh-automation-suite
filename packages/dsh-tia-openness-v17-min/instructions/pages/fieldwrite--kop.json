@@ -1,0 +1,91 @@
+{
+  "id": "fieldwrite--kop",
+  "name": "FieldWrite",
+  "summary": "Write field",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Index of the field component that is being written with the content of VALUE.",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DINT"
+        }
+      },
+      "dataType": "DINT"
+    },
+    {
+      "name": "VALUE",
+      "declaration": "Input",
+      "description": "Operand whose content is copied.",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR, WCHAR"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, LTOD, CHAR, WCHAR"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR, WCHAR"
+    },
+    {
+      "name": "MEMBER",
+      "declaration": "Output",
+      "description": "First component of the field to which the content of VALUE is written.",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR and WCHAR as components of an ARRAY tag"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, LTOD, CHAR and WCHAR as components of an ARRAY tag"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, TOD, CHAR and WCHAR as components of an ARRAY tag"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/19250882955.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

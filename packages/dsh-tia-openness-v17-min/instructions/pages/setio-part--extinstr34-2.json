@@ -1,0 +1,68 @@
+{
+  "id": "setio-part--extinstr34-2",
+  "name": "SETIO_PART",
+  "summary": "Transfer process image area",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Low word: logical address of the DP slave/PROFINET IO component (module or sub-module) High word: irrelevant",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OFFSET",
+      "declaration": "Input",
+      "description": "Number of the first byte to be written in the process image for the component (smallest possible value: 0)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Input",
+      "description": "Amount of bytes to be written",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Contains the error information of \"UBLKMOV\" in the form DW#16#40xxxx00, if ERROR = TRUE",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Error display: ERROR = TRUE if an error occurs when \"UBLKMOV\" is called.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUTPUTS",
+      "declaration": "InOut",
+      "description": "Source area for the data to be written: If the source area is less than LEN, then as many bytes as OUTPUTS can accept will be transferred. ERROR receives the value FALSE. If the source area is greater than LEN, then the first LEN bytes from OUTPUTS will be transferred. ERROR receives the value FALSE.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16636140427.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

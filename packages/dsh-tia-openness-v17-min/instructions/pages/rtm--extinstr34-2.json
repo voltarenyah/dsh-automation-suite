@@ -1,0 +1,70 @@
+{
+  "id": "rtm--extinstr34-2",
+  "name": "RTM",
+  "summary": "Runtime meters",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "NR",
+      "declaration": "Input",
+      "description": "Number of the operating hours counter Numbering starts with 0. For information on the number of operating hours counters of your CPU, refer to the technical data.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job ID: 0: Read out (the status is then written to CQ and the current value to CV). After the operating hours counter has reached (2^31) - 1 hours, it stops at the highest value that can be displayed and outputs an \"Overflow\" error message. 1: start (at the last counter value) 2: stop 4: set (to the value specified in PV) 5: set (to the value specified in PV) and then start 6: set (to the value specified in PV) and then stop",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "New value for the operating hours counter",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CQ",
+      "declaration": "Output",
+      "description": "Status of the operating hours counter (1: running)",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current value of the operating hours counter",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634829963.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Handling of the runtime meter (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

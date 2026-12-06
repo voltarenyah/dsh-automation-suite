@@ -1,0 +1,82 @@
+{
+  "id": "join--extinstr-2",
+  "name": "JOIN",
+  "summary": "Join multiple strings",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Mode",
+      "declaration": "Input",
+      "description": "Specifies how the merger to string is performed (see \"Mode\" parameter).",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RecSeparator",
+      "declaration": "Input",
+      "description": "Delimiter for the source strings With CSV: Character that is used as a delimiter for the individual strings. With FSR: Character that is used as a fill character for the individual strings.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "EndSeparator",
+      "declaration": "Input",
+      "description": "Delimiter for the end of the conversion Delimiter that is written at the end of the characters if bit 3 = 1 has been set for the Mode parameter.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SrcStruct",
+      "declaration": "Input",
+      "description": "Pointer to the source strings.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Count",
+      "declaration": "Input",
+      "description": "Number of strings that were joined. The Count parameter can only be used when an Array of (W)STRING has been used at the SrcStruct parameter.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DestArray",
+      "declaration": "InOut",
+      "description": "Area in which the characters are written after the conversion. Use the Array [0 .. x] of CHAR/WCHAR data type at the DestArray parameter. You can set the length (x) of the array based on the length of the source strings at the SrcStruct parameter.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Position",
+      "declaration": "InOut",
+      "description": "Index the position in the total string",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Ret_Val",
+      "declaration": "Return",
+      "description": "Status of instruction (see table \"RET_VAL parameter\").",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/56778197259.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "JOIN: Joining multiple character strings (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "asi-ctrl--extinstr34-2",
+  "name": "ASI_CTRL",
+  "summary": "Control AS-i master behavior",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/43289700619.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)",
+      "ASi (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

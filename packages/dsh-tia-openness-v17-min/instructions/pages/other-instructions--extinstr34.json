@@ -1,0 +1,25 @@
+{
+  "id": "other-instructions--extinstr34",
+  "name": "Other instructions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16635619083.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "String + Char (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

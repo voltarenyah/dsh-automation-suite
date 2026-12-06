@@ -1,0 +1,28 @@
+{
+  "id": "lad-programming-language",
+  "name": "LAD programming language",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/10866642699.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Basic information on LAD"
+    ]
+  },
+  "tiaVersion": "V17"
+}

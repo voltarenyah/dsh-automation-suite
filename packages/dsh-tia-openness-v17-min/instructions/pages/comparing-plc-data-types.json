@@ -1,0 +1,28 @@
+{
+  "id": "comparing-plc-data-types",
+  "name": "Comparing PLC data types",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/41644993291.htm",
+    "tocPath": [
+      "Comparing PLC programs"
+    ]
+  },
+  "tiaVersion": "V17"
+}

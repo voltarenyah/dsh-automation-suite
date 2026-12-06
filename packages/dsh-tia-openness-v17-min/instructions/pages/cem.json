@@ -1,0 +1,22 @@
+{
+  "id": "cem",
+  "name": "CEM",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/126391233291.htm",
+    "tocPath": []
+  },
+  "tiaVersion": "V17"
+}

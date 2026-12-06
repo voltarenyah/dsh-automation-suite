@@ -1,0 +1,25 @@
+{
+  "id": "s--instrcem-3",
+  "name": "S",
+  "summary": "Set permanently to 1",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/126950336523.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "Intersection actions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

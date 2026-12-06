@@ -1,0 +1,21 @@
+{
+  "id": "fbd--fup34-2",
+  "name": "FBD",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/15891141899.htm",
+    "tocPath": []
+  },
+  "tiaVersion": "V17"
+}

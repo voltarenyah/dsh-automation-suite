@@ -1,0 +1,53 @@
+{
+  "id": "get-alarmstate",
+  "name": "Get_AlarmState",
+  "summary": "Output alarm status",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Alarm",
+      "declaration": "Input",
+      "description": "Instance of the instruction \"Generate program alarm with associated values\" Alarm.Messagetype = Alarm_AP, the the bit Ac has either the signal status 0 or 1 and the bit Ag has the signal status 1 not active: 0x86 (1000 0110) active/not acknowledged: 0x85 (1000 0101) active/acknowledged: 0x87 (1000 0111) outgoing/not acknowledged: 0x84 (1000 0100) Alarm.Messagetype = Notify_AP, the bits Ac and Ag both have the signal state 1. not active: 0x86 (1000 0110) active: 0x87 (1000 0111) Alarm.Messagetype = Inforeport_AP, the bits Ac and Ag both have the signal status 1 not active: 0x86 (1000 0110) (temporarily) active:0x87 (1000 0111) If the alarm is not active, bit S always has the signal state 0.",
+      "dataType": "ALARM_BASE",
+      "memoryArea": "D"
+    },
+    {
+      "name": "AlarmState",
+      "declaration": "Output",
+      "description": "Status of the alarm as a bit array",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display the status, you should therefore copy STATUS to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/52036015243.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Alarms (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

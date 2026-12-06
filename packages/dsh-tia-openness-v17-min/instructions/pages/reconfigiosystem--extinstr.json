@@ -1,0 +1,89 @@
+{
+  "id": "reconfigiosystem--extinstr",
+  "name": "ReconfigIOSystem",
+  "summary": "Reconfigure IO system",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Edge-triggered control parameter REQ=1: Perform data transfer",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "You control how the instruction works with the MODE parameter. You can find a detailed functional description in the table below. Possible values: 1: Disable all IO devices of the IO system for the conversion phase 2: Reconfigure the IO system according to the data record settings (CTRLREC) 3: Enable all IO devices of the IO system again after reconfiguration",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the PROFINET interface (IO controller)",
+      "dataType": "HW_INTERFACE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CTRLREC",
+      "declaration": "Input",
+      "description": "Data record for controlling the actual configuration of the IO system",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "0: Instruction not yet completed 1: Instruction completed",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Active code: 0: Instruction active 1: Instruction completed",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "0: Instruction completed without error 1: Instruction completed with error",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Result/error code",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERR_INFO",
+      "declaration": "Output",
+      "description": "HW ID of the most recently determined IO device that caused an error.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/68062116363.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "ReconfigIOSystem: Reconfigure IO system (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

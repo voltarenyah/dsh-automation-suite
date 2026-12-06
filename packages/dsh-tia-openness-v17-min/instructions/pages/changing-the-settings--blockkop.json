@@ -1,0 +1,28 @@
+{
+  "id": "changing-the-settings--blockkop",
+  "name": "Changing the settings",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/10866554507.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Settings for LAD"
+    ]
+  },
+  "tiaVersion": "V17"
+}

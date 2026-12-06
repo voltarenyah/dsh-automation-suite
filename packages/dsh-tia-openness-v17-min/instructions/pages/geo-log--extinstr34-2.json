@@ -1,0 +1,68 @@
+{
+  "id": "geo-log--extinstr34-2",
+  "name": "GEO_LOG",
+  "summary": "Determine start address of a module",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "MASTER",
+      "declaration": "Input",
+      "description": "Area ID: 0, if the slot in a centralized configuration is located in: Rack 0 to 3 (for S7-300) or 0 to 21 (for S7-400) 1 to 32: DP master system ID of the associated field device if the slot is located in a field device on PROFIBUS 100 to 115: PROFINET IO system ID of the associated field device if the slot is located in a field device on PROFINET",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "STATION",
+      "declaration": "Input",
+      "description": "Number of the rack if the area identifier = 0. Device number of field device if area ID> 0",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Input",
+      "description": "Slot no.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Input",
+      "description": "Sub-module slot (if no sub-module can be inserted, 0 must be entered here)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Output",
+      "description": "Start address of the module Bit 15 of LADDR indicates whether an input address (bit 15 = 0) or an output address (bit 15 = 1) will be present.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769572363.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Addressing (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "delete-db",
+  "name": "DELETE_DB",
+  "summary": "Delete data block",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ =1: Request to delete the DB with the number in the DB_NUMBER parameter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DB_NUMBER",
+      "declaration": "Input",
+      "description": "Number of the DB to be  deleted",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information (see \"RET_VAL parameter\")",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY =1: The process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41107911179.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Data block functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

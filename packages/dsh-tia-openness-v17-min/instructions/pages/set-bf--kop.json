@@ -1,0 +1,39 @@
+{
+  "id": "set-bf--kop",
+  "name": "SET_BF",
+  "summary": "Set bit field",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "Number of bits to be set",
+      "dataType": "UINT",
+      "memoryArea": "Constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "Output",
+      "description": "Pointer to the first bit to be set.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M In the case of a DB or an IDB, an element of an ARRAY[..] of BOOL"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152262027.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

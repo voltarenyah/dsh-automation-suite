@@ -1,0 +1,52 @@
+{
+  "id": "edge-negative--kop",
+  "name": "--|N|--",
+  "summary": "Scan operand for negative signal edge",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "Signal to be scanned",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "InOut",
+      "description": "Edge memory bit in which the signal state of the previous query is saved.",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/23685631499.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

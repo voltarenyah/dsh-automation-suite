@@ -1,0 +1,52 @@
+{
+  "id": "bitsum--fup-2",
+  "name": "BITSUM",
+  "summary": "Count number of set bits",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Operand whose set bits are counted.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Number of bits to be set",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/38894924555.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

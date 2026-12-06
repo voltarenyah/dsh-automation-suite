@@ -1,0 +1,53 @@
+{
+  "id": "tan--kop",
+  "name": "TAN",
+  "summary": "Form tangent value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Size of angle in radians",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Tangent of the specified angle",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/23910879499.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "date-and-time-of-day--convert15-3",
+  "name": "Date and time-of-day",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgConvert15enUS.zip",
+    "topicPath": "39395688971/39460389643.htm",
+    "tocPath": [
+      "Data type conversion for S7-1500: (S7-1500)",
+      "Explicit conversions (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

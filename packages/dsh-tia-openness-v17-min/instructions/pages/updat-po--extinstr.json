@@ -1,0 +1,46 @@
+{
+  "id": "updat-po--extinstr",
+  "name": "UPDAT_PO",
+  "summary": "Update the process image outputs",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PART",
+      "declaration": "Input",
+      "description": "Number of the process image partition of the outputs to be transferred. Maximum value range (depending on the CPU): 1 <= n <= 31 (means process image partition n)",
+      "dataType": "PIP",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "FLADDR",
+      "declaration": "Output",
+      "description": "Address of the first byte to cause an error  if an access error has occurred.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40894337291.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Process image (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

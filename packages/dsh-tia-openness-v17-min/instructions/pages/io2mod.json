@@ -1,0 +1,47 @@
+{
+  "id": "io2mod",
+  "name": "IO2MOD",
+  "summary": "Determine hardware identifier from an IO address",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "ADDR",
+      "declaration": "Input",
+      "description": "IO address (I, Q, PI, PQ) within a module. Make sure that slice access is not used for the parameter ADDR. If this is the case, incorrect values are output at the LADDR parameter.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code of the instruction.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Output",
+      "description": "Determined hardware identifier (logical address) of the IO module.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41116126731.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

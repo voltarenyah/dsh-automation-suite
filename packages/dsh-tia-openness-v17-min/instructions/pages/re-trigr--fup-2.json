@@ -1,0 +1,40 @@
+{
+  "id": "re-trigr--fup-2",
+  "name": "RE_TRIGR",
+  "summary": "Restart cycle monitoring time",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/19253504139.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)",
+      "Runtime control (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

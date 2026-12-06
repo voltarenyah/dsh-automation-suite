@@ -1,0 +1,82 @@
+{
+  "id": "ctud--fup34-4",
+  "name": "CTUD",
+  "summary": "Count up and down",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "CU",
+      "declaration": "Input",
+      "description": "Count up input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CD",
+      "declaration": "Input",
+      "description": "Count down input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C, P"
+    },
+    {
+      "name": "LD",
+      "declaration": "Input",
+      "description": "Load input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C, P"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value at which the output QU is set. / Value to which the CV output is set with LD = 1.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "QU",
+      "declaration": "Output",
+      "description": "Status of the up counter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "QD",
+      "declaration": "Output",
+      "description": "Status of the down counter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/22231848459.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "IEC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

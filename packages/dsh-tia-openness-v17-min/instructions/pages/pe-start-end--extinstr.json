@@ -1,0 +1,90 @@
+{
+  "id": "pe-start-end--extinstr",
+  "name": "PE_START_END",
+  "summary": "Start and exit energy-saving mode",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "START",
+      "declaration": "Input",
+      "description": "Transmitting the PE command \"Start_Pause\" to the PE entity with the address set at parameter ID.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "END",
+      "declaration": "Input",
+      "description": "Transmitting the PE command \"End_Pause\" to the PE entity with the address set at parameter ID.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Address of the PE entity Use the hardware ID of the head module for a PROFINET IO device. Refer to the system constants of the assigned IO controller for the hardware ID. The name of the head module is composed of the name of the IO device and the suffix [Head] (example: \"IO_Device_1[Head]\"). If the PE entity is an I-device, use the hardware identifier of a transfer area instead.",
+      "dataType": "HW_ SUBMODULE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PAUSE_TIME",
+      "declaration": "Input",
+      "description": "Planned pause duration. Range: T#1MS to T#24D20H31M23S647MS Start value: T#0MS",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "VALID",
+      "declaration": "Output",
+      "description": "PE command successfully sent.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "PE command still being processed.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Error occurred during processing. The error message is output at the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Block status / error number (see \"STATUS parameter\")",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "PE_MODE_ID",
+      "declaration": "Output",
+      "description": "Identification number of energy-saving mode (energy-saving level for the duration of the pause).",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41032016651.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "IO controller (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

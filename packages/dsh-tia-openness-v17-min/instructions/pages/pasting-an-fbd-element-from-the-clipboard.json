@@ -1,0 +1,28 @@
+{
+  "id": "pasting-an-fbd-element-from-the-clipboard",
+  "name": "Pasting an FBD element from the clipboard",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/19737585803.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Editing FBD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

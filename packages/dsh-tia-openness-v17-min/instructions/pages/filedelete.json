@@ -1,0 +1,61 @@
+{
+  "id": "filedelete",
+  "name": "FileDelete",
+  "summary": "Delete file on the memory card",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter Request Processing is started on a rising edge at REQ.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Name",
+      "declaration": "Input",
+      "description": "Path and name of the file to be deleted",
+      "dataType": "STRING"
+    },
+    {
+      "name": "Done",
+      "declaration": "Output",
+      "description": "Status parameter 1: The instruction has been executed successfully.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter 0: The instruction is currently not being executed. 1: The instruction is currently being executed.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error 1: An error occurred during execution of the instruction. For detailed information, see the \"Status\" parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "WORD"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/125735108747.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "File handling (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "t-diff--extinstr34-2",
+  "name": "T_DIFF",
+  "summary": "Time difference",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Minuend",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Subtrahend",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Difference in the TIME format.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634782347.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

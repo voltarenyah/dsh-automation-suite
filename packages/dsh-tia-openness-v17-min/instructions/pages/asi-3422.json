@@ -1,0 +1,84 @@
+{
+  "id": "asi-3422",
+  "name": "ASi_3422",
+  "summary": "Control AS-i master behavior",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "ACT",
+      "declaration": "Input",
+      "description": "The command processing by the function occurs level-triggered, meaning that a command processing will be started if a call is not already being processed as long as ACT = 1 is active.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STARTUP",
+      "declaration": "Input",
+      "description": "The instruction will indicate a CPU startup with STARTUP = 1. After the first run, the function STARTUP must be reset by the user.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Module start address The module start address is to be determined using the information regarding the slot-oriented issuing of addresses to signal modules.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SEND",
+      "declaration": "Input",
+      "description": "Send buffer The parameter refers to a memory area in which the command is to be specified by the user, for example: P#DB20.DBX 20.0 Byte 10.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECV",
+      "declaration": "Input",
+      "description": "Receive buffer This buffer is only relevant for commands which deliver answer data. The parameter refers to a memory area in which a command answer is stored. The length of the data area parameterized here is irrelevant, for example: P#DB30.DBX 20.0 Byte 1",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "DONE = 1 signals ‘job complete without error'.",
+      "dataType": "BOOL",
+      "memoryArea": "Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "ERROR = 1 signals ‘job complete with errors'.",
+      "dataType": "BOOL",
+      "memoryArea": "Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "InOut",
+      "description": "1. Word: Job status / error code (see following table); an error code will be generated for 'job complete with error' for more specific error description. 2. Word: Is required by the instruction for internal purposes and may not be changed. For instruction calls to different logical addresses (LADDR) different double words must be assigned for the parameter STATUS.",
+      "dataType": "DWORD",
+      "memoryArea": "M, D"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/20956669835.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)",
+      "ASi (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

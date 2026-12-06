@@ -1,0 +1,27 @@
+{
+  "id": "ws-rules",
+  "name": "WS_RULES",
+  "summary": "Rule DB for converting the base time to local time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19854891019.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Local time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

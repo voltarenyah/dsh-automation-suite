@@ -1,0 +1,21 @@
+{
+  "id": "lad--kop",
+  "name": "LAD",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10867183243.htm",
+    "tocPath": []
+  },
+  "tiaVersion": "V17"
+}

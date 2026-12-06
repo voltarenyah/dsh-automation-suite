@@ -1,0 +1,47 @@
+{
+  "id": "t-add--extinstr34-2",
+  "name": "T_ADD",
+  "summary": "Add times",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Time in the DT (DATE_AND_TIME) format.",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Duration to be added in the TIME format.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Result of the addition in the DT (DATE_AND_TIME) format.",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634764427.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

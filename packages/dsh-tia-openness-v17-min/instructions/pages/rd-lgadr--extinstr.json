@@ -1,0 +1,76 @@
+{
+  "id": "rd-lgadr--extinstr",
+  "name": "RD_LGADR",
+  "summary": "Determine IO addresses from the hardware identifier",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Is not evaluated",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the module or the submodule.",
+      "dataType": "HW_ANY",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PEADDR",
+      "declaration": "Output",
+      "description": "Field for the PI addresses with the Array of WORD data type Note: The field has to lie in the non-optimized memory area.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PECOUNT",
+      "declaration": "Output",
+      "description": "Number of returned PI addresses",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PAADDR",
+      "declaration": "Output",
+      "description": "Field for the PQ addresses with the Array of WORD data type Note: The field has to lie in the non-optimized memory area.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PACOUNT",
+      "declaration": "Output",
+      "description": "Number of returned PQ addresses",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/46078548747.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)",
+      "Legacy (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

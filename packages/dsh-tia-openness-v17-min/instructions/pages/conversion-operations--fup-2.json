@@ -1,0 +1,23 @@
+{
+  "id": "conversion-operations--fup-2",
+  "name": "Conversion operations",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10867093643.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

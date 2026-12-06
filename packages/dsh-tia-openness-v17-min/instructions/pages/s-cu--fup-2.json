@@ -1,0 +1,81 @@
+{
+  "id": "s-cu--fup-2",
+  "name": "S_CU",
+  "summary": "Assign parameters and count up",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter of the instruction The number of counters depends on the CPU.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    },
+    {
+      "name": "CU",
+      "declaration": "Input",
+      "description": "Count up input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "S",
+      "declaration": "Input",
+      "description": "Input for presetting counter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Preset counter value (C#0 to C#999)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value (hexadecimal)",
+      "dataType": "WORD, S5TIME, DATE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV_BCD",
+      "declaration": "Output",
+      "description": "Current counter value (BCD format)",
+      "dataType": "WORD, S5TIME, DATE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Status of the counter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/38887538699.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

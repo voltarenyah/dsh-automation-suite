@@ -1,0 +1,53 @@
+{
+  "id": "reseti--fup34-2",
+  "name": "RESETI",
+  "summary": "Reset byte array",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "S_BYTE",
+      "declaration": "Input",
+      "description": "Pointer to the first byte of the range whose bits are to be reset For area-crossing, indirect register addressing, the pointer must be specified in double-word format.",
+      "dataType": "POINTER",
+      "memoryArea": "P or constant"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Size of the array whose bits are to be reset. The array is specified by the number of bits as a multiple of 8 (for example 8, 16, 24 etc.).",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282714251.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

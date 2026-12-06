@@ -1,0 +1,47 @@
+{
+  "id": "led",
+  "name": "LED",
+  "summary": "Read LED status",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the CPU or interface The number is assigned automatically and is stored in the properties of the CPU or interface in the hardware configuration ( CPU name + ∼Common ).",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, L or constant"
+    },
+    {
+      "name": "LED",
+      "declaration": "Input",
+      "description": "Identification number of the LED: 1: STOP/RUN 2: ERROR 3: MAINT (maintenance) 5: Link (green) 6: Rx/Tx (yellow)",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of LED",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17037657099.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

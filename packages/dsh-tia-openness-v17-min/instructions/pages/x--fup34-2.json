@@ -1,0 +1,32 @@
+{
+  "id": "x--fup34-2",
+  "name": "X",
+  "summary": "EXCLUSIVE OR logic operation",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "The operand indicates the bit whose signal state will be queried.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19273508619.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

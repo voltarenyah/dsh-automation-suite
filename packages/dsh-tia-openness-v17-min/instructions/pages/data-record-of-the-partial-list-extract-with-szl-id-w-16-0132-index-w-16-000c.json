@@ -1,0 +1,27 @@
+{
+  "id": "data-record-of-the-partial-list-extract-with-szl-id-w-16-0132-index-w-16-000c",
+  "name": "Data record of the partial list extract with SZL-ID W#16#0132 index W#16#000C",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19551334411.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)",
+      "System status list (S7-300, S7-400)",
+      "SSL ID W#16#xy32 - Communication status data (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

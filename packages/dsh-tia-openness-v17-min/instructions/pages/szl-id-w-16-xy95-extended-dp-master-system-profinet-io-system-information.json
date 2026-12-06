@@ -1,0 +1,26 @@
+{
+  "id": "szl-id-w-16-xy95-extended-dp-master-system-profinet-io-system-information",
+  "name": "SZL-ID W#16#xy95 - extended DP master system / PROFINET IO system information",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19556623883.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)",
+      "System status list (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

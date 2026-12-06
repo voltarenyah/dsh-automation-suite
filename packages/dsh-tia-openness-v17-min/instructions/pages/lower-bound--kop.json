@@ -1,0 +1,61 @@
+{
+  "id": "lower-bound--kop",
+  "name": "LOWER_BOUND",
+  "summary": "Read out low ARRAY limit",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ARR",
+      "declaration": "Input",
+      "description": "ARRAY of which the variable low limit is to be read.",
+      "dataType": "ARRAY​[*]",
+      "memoryArea": "FB => Section InOut FC => Sections Input and InOut"
+    },
+    {
+      "name": "DIM",
+      "declaration": "Input",
+      "description": "Dimension of the ARRAY of which the variable low limit is to be read.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/81576807307.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "ARRAY[*] (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

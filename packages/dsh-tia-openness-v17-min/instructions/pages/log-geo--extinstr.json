@@ -1,0 +1,82 @@
+{
+  "id": "log-geo--extinstr",
+  "name": "LOG_GEO",
+  "summary": "Determine slot from hardware identifier",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the module for which the slot is to be determined.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "AREA",
+      "declaration": "Output",
+      "description": "The area ID indicates how the remaining output parameters are to be interpreted: 0: central device 2: PROFIBUS DP / PROFINET IO",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MASTER",
+      "declaration": "Output",
+      "description": "With AREA = 0: 0: If the slot is located in one of the racks (central device). With AREA = 2: 1 to 32: DP master system ID of the associated field device if the slot is located in a field device on PROFIBUS 100 to 115: PROFINET IO system ID of the associated field device if the slot is located in a field device on PROFINET",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATION",
+      "declaration": "Output",
+      "description": "With MASTER = 0: Number of the rack With MASTER > 0: Station number of the field device",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Output",
+      "description": "Slot number",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Output",
+      "description": "Number of the submodule",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OFFSET",
+      "declaration": "Output",
+      "description": "The OFFSET parameter is not output by the instruction (always \"0\").",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41116178443.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)",
+      "Legacy (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

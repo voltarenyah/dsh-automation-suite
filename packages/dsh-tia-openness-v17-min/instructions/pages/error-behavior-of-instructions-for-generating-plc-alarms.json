@@ -1,0 +1,26 @@
+{
+  "id": "error-behavior-of-instructions-for-generating-plc-alarms",
+  "name": "Error behavior of instructions for generating PLC alarms",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19185448971.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Instructions for generating PLC alarms without instance DB (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

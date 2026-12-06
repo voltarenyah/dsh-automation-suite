@@ -1,0 +1,76 @@
+{
+  "id": "acos--fup-2",
+  "name": "ACOS",
+  "summary": "Form arccosine value",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Cosine value",
+      "dataType": "Floating-point numbers",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Size of the angle in radians",
+      "dataType": "Floating-point numbers",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/23463418635.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

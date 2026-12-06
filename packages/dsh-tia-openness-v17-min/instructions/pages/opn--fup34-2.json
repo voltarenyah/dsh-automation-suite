@@ -1,0 +1,32 @@
+{
+  "id": "opn--fup34-2",
+  "name": "OPN",
+  "summary": "Open global data block",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<data block>",
+      "declaration": "Input",
+      "description": "Data block to be opened",
+      "dataType": "DB_ANY",
+      "memoryArea": "-"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282443147.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

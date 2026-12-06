@@ -1,0 +1,31 @@
+{
+  "id": "visualization-of-the-comparison-result-for-lad-fbd",
+  "name": "Visualization of the comparison result for LAD/FBD",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/13212752651.htm",
+    "tocPath": [
+      "Comparing PLC programs",
+      "Comparing blocks",
+      "Performing detailed block comparisons",
+      "Visualization of the comparison result"
+    ]
+  },
+  "tiaVersion": "V17"
+}

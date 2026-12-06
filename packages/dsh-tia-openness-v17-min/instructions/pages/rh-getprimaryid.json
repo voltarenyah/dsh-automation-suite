@@ -1,0 +1,31 @@
+{
+  "id": "rh-getprimaryid",
+  "name": "RH_GetPrimaryID",
+  "summary": "Determining the redundancy ID of the primary CPU",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Ret_Val",
+      "declaration": "Output",
+      "description": "Return value",
+      "dataType": "INT"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/108238718603.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "R/H system (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

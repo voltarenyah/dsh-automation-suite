@@ -1,0 +1,48 @@
+{
+  "id": "dpwr-dat--extinstr",
+  "name": "DPWR_DAT",
+  "summary": "Write consistent data of a DP standard slave",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware ID of the module to which the data is to be written. The hardware identifier can be found in the system constants.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, L or constant"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Input",
+      "description": "Source area for the user data to be  written.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/18361953291.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

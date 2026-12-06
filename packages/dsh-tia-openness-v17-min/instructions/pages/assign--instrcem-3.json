@@ -1,0 +1,34 @@
+{
+  "id": "assign--instrcem-3",
+  "name": "=",
+  "summary": "Assignment",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Operand whose signal state is queried.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/131045274251.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "Cause instructions (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

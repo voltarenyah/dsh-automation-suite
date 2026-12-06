@@ -1,0 +1,88 @@
+{
+  "id": "ctd--fup-2",
+  "name": "CTD",
+  "summary": "Count down",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "CD",
+      "declaration": "Input",
+      "description": "Count input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LD",
+      "declaration": "Input",
+      "description": "Load input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, T, C, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value to which the CV output is set with LD = 1.",
+      "dataType": "Integers",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Counter status",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value",
+      "dataType": "Integers, CHAR, WCHAR, DATE",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10488892811.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

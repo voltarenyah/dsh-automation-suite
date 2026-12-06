@@ -1,0 +1,40 @@
+{
+  "id": "t-conv--extinstr34-2",
+  "name": "T_CONV",
+  "summary": "Convert times and extract",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Value to be converted. The data format of the tag for parameter IN must match the data type selected using the instruction box.",
+      "dataType": "DT, S5TIME, TIME",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Result of the conversion. The data format of the tag for parameter OUT must match the data type selected using the instruction box.",
+      "dataType": "DATE, INT, TOD, TIME, S5TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634761867.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

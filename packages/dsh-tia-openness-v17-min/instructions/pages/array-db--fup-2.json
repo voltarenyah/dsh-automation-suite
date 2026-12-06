@@ -1,0 +1,23 @@
+{
+  "id": "array-db--fup-2",
+  "name": "ARRAY DB",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/52728713739.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

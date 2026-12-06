@@ -1,0 +1,41 @@
+{
+  "id": "getblockname",
+  "name": "GetBlockName",
+  "summary": "Read out name of the block",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "SIZE",
+      "declaration": "Input",
+      "description": "Limits the number of characters output at the RET_VAL parameter. SIZE > 0: GetBlockName returns the first SIZE characters of the name. SIZE = 0: GetBlockName returns the entire name. SIZE < 0: GetBlockName returns the last SIZE characters of the name.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Read name of the program block",
+      "dataType": "WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/56778130443.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "Runtime information (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

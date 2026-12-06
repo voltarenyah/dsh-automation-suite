@@ -1,0 +1,28 @@
+{
+  "id": "inserting-networks--blockkop",
+  "name": "Inserting networks",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/81179116171.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Working with networks"
+    ]
+  },
+  "tiaVersion": "V17"
+}

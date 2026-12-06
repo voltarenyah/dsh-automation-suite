@@ -1,0 +1,55 @@
+{
+  "id": "set-tint--extinstr34-2",
+  "name": "SET_TINT",
+  "summary": "Set time-of-day interrupt",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Number of the OB started at the time SDT +  multiple of PERIOD (OB 10 to OB 17).",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SDT",
+      "declaration": "Input",
+      "description": "Start date and time: the seconds and  milliseconds of the specified start time are  ignored and set to 0. If you want to set a monthly start of a time-of-day interrupt OB, you can only use the days 1, 2, ... 28 as a start date.",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "PERIOD",
+      "declaration": "Input",
+      "description": "Periods from start point SDT onwards: W#16#0000 = once W#16#0201 = once every minute W#16#0401 = once hourly W#16#1001 = once daily W#16#1201 = once weekly W#16#1401 = once monthly W#16#1801 = once yearly W#16#2001 = at month's end",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs during execution of the instruction, the actual parameter of RET_VAL contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16637181195.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Time-of-day interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "program-example-for-file-handling",
+  "name": "Program example for file handling",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/120220682251.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "File handling (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

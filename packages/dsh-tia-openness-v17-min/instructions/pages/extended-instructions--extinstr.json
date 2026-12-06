@@ -1,0 +1,22 @@
+{
+  "id": "extended-instructions--extinstr",
+  "name": "Extended instructions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/15889165323.htm",
+    "tocPath": []
+  },
+  "tiaVersion": "V17"
+}

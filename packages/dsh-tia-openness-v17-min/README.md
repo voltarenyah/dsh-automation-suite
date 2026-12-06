@@ -931,6 +931,34 @@ web_page_generate({
 
 ---
 
+## 6.5 指令索引（随包分发的离线副本）
+
+模型写 PLC 程序时，现在的做法是模仿已有的块 XML。要让它**在没有参照块的情况下**也挑对指令，第一步得让它能"按名字找指令、看这个指令的参数"。这件事在人这边是「指令列表 → F1」。F1 的内容在 TIA 安装目录里（`Portal V17/Help/en-US/*.zip`），插件不能依赖它：路径随安装变，没装 TIA 的机器上什么都读不到。所以这里把帮助主题**离线规范化一次**，产物随包提交：
+
+```
+instructions/index.json        每个帮助主题一行：名称、一句功能、适用 CPU、语言、来源
+instructions/pages/<id>.json   该指令的参数表（结构化字段，不是散文）
+instructions/manifest.json     构建记录：源目录、包清单、各包主题数
+```
+
+**为什么只有参数表、没有正文**：`Description` / `Example` 是 Siemens 手册正文，把它打进可分发 bundle 是否合规还没有结论（[`docs/decisions.md`](docs/decisions.md) **D40**）。默认取安全口径——索引、参数表、以及我们自己的摘要进包，散文只在显式传 `--with-prose` 时写到被 gitignore 的 `instructions/.prose/`，**从不提交、从不随包**。这一条等用户最终确认后才改变。
+
+**版本与语言**：索引只从 **V17** 帮助构建（与本插件支持的 TIA 版本一一对应，`--check` 会拒绝其它版本）。中文帮助目录里**没有指令包**，所以这里的指令原文一律是英文；要给中文只有我们自己写摘要，那是另一件事。
+
+```powershell
+npm run instructions:build              # 需要本机 TIA V17；重建 instructions/
+npm run instructions:build -- --with-prose   # 另外写 instructions/.prose/（不提交）
+npm run instructions:check              # 离线校验已提交的产物；已并入 npm run check
+```
+
+- 构建器读 12 个指令帮助包（LAD / FBD / 扩展 / 转换 / 比较 / CEM 等），共 **1466 个主题、1235 条指令、848 条带参数表**。
+- 某个声明的帮助包缺失时 `--build` **直接报错退出**，不会静默生成残缺索引；`TIA_V17_HELP_DIR` 可覆盖帮助目录。
+- 加一个帮助包 = 在 `scripts/knowledge/build-instructions.mjs` 的 `PACKAGES` 里加一行，不用改解析代码。
+- 参数表的 CPU 分列（`Data type` / `Memory area` 在 S7-1200 与 S7-1500 下不同）会被展开成 `byCpu`，同时保留一个通用值。
+- 指令的 **XML 写法不在这些文件里**：帮助只讲引脚含义，不讲 `<Part Name=… Version=…>` 怎么编码。那部分是 `instructions/enhance/<name>.md` 的职责（见 D36），由指令实验室项目产出。
+
+---
+
 ## 7. 测试
 
 ```powershell
@@ -952,6 +980,7 @@ npm run test:controller  # 只跑 C# 控制器自检
 | `07-skills-registry.test.mjs` | **知识库（真实注册表）**：把 `@deepseek-ai/dsh-skill` 的真实 `SkillRegistry` 挂到裸 cordis context 上（**不需要**工具注册表，因为宿主行已不含工具），验证 candidate 被真实校验接受、重名注册被拒、`get()` 能加载、`renderSkillContent` 带上 base directory、卸载宿主行后目录项消失 |
 | `08-access-service.test.mjs` | **服务缝**：`engineeringAccess` 每个方法发送与对应工具相同的操作与参数、族信封摊平、截断如实上报、`closeProject` 必须显式给 `dryRun`、操作级失败回数据而传输级失败抛出；宿主行发布内部 `tiaOpennessRuntime` 缝（恰好三个成员）且卸载后消失 |
 | `09-two-rows.test.mjs` | **两行接线的真实服务图**：把两行当**兄弟插件**挂在裸 cordis `Context` 上（只有记录用的 `tools` 服务），断言工具行的 `inject` 由宿主行满足、跨行读到 `tiaOpennessRuntime` 并注册同名同序的 39 个工具；宿主行自己一个工具都不注册，卸载后缝消失 |
+| `35-instruction-index.test.mjs` | **指令索引**：已提交的 `instructions/` 非空、每条字段齐全、id 唯一且是 slug、全部标 V17；`pages/` 与 `index.json` 1:1；**任何页面都不得携带西门子散文**（D40）；TON 的 IN/PT/Q/ET 与 S7-1200/S7-1500 分列被正确展开（`PT` 在 1500 下接受 `LTIME`）；LEN / CONCAT / `CMP >=` 存在且有参数表；符号命名的主题（触点、线圈）拿到可读 id 而不是哈希；`verify()` 在干净树上返回空、给某个页面塞进 `description` 后报错 |
 
 C# 控制器自检（无需 TIA Portal，20 项）：
 

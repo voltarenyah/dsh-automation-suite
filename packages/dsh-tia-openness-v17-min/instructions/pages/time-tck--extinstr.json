@@ -1,0 +1,33 @@
+{
+  "id": "time-tck--extinstr",
+  "name": "TIME_TCK",
+  "summary": "Read system time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "The RET_VAL parameter contains  the read system time in the range  from 0 to 2 31 -1 ms.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40845292043.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)",
+      "Time-of-day functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

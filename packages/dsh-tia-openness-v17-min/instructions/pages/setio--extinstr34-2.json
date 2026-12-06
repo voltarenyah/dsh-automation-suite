@@ -1,0 +1,54 @@
+{
+  "id": "setio--extinstr34-2",
+  "name": "SETIO",
+  "summary": "Transfer process image",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Low word: logical address of the DP slave/PROFINET IO component (module or sub-module) High word: irrelevant",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Input",
+      "description": "irrelevant",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Contains the error information of \" DPWR_DAT \" in the form DW#16#40xxxx00",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUTPUTS",
+      "declaration": "InOut",
+      "description": "Source area for the data to be written. It must have the same length as the area that you configured for the selected DP slave/PROFINET IO component. Only the BYTE data type is permitted.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16636109707.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

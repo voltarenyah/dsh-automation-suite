@@ -1,0 +1,26 @@
+{
+  "id": "introduction-to-generating-plc-alarms-with-instructions--extinstr34-2",
+  "name": "Introduction to generating PLC alarms with instructions",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19186783499.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Instructions for generating PLC alarms without instance DB (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

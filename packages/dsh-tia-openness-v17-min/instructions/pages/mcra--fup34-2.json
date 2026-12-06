@@ -1,0 +1,24 @@
+{
+  "id": "mcra--fup34-2",
+  "name": "MCRA",
+  "summary": "Enable MCR range",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282653579.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

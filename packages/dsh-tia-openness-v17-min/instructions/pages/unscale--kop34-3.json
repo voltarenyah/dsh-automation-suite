@@ -1,0 +1,81 @@
+{
+  "id": "unscale--kop34-3",
+  "name": "UNSCALE",
+  "summary": "Unscale",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Input",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value to be unscaled to an integer value",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "HI_LIM",
+      "declaration": "Input",
+      "description": "High limit",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "LO_LIM",
+      "declaration": "Input",
+      "description": "Low limit",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "BIPOLAR",
+      "declaration": "Input",
+      "description": "Indicates whether the value at the IN parameter is to be interpreted as bipolar or unipolar. The parameter can assume the following values: 1: Bipolar 0: Unipolar",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270963723.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Conversion operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "effect-instructions",
+  "name": "Effect instructions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/127641376139.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

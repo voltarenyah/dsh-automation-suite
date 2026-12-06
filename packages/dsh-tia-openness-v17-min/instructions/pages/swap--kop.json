@@ -1,0 +1,79 @@
+{
+  "id": "swap--kop",
+  "name": "SWAP",
+  "summary": "Swap",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Operand whose bytes are swapped.",
+      "memoryArea": "I, Q, M, D, L or, P constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "WORD, DWORD"
+        },
+        "S7-1500": {
+          "dataType": "WORD, DWORD, LWORD"
+        }
+      },
+      "dataType": "WORD, DWORD"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "WORD, DWORD"
+        },
+        "S7-1500": {
+          "dataType": "WORD, DWORD, LWORD"
+        }
+      },
+      "dataType": "WORD, DWORD"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152346635.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

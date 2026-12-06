@@ -1,0 +1,32 @@
+{
+  "id": "call--kop34",
+  "name": "---(CALL)",
+  "summary": "Call block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Block>",
+      "declaration": "Output",
+      "description": "Called function",
+      "dataType": "BLOCK_FC",
+      "memoryArea": "-"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19273253899.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

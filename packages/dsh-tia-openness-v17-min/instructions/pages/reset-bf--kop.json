@@ -1,0 +1,39 @@
+{
+  "id": "reset-bf--kop",
+  "name": "RESET_BF",
+  "summary": "Reset bit field",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "Number of bits to be reset",
+      "dataType": "UINT",
+      "memoryArea": "Constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "Output",
+      "description": "Pointer to the first bit to be reset.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M With a DB or an instance DB, an element of an ARRAY[..] of BOOL"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152262667.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

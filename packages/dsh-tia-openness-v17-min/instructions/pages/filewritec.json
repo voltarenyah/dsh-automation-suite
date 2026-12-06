@@ -1,0 +1,86 @@
+{
+  "id": "filewritec",
+  "name": "FileWriteC",
+  "summary": "Write file on the memory card",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter Request Enables writing a file on the memory card with a rising edge.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Name",
+      "declaration": "Input",
+      "description": "Name of the file to be written incl. complete path",
+      "dataType": "STRING"
+    },
+    {
+      "name": "Offset",
+      "declaration": "Input",
+      "description": "Byte offset from which the file is to be written",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "Length",
+      "declaration": "Input",
+      "description": "Length of the area to be written in bytes \"Length\" = 0 means that the entire source area specified with the \"Data\" parameter is written.",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "Done",
+      "declaration": "Output",
+      "description": "1: The instruction has been executed successfully.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction completed or not yet started. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the \"Status\" parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "WORD"
+    },
+    {
+      "name": "ResultLength",
+      "declaration": "Output",
+      "description": "Length of data written in bytes",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "Data",
+      "declaration": "InOut",
+      "description": "Source area Permitted data types: BYTE and Array of BYTE",
+      "dataType": "VARIANT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/101196242059.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "File handling (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "example-of-calculating-an-equation--blockkop",
+  "name": "Example of calculating an equation",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/65853650571.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "LAD programming examples"
+    ]
+  },
+  "tiaVersion": "V17"
+}

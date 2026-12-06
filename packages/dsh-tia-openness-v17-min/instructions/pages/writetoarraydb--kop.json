@@ -1,0 +1,67 @@
+{
+  "id": "writetoarraydb--kop",
+  "name": "WriteToArrayDB",
+  "summary": "Write to ARRAY data block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DB",
+      "declaration": "Input",
+      "description": "Data block to which data is written",
+      "dataType": "DB_ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Element in the DB to which data is written. The specification can be a constant, a global tag or an indexed value.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "VALUE",
+      "declaration": "Input",
+      "description": "Value to be written",
+      "dataType": "VARIANT",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information: If an error occurs during execution of the instruction, an error code is output at the RET_VAL parameter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/52196820491.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "ARRAY DB (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

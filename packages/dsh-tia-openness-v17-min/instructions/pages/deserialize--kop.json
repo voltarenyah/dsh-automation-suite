@@ -1,0 +1,74 @@
+{
+  "id": "deserialize--kop",
+  "name": "Deserialize",
+  "summary": "Deserialize",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SRC_ARRAY",
+      "declaration": "Input",
+      "description": "ARRAY of BYTE or ARRAY of CHAR in which the data stream which is to be deserialized is saved. S7-1500: For optimum performance, do not provide the parameter with a VARIANT pointer.",
+      "dataType": "ARRAY[*] of BYTE 1) or ARRAY of CHAR",
+      "memoryArea": "I, Q, D, block interface of an FB (the sections Input, Output, Static and Temp are possible). no I/O data"
+    },
+    {
+      "name": "DEST_VARIABLE",
+      "declaration": "InOut",
+      "description": "Tag to which the deserialized data is to be written. S7-1500: For optimum performance, do not provide the parameter with a VARIANT pointer.",
+      "dataType": "all data types",
+      "memoryArea": "I, Q, D, block interface of an FB, no I/O data"
+    },
+    {
+      "name": "POS",
+      "declaration": "InOut",
+      "description": "The operand at the POS parameter stores the index of the first byte based on the number of bytes occupied by the converted customer data. The POS parameter is calculated zero-based.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "1) Possible for a CPU of the S7-1200 series as of firmware version >= 4.2, and for a CPU of the S7-1500 series as of firmware version >= 2.0.",
+      "declaration": "1) Possible for a CPU of the S7-1200 series as of firmware version >= 4.2, and for a CPU of the S7-1500 series as of firmware version >= 2.0.",
+      "description": "1) Possible for a CPU of the S7-1200 series as of firmware version >= 4.2, and for a CPU of the S7-1500 series as of firmware version >= 2.0.",
+      "dataType": "1) Possible for a CPU of the S7-1200 series as of firmware version >= 4.2, and for a CPU of the S7-1500 series as of firmware version >= 2.0.",
+      "memoryArea": "1) Possible for a CPU of the S7-1200 series as of firmware version >= 4.2, and for a CPU of the S7-1500 series as of firmware version >= 2.0."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/59069253771.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

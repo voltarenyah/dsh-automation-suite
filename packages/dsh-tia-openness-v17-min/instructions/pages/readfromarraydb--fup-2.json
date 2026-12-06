@@ -1,0 +1,74 @@
+{
+  "id": "readfromarraydb--fup-2",
+  "name": "ReadFromArrayDB",
+  "summary": "Read from ARRAY data block",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DB",
+      "declaration": "Input",
+      "description": "Data block that is read",
+      "dataType": "DB_ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Element in the DB that is read. The specification can be a constant, a global tag or an indexed value.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "VALUE",
+      "declaration": "Output 1)",
+      "description": "Value that is read and output",
+      "dataType": "VARIANT",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information: If an error occurs during execution of the instruction, an error code is output at the RET_VAL parameter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "1) The VALUE parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "declaration": "1) The VALUE parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "description": "1) The VALUE parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "dataType": "1) The VALUE parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface.",
+      "memoryArea": "1) The VALUE parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/52728717195.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "ARRAY DB (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

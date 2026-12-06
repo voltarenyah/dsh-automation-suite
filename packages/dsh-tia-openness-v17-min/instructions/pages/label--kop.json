@@ -1,0 +1,24 @@
+{
+  "id": "label--kop",
+  "name": "LABEL",
+  "summary": "Jump label",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/39590094987.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

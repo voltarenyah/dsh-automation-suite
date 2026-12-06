@@ -1,0 +1,26 @@
+{
+  "id": "program-example-of-i-m-data-record-with-read-rdrec",
+  "name": "Program example of I&M data record with read RDREC",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/84901684619.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "RDREC: Read data record (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

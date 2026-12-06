@@ -1,0 +1,69 @@
+{
+  "id": "alarm-dq",
+  "name": "ALARM_DQ",
+  "summary": "Create acknowledgeable PLC alarms",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "SIG",
+      "declaration": "Input",
+      "description": "The alarm triggering signal",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Data channel for alarms: W#16#EEEE",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EV_ID",
+      "declaration": "Input",
+      "description": "Alarm number (not allowed: 0)",
+      "dataType": "C_ALARM_S",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMP_ID",
+      "declaration": "Input",
+      "description": "component identifier (not permitted: 0); ID for the subsystem to which the corresponding alarm is assigned Recommended values: Low word: 1 to 65535 High word: 0 You will not have any problems with the SIEMENS program package if you comply with these recommendations.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SD",
+      "declaration": "Input",
+      "description": "Associated value Maximum length: 12 bytes Only the BOOL data types are permitted (not permitted: bit array), BYTE, CHAR, WORD, INT, DWORD, DINT, REAL, DATE, TOD, TIME, S5TIME, DATE_AND_TIME",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, T, C"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Display",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16781643787.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Instructions for generating PLC alarms without instance DB (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

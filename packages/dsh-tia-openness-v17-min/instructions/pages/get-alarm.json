@@ -1,0 +1,116 @@
+{
+  "id": "get-alarm",
+  "name": "Get_Alarm",
+  "summary": "Read pending alarm",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN *)",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO *)",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OperateMode",
+      "declaration": "Input",
+      "description": "There are three possible values: 1: Logon 2: Read out data 3: Logoff",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DataMode",
+      "declaration": "Input",
+      "description": "There are four different possible values: 0: Only the column titles are read out (Producer-ID, ID_1, ID_2, Prio, Timestamp, State) 1: The column headers and the alarm text is read out including associated values. 2: The column headers, the alarm text including associated values and the information text are read out. 3: The column headers, the alarm text including associated values, the information text and the additional alarm texts are read out.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DispClassNr (Display class number)",
+      "declaration": "Input",
+      "description": "You can define up to 32 different display classes: 0 ... 16: User-defined display classes that can be set on the HMI device 257: System diagnostics 259: Security If you do not use the parameter, the first value (index 0 in the ARRAY) retains the default value 65535. This means that all display classes will be reported to you. Note: If you do not want to read display class 0, assign the value 256 to all unused indexes in the ARRAY. A change to the display class is only taken into account if the logon is successful (OperateMode = 1).",
+      "dataType": "ARRAY[0..31] of UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Lcid (Local ID)",
+      "declaration": "Input",
+      "description": "There are different possible values: 0: All languages 1: First language with the lowest LC number 2: First language plus second language with the second lowest LC number 3: All languages or: Enter the exact LC number to select a specific language.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Data",
+      "declaration": "InOut",
+      "description": "Target range for the alarm data that was read. Alarm text structure from the PLC data type \"AlarmData\" according to the value at the \"DataMode\" parameter.",
+      "dataType": "\"AlarmData\"",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DataReady",
+      "declaration": "Output",
+      "description": "Status parameter: 0: No data is available. 1: The data is available. The data is valid until the next call of the instruction. Therefore, it must be processed in the same program cycle, e.g. using a move instruction.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter: 0: The execution of the instruction has not yet been started or the asynchronous processing was completed. Additional information on the processing status can be found in the STATUS parameter. 1: Execution of the instruction not yet complete Further entries exist",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter: 0: No error 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Init",
+      "declaration": "Output",
+      "description": "Status parameter: 0: No action necessary. 1: The storage of the alarm data must be initialized. The alarm data read so far are no longer valid. This might be necessary in the following situations: You have logged on for the first time. The current alarm contents can be read again. The CPU changes from \"STOP\" mode to \"RUN\" mode. Alarms were re-configured and the changes were made by means of \"Download to device\" in \"RUN\" mode, for example, a change in the alarm text structure.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Error and status information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "*): The enable input EN and the enable output ENO are only visible in the programming languages LAD and FBD.",
+      "declaration": "*): The enable input EN and the enable output ENO are only visible in the programming languages LAD and FBD.",
+      "description": "*): The enable input EN and the enable output ENO are only visible in the programming languages LAD and FBD.",
+      "dataType": "*): The enable input EN and the enable output ENO are only visible in the programming languages LAD and FBD.",
+      "memoryArea": "*): The enable input EN and the enable output ENO are only visible in the programming languages LAD and FBD."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/84247586315.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Alarms (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

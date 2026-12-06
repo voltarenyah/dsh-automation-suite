@@ -1,0 +1,24 @@
+{
+  "id": "writing-and-reading-data-records--extinstr",
+  "name": "Writing and reading data records",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/43959832715.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Module parameter assignment (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

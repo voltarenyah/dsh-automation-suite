@@ -1,0 +1,47 @@
+{
+  "id": "rd-sinfo--extinstr34-2",
+  "name": "RD_SINFO",
+  "summary": "Read current OB start information",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "TOP_SI",
+      "declaration": "Output",
+      "description": "Start information of the current OB",
+      "dataType": "STRUCT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "START_UP_SI",
+      "declaration": "Output",
+      "description": "Start information of the startup OB  last started",
+      "dataType": "STRUCT",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767212555.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

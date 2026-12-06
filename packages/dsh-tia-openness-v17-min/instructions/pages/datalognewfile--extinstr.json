@@ -1,0 +1,83 @@
+{
+  "id": "datalognewfile--extinstr",
+  "name": "DataLogNewFile",
+  "summary": "Data log in new file",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Execution of the instruction upon a rising edge.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "RECORDS",
+      "declaration": "Input",
+      "description": "Number of data records in the data log.",
+      "dataType": "UDInt",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "NAME",
+      "declaration": "Input",
+      "description": "File name of the new data log.",
+      "dataType": "VARIANT",
+      "memoryArea": "L, D"
+    },
+    {
+      "name": "ID",
+      "declaration": "InOut",
+      "description": "Object ID of the data log In: ID of the existing data log Out: ID of the new data log",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Instruction was executed successfully.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Execution of the instruction not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display the status, you should therefore copy the STATUS parameter to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, L, D"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17040914699.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Recipes and data logging (S7-1200, S7-1500)",
+      "Data logging (S7-1200, S7-1500)",
+      "DataLogNewFile: Data log in new file (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

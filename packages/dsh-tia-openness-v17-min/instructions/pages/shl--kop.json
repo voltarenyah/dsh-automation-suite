@@ -1,0 +1,88 @@
+{
+  "id": "shl--kop",
+  "name": "SHL",
+  "summary": "Shift left",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Value to be shifted",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Bit strings, integers"
+        }
+      },
+      "dataType": "Bit strings, integers"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of bit positions by which the value is shifted",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, UINT, UDINT"
+        },
+        "S7-1500": {
+          "dataType": "USINT, UINT, UDINT, ULINT"
+        }
+      },
+      "dataType": "USINT, UINT, UDINT"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the instruction",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Bit strings, integers"
+        }
+      },
+      "dataType": "Bit strings, integers"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10748245515.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Shift and rotate (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ton--kop34-5",
+  "name": "TON",
+  "summary": "Generate on-delay",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PT",
+      "declaration": "Input",
+      "description": "Duration of the on-delay The value of the PT parameter must be positive.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Output that is set when the time PT expires.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ET",
+      "declaration": "Output",
+      "description": "Current time value",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/20711073675.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Timer operations (S7-300, S7-400)",
+      "IEC Timers (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

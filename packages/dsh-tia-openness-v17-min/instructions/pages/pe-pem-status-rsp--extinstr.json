@@ -1,0 +1,133 @@
+{
+  "id": "pe-pem-status-rsp--extinstr",
+  "name": "PE_PEM_Status_RSP",
+  "summary": "Generate PEM status as answer",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PE_I_DEV_NEW",
+      "declaration": "Input",
+      "description": "The parameter must be interconnected with the NEW output parameter of the \" PE_I_DEV \" instruction. The auxiliary block is processed if the parameter value is set to \"1\".",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Input",
+      "description": "Service-Request-ID of the PROFIenergy command The parameter must be interconnected with the CMD output parameter of the \" PE_I_DEV \" instruction.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PE_MODE_ID_ Source",
+      "declaration": "Input",
+      "description": "Source and Destination for PEM_STATUS. Values: 0x00: PE_POWER_OFF 0x01 – 0xFE: manufacturer-specific 0xFF: PE_READY_TO_OPERATE",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PE_MODE_ID_ Destination",
+      "declaration": "Input",
+      "description": "Source and Destination for PEM_STATUS. Values: 0x00: PE_POWER_OFF 0x01 – 0xFE: manufacturer-specific 0xFF: PE_READY_TO_OPERATE",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Time_to_Operate 1",
+      "declaration": "Input",
+      "description": "Maximum switch-on time to \"PE_ready_to_operate\". Time_to_operate\" can be used directly for the relevant calculations. The value may be a static maximum, or be calculated dynamically by the PE entity.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Remaining_time_ to_destination 1",
+      "declaration": "Input",
+      "description": "Optional: Time remaining until the requested PE mode. Dynamic value or static maximum value",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Mode_Power_ Consumption 2",
+      "declaration": "Input",
+      "description": "Energy consumption in the current PE mode in [kW].",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Energy_ Consumption_ to_Destination 2",
+      "declaration": "Input",
+      "description": "Energy consumption in the time until the requested PE mode in [kW].",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Energy_ Consumption_ to_operate 2",
+      "declaration": "Input",
+      "description": "Energy consumption from the current PE mode to \"PE_ready_to_operate\" in [kWh].",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACTIVATE",
+      "declaration": "InOut",
+      "description": "The instruction copies the input parameters to the DATA_ERROR_RSP data area at a rising edge at input ACTIVATE. The parameter is then reset by the instruction. The parameter must be set within 10 seconds after a rising edge is detected at parameter NEW of the \" PE_I_DEV \" instruction.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "VALID",
+      "declaration": "InOut",
+      "description": "The parameter must be interconnected with the VALID input of the \" PE_I_DEV \" instruction. The auxiliary block sets the parameter once the response data for the PROFIenergy controller is available and ready for transmission.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DATA_ ERRORRSP",
+      "declaration": "InOut",
+      "description": "Pointer on the data area in which the response data is stored. The parameter is identical to the pointer for DATA_ERRORRSP of the \" PE_I_DEV \" instruction. The addressed data area contains the complete PROFIenergy frame. Minimum length: 244 bytes",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "\"0\": No error \"1\": Error occurred.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "\"0\": No error \"0x80B1\": Error in VARIANT setting, e.g. incorrect range",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "1 If the time period is unlimited, the maximum value \"0xFFFFFFFF\" can be specified. If the time period is \"Zero\", \"0x00\" can be used. 2 If no energy consumption value has been defined, \"0.0\" can be specified.",
+      "declaration": "1 If the time period is unlimited, the maximum value \"0xFFFFFFFF\" can be specified. If the time period is \"Zero\", \"0x00\" can be used. 2 If no energy consumption value has been defined, \"0.0\" can be specified.",
+      "description": "1 If the time period is unlimited, the maximum value \"0xFFFFFFFF\" can be specified. If the time period is \"Zero\", \"0x00\" can be used. 2 If no energy consumption value has been defined, \"0.0\" can be specified.",
+      "dataType": "1 If the time period is unlimited, the maximum value \"0xFFFFFFFF\" can be specified. If the time period is \"Zero\", \"0x00\" can be used. 2 If no energy consumption value has been defined, \"0.0\" can be specified.",
+      "memoryArea": "1 If the time period is unlimited, the maximum value \"0xFFFFFFFF\" can be specified. If the time period is \"Zero\", \"0x00\" can be used. 2 If no energy consumption value has been defined, \"0.0\" can be specified."
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41034791691.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "iDevice / iSlave (S7-1200, S7-1500)",
+      "Auxiliary blocks of the instruction PE_I_DEV (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

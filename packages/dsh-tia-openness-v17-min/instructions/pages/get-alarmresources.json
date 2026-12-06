@@ -1,0 +1,31 @@
+{
+  "id": "get-alarmresources",
+  "name": "Get_AlarmResources",
+  "summary": "Determine the number of available alarm instances",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Number of currently available alarm instances. Note: This value can range from 0 to the maximum value in effect for your CPU type.",
+      "dataType": "UINT"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/135168696331.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Alarms (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

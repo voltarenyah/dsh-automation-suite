@@ -1,0 +1,27 @@
+{
+  "id": "inserting-operands-into-lad-instructions",
+  "name": "Inserting operands into LAD instructions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/10866549131.htm",
+    "tocPath": [
+      "Creating LAD programs"
+    ]
+  },
+  "tiaVersion": "V17"
+}

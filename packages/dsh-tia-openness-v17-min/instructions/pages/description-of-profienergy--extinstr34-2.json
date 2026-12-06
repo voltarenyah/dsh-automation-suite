@@ -1,0 +1,25 @@
+{
+  "id": "description-of-profienergy--extinstr34-2",
+  "name": "Description of PROFIenergy",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/44980633355.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

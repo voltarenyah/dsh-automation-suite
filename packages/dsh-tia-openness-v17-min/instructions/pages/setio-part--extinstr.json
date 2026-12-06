@@ -1,0 +1,68 @@
+{
+  "id": "setio-part--extinstr",
+  "name": "SETIO_PART",
+  "summary": "Write outputs of a submodule",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Hardware ID of the submodule",
+      "dataType": "HW_SUBMODULE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OFFSET",
+      "declaration": "Input",
+      "description": "Number of the first byte to be written in the submodule (smallest possible value: 0).",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Input",
+      "description": "Number of bytes to be written",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error information, if ERROR = TRUE",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Error display: ERROR = TRUE, if an error occurs.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUTPUTS",
+      "declaration": "InOut",
+      "description": "Source range for the data to be written: If the source area is greater than LEN, the first LEN bytes are transferred from OUTPUTS. We recommend that you only use the data type BYTE or ARRAY of BYTE.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40900919307.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

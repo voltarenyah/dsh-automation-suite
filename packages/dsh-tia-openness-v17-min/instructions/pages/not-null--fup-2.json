@@ -1,0 +1,40 @@
+{
+  "id": "not-null--fup-2",
+  "name": "NOT_NULL",
+  "summary": "Check for UNEQUALS NULL pointer",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<operand>",
+      "declaration": "Input",
+      "description": "Operand that is compared for UNEQUALS NULL",
+      "dataType": "VARIANT or REF_TO <data type>",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of comparison",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/58837139339.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

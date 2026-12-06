@@ -1,0 +1,77 @@
+{
+  "id": "variantput--kop",
+  "name": "VariantPut",
+  "summary": "Write VARIANT tag value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SRC",
+      "declaration": "Input",
+      "description": "Tag to be read",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, date and time, character strings, ARRAY elements, PLC data types",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DST",
+      "declaration": "Input",
+      "description": "Result of the instruction",
+      "dataType": "VARIANT",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+        }
+      },
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/59058965259.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

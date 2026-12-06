@@ -1,0 +1,53 @@
+{
+  "id": "bitsum--kop34-3",
+  "name": "BITSUM",
+  "summary": "Count number of set bits",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Operand whose set bits are counted",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Number of set bits",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19273442827.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,103 @@
+{
+  "id": "pe-i-dev--extinstr34-2",
+  "name": "PE_I_DEV",
+  "summary": "Control PROFIenergy commands in the I-Device",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300"
+  ],
+  "parameters": [
+    {
+      "name": "RESET",
+      "declaration": "Input",
+      "description": "Resets the instruction.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Address of the iDevice The address may be taken from the hardware configuration.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "VALID",
+      "declaration": "Input",
+      "description": "The response data for the PROFIenergy controller is ready and can be sent.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD_PARA",
+      "declaration": "Output",
+      "description": "Parameters for: Get mode: PE_mode_ID Get measurement values: List of Measurement_IDs (list of IDs of the tags to be read; either one tag or multiple tags may be read at any given time). Maximum length: 234 bytes",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DATA_ERRORRSP",
+      "declaration": "InOut",
+      "description": "Pointer to the data area containing the acknowledgment data for the PROFIenergy controller. This must correspond to the pointer which is also used with the auxiliary blocks.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Output",
+      "description": "Data record number of the PROFIenergy record (set at 0x80A0)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Output",
+      "description": "Service-Request-ID of the PROFIenergy command in accordance with the PROFIenergy profile (see \"CMD and CMD_MODIFIER parameters\"). Further PE commands (Service-Request-IDs) are possible following extensions of the PROFIenergy profile.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD_ MODIFIER",
+      "declaration": "Output",
+      "description": "PROFIenergy sub-command: Only when CMD=3 or CMD=16; see \"CMD and CMD_MODIFIER parameters\". For all other commands: \"0\". Further sub-commands are possible following extensions of the PROFIenergy profile.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "NEW",
+      "declaration": "Output",
+      "description": "New data available from the PROFIenergy controller.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Command completed with error.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error information (see \"STATUS parameter\").",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/44983456267.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "iDevice / iSlave (S7-300)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

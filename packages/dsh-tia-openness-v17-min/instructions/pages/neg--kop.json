@@ -1,0 +1,79 @@
+{
+  "id": "neg--kop",
+  "name": "NEG",
+  "summary": "Create twos complement",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "SINT, INT, DINT, floating-point numbers"
+        },
+        "S7-1500": {
+          "dataType": "SINT, INT, DINT, LINT, floating-point numbers"
+        }
+      },
+      "dataType": "SINT, INT, DINT, floating-point numbers"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Twos complement of the input value",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "SINT, INT, DINT, floating-point numbers"
+        },
+        "S7-1500": {
+          "dataType": "SINT, INT, DINT, LINT, floating-point numbers"
+        }
+      },
+      "dataType": "SINT, INT, DINT, floating-point numbers"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10625779979.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

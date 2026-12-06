@@ -1,0 +1,61 @@
+{
+  "id": "replace--extinstr",
+  "name": "REPLACE",
+  "summary": "Replace characters in a character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "String with characters to be replaced.",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "String with characters to be inserted.",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "L",
+      "declaration": "Input",
+      "description": "Number of characters to be replaced",
+      "dataType": "BYTE, INT, SINT, USINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "P",
+      "declaration": "Input",
+      "description": "Position of first character to be replaced",
+      "dataType": "BYTE, INT, SINT, USINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Resulting character string",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17024841867.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

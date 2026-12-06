@@ -1,0 +1,24 @@
+{
+  "id": "binary-numbers--convert15-2",
+  "name": "Binary numbers",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgConvert15enUS.zip",
+    "topicPath": "39395688971/39446528267.htm",
+    "tocPath": [
+      "Data type conversion for S7-1500: (S7-1500)",
+      "Explicit conversions (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

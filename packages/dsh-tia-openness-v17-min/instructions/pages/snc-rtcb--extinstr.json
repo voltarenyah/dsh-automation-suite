@@ -1,0 +1,33 @@
+{
+  "id": "snc-rtcb--extinstr",
+  "name": "SNC_RTCB",
+  "summary": "Synchronize slave clocks",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40844024331.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)",
+      "Time-of-day functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

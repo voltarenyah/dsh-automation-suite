@@ -1,0 +1,74 @@
+{
+  "id": "min--kop",
+  "name": "MIN",
+  "summary": "Get minimum",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First input value",
+      "dataType": "Integers, floating-point numbers, DTL, DT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second input value",
+      "dataType": "Integers, floating-point numbers, DTL, DT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "INn",
+      "declaration": "Input",
+      "description": "Additionally inserted inputs whose values are to be compared",
+      "dataType": "Integers, floating-point numbers, DTL, DT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "Integers, floating-point numbers, DTL, DT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "If the IEC check is not activated, you can also use tags with the data types TIME, LTIME, TOD, LTOD, DATE and LDT by selecting a bit string or integer with the same length as the data type of the instruction. (for example, instead of TIME => DINT, UDINT or DWORD = 32 bits).",
+      "declaration": "If the IEC check is not activated, you can also use tags with the data types TIME, LTIME, TOD, LTOD, DATE and LDT by selecting a bit string or integer with the same length as the data type of the instruction. (for example, instead of TIME => DINT, UDINT or DWORD = 32 bits).",
+      "description": "If the IEC check is not activated, you can also use tags with the data types TIME, LTIME, TOD, LTOD, DATE and LDT by selecting a bit string or integer with the same length as the data type of the instruction. (for example, instead of TIME => DINT, UDINT or DWORD = 32 bits).",
+      "dataType": "If the IEC check is not activated, you can also use tags with the data types TIME, LTIME, TOD, LTOD, DATE and LDT by selecting a bit string or integer with the same length as the data type of the instruction. (for example, instead of TIME => DINT, UDINT or DWORD = 32 bits).",
+      "memoryArea": "If the IEC check is not activated, you can also use tags with the data types TIME, LTIME, TOD, LTOD, DATE and LDT by selecting a bit string or integer with the same length as the data type of the instruction. (for example, instead of TIME => DINT, UDINT or DWORD = 32 bits)."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10570936203.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

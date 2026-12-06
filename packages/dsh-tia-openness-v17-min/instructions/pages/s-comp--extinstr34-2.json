@@ -1,0 +1,54 @@
+{
+  "id": "s-comp--extinstr34-2",
+  "name": "S_COMP",
+  "summary": "Compare character strings",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Input tag in the STRING format.",
+      "dataType": "STRING*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Input tag in the STRING format.",
+      "dataType": "STRING*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of comparison",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "declaration": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "description": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "dataType": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type).",
+      "memoryArea": "* Define the maximum length of the character string if you use the data type STRING in the interface declaration for a temporary variable (you will find further information in the description of the data type)."
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634932619.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "String + Char (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

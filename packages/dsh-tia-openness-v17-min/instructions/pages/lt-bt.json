@@ -1,0 +1,52 @@
+{
+  "id": "lt-bt",
+  "name": "LT_BT",
+  "summary": "Calculate base time from local time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "LT",
+      "declaration": "Input",
+      "description": "Local time",
+      "dataType": "DATE_AND_TIME"
+    },
+    {
+      "name": "WS_DAT",
+      "declaration": "Input",
+      "description": "Information on the time zone and daylight saving/standard time adjustment (rule DB) At parameter WS_DAT, use a pointer to a data block of type \" WS_RULES \".",
+      "dataType": "BLOCK_DB"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code",
+      "dataType": "INT"
+    },
+    {
+      "name": "BT",
+      "declaration": "Output",
+      "description": "Base time",
+      "dataType": "DATE_AND_TIME"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634880267.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Local time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

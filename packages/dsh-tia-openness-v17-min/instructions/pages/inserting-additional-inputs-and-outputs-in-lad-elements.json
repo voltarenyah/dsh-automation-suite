@@ -1,0 +1,24 @@
+{
+  "id": "inserting-additional-inputs-and-outputs-in-lad-elements",
+  "name": "Inserting additional inputs and outputs in LAD elements",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/12546343563.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Editing LAD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

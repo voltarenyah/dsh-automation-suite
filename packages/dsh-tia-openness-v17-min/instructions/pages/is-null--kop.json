@@ -1,0 +1,33 @@
+{
+  "id": "is-null--kop",
+  "name": "IS_NULL",
+  "summary": "Check for EQUALS NULL pointer",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Operand that is compared for EQUALS NULL",
+      "dataType": "VARIANT or REF_TO <data type>",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/58830385291.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

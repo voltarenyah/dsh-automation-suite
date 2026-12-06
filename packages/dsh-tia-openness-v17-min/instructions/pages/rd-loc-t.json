@@ -1,0 +1,66 @@
+{
+  "id": "rd-loc-t",
+  "name": "RD_LOC_T",
+  "summary": "Read local time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "INT"
+        }
+      },
+      "dataType": "INT"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Local time",
+      "memoryArea": "I, Q, M, D, L, P *",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DTL"
+        },
+        "S7-1500": {
+          "dataType": "DT, LDT, DTL"
+        }
+      },
+      "dataType": "DTL"
+    },
+    {
+      "name": "* The data types DT and DTL cannot be used for the memory areas: input, output and bit memory.",
+      "declaration": "* The data types DT and DTL cannot be used for the memory areas: input, output and bit memory.",
+      "description": "* The data types DT and DTL cannot be used for the memory areas: input, output and bit memory.",
+      "memoryArea": "* The data types DT and DTL cannot be used for the memory areas: input, output and bit memory.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "* The data types DT and DTL cannot be used for the memory areas: input, output and bit memory."
+        }
+      },
+      "dataType": "* The data types DT and DTL cannot be used for the memory areas: input, output and bit memory."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17022175627.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)",
+      "Time-of-day functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

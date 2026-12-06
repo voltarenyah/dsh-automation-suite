@@ -1,0 +1,81 @@
+{
+  "id": "wsr--kop34",
+  "name": "WSR",
+  "summary": "Save data to shift register",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RESET",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "S_DATA",
+      "declaration": "Input",
+      "description": "Points to the source data element to be shifted to the start address (START). For area-crossing, indirect register addressing, the pointer must be specified in double-word format.",
+      "dataType": "POINTER",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "START",
+      "declaration": "Input",
+      "description": "Points to the start address of the register. For area-crossing, indirect register addressing, the pointer must be specified in double-word format.",
+      "dataType": "POINTER",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Input",
+      "description": "Number of elements to be shifted.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "E_TYPE",
+      "declaration": "Input",
+      "description": "Specifies the data type of the elements to be shifted. The following data types are permitted: W#16#04 = WORD B#16#05 = INT B#16#06 = DWORD B#16#07 = DINT B#16#08 = REAL",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Is set to \"0\" if RESET parameter is active (1) or all elements to be shifted have the value \"0\".",
+      "dataType": "BOOL",
+      "memoryArea": "Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19273426955.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "adding-additional-inputs-and-outputs-to-fbd-elements",
+  "name": "Adding additional inputs and outputs to FBD elements",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/12560682123.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Editing FBD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "x--fup",
+  "name": "X",
+  "summary": "EXCLUSIVE OR logic operation",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "The operand indicates the bit whose signal state will be queried.",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/23436669195.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

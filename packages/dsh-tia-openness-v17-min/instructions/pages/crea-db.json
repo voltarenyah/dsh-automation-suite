@@ -1,0 +1,68 @@
+{
+  "id": "crea-db",
+  "name": "CREA_DB",
+  "summary": "Create data block / retentive",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "LOW_LIMIT",
+      "declaration": "Input",
+      "description": "The lower limit value is the lowest number in the range of numbers that you can assign to your data block.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "UP_LIMIT",
+      "declaration": "Input",
+      "description": "The upper limit value is the highest number in the range of numbers that you can assign to your data block.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "The count value indicates the number of data bytes that you want to reserve for your data block. You must specify an even number of bytes (maximum 65534).",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ATTRIB",
+      "declaration": "Input",
+      "description": "DB attributes: B#16#00: RETAIN B#16#04: NON_RETAIN",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DB_NUMBER",
+      "declaration": "Output",
+      "description": "The data block number is the number of the created data block. In case of an error (bit 15 of RET_VAL was set), the value \"0\" will be entered in DB_NUMBER .",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/25704348683.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Data block functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

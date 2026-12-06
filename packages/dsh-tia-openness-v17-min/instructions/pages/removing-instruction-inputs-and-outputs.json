@@ -1,0 +1,24 @@
+{
+  "id": "removing-instruction-inputs-and-outputs",
+  "name": "Removing instruction inputs and outputs",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/14407587723.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Editing FBD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

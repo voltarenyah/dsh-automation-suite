@@ -1,0 +1,25 @@
+{
+  "id": "implicit-conversion-of-int",
+  "name": "Implicit conversion of INT",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgConvert15enUS.zip",
+    "topicPath": "39395688971/39410861451.htm",
+    "tocPath": [
+      "Data type conversion for S7-1500: (S7-1500)",
+      "Implicit conversions (S7-1500)",
+      "Integers (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

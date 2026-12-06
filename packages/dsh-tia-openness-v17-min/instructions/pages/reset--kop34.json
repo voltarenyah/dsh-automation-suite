@@ -1,0 +1,53 @@
+{
+  "id": "reset--kop34",
+  "name": "RESET",
+  "summary": "Reset bit array",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "S_BIT",
+      "declaration": "Input",
+      "description": "Pointer to the first bit of the range whose bits are to be reset For area-crossing, indirect register addressing, the pointer must be specified in double-word format.",
+      "dataType": "POINTER",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of bits to be reset.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19273355275.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

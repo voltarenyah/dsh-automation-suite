@@ -1,0 +1,27 @@
+{
+  "id": "parameter-end--extinstr34-2",
+  "name": "Parameter END",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/53122767499.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)",
+      "PE_WOL: Starting and stopping energy-saving mode via WakeOnLan (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

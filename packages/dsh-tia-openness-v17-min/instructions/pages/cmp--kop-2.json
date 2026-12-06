@@ -1,0 +1,46 @@
+{
+  "id": "cmp--kop-2",
+  "name": "CMP <>",
+  "summary": "Not equal",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "First comparison value",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time, ARRAY of <data type> with fixed and variable ARRAY limits, STRUCT, VARIANT, ANY, PLC data type",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "Input",
+      "description": "Second value to compare",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time, ARRAY of <data type> with fixed and variable ARRAY limits, STRUCT, VARIANT, ANY, PLC data type",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "As detailed above, the data types ARRAY, STRUCT (in a PLC data type), VARIANT, ANY and PLC data type (UDT) are only available as of firmware version 2.0 or 4.2.",
+      "declaration": "As detailed above, the data types ARRAY, STRUCT (in a PLC data type), VARIANT, ANY and PLC data type (UDT) are only available as of firmware version 2.0 or 4.2.",
+      "description": "As detailed above, the data types ARRAY, STRUCT (in a PLC data type), VARIANT, ANY and PLC data type (UDT) are only available as of firmware version 2.0 or 4.2.",
+      "dataType": "As detailed above, the data types ARRAY, STRUCT (in a PLC data type), VARIANT, ANY and PLC data type (UDT) are only available as of firmware version 2.0 or 4.2.",
+      "memoryArea": "As detailed above, the data types ARRAY, STRUCT (in a PLC data type), VARIANT, ANY and PLC data type (UDT) are only available as of firmware version 2.0 or 4.2."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10522374155.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

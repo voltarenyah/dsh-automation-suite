@@ -1,0 +1,55 @@
+{
+  "id": "tof--fup-4",
+  "name": "TOF",
+  "summary": "Start off-delay timer",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "VALUE",
+      "declaration": "Input",
+      "description": "Duration with which the IEC Timer runs.",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "<IEC Timer>",
+      "declaration": "InOut",
+      "description": "IEC Timer which is started.",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "IEC_TIMER, TOF_TIME"
+        },
+        "S7-1500": {
+          "dataType": "IEC_TIMER, IEC_LTIMER, TOF_TIME, TOF_LTIME"
+        }
+      },
+      "dataType": "IEC_TIMER, TOF_TIME"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/19251793547.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Timer operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

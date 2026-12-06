@@ -1,0 +1,34 @@
+{
+  "id": "dis-airt--extinstr34-2",
+  "name": "DIS_AIRT",
+  "summary": "Delay execution of higher priority interrupts and asynchronous error events",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Number of delays (= number of  DIS_AIRT calls)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16762808843.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Asynchronous error event (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "add-input-output",
+  "name": "Add input/output",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input, Output",
+      "description": "The operand specifies the bit whose signal state is queried or set.",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/131034204811.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "General (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

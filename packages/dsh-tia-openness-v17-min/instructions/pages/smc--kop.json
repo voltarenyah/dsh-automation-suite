@@ -1,0 +1,185 @@
+{
+  "id": "smc--kop",
+  "name": "SMC",
+  "summary": "Compare scan matrix",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN_BIT0",
+      "declaration": "Input",
+      "description": "Input bit 0 is compared with bit 0 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT1",
+      "declaration": "Input",
+      "description": "Input bit 1 is compared with bit 1 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT2",
+      "declaration": "Input",
+      "description": "Input bit 2 is compared with bit 2 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT3",
+      "declaration": "Input",
+      "description": "Input bit 3 is compared with bit 3 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT4",
+      "declaration": "Input",
+      "description": "Input bit 4 is compared with bit 4 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT5",
+      "declaration": "Input",
+      "description": "Input bit 5 is compared with bit 5 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT6",
+      "declaration": "Input",
+      "description": "Input bit 6 is compared with bit 6 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT7",
+      "declaration": "Input",
+      "description": "Input bit 7 is compared with bit 7 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT8",
+      "declaration": "Input",
+      "description": "Input bit 8 is compared with bit 8 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT9",
+      "declaration": "Input",
+      "description": "Input bit 9 is compared with bit 9 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT10",
+      "declaration": "Input",
+      "description": "Input bit 10 is compared with bit 10 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT11",
+      "declaration": "Input",
+      "description": "Input bit 11 is compared with bit 11 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT12",
+      "declaration": "Input",
+      "description": "Input bit 12 is compared with bit 12 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT13",
+      "declaration": "Input",
+      "description": "Input bit 13 is compared with bit 13 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT14",
+      "declaration": "Input",
+      "description": "Input bit 14 is compared with bit 14 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IN_BIT15",
+      "declaration": "Input",
+      "description": "Input bit 15 is compared with bit 15 of the mask.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "The signal state \"1\" indicates that a match was found. The signal state \"0\" indicates that no match was found.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERR_CODE",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "OUT_STEP",
+      "declaration": "Output",
+      "description": "Contains the step number with the matching mask or the step number which is greater by \"1\" than the value of the LAST parameter, provided no match is found.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "LAST",
+      "declaration": "Static",
+      "description": "Specifies the step number of the last step to be scanned for a matching mask.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "CMP_VAL",
+      "declaration": "Static",
+      "description": "Comparison masks [0 to 15, 0 to 15]: The first number of the index is the step number and the second number is the bit number of the mask.",
+      "dataType": "ARRAY OF WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38353518219.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

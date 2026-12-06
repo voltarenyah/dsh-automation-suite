@@ -1,0 +1,25 @@
+{
+  "id": "re-trigr--kop34-3",
+  "name": "RE_TRIGR",
+  "summary": "Restart cycle monitoring time",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/26065033995.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)",
+      "Runtime control (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

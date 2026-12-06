@@ -1,0 +1,23 @@
+{
+  "id": "legacy--kop-5",
+  "name": "Legacy",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/50373114379.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Conversion operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

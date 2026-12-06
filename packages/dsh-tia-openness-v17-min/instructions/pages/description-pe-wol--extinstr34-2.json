@@ -1,0 +1,63 @@
+{
+  "id": "description-pe-wol--extinstr34-2",
+  "name": "Description PE_WOL",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "COM_RST",
+      "declaration": "Input",
+      "description": "Resets the block and performs a re-initialization. As long as True is set here, the initialization is started but not yet fully completed. Only the falling edge continues the initialization and switches to the normal operating mode after initialization.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "START",
+      "declaration": "Input",
+      "description": "A rising edge performs a \"CmdStartPause\" PROFIenergy command for all detected devices that support this function.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "END",
+      "declaration": "Input",
+      "description": "A rising edge performs a \"CmdEndPause\" PROFIenergy command for all detected devices that support this function.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PENERGY",
+      "declaration": "InOut",
+      "description": "Pointer to the user DB that contains the database for processing multiple devices.",
+      "dataType": "ANY",
+      "memoryArea": "D"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status/error number for the current status of the instruction (see \"STATUS parameter\").",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/52670052235.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)",
+      "PE_WOL: Starting and stopping energy-saving mode via WakeOnLan (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

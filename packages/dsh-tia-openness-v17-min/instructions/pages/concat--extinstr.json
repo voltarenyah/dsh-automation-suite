@@ -1,0 +1,47 @@
+{
+  "id": "concat--extinstr",
+  "name": "CONCAT",
+  "summary": "Combine character strings",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Character string",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Character string",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Resulting character string",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17024826507.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

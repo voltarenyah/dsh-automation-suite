@@ -1,0 +1,90 @@
+{
+  "id": "description-ralrm--extinstr",
+  "name": "Description RALRM",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Mode",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "F_ID",
+      "declaration": "Input",
+      "description": "Hardware identifier of the module. The number is assigned automatically and is stored in the hardware configuration properties of the component or interface.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MLEN",
+      "declaration": "Input",
+      "description": "Maximum length of the interrupt information to be received in bytes. With MLEN = 0, all data specified at the AINFO parameter are read.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "NEW",
+      "declaration": "Output",
+      "description": "A new interrupt was received.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Output",
+      "description": "Hardware identifier of the module from which the interrupt was received.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Output",
+      "description": "Length of the received interrupt information",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "TINFO",
+      "declaration": "InOut",
+      "description": "Target range for OB start and management information",
+      "dataType": "VARIANT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "AINFO",
+      "declaration": "InOut",
+      "description": "Target range for header information and additional interrupt information For AINFO , provide a length of at least MLEN bytes.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/18067864331.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "RALRM: Receive interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

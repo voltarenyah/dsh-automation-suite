@@ -1,0 +1,83 @@
+{
+  "id": "pe-ds3-write-et200s--extinstr34-2",
+  "name": "PE_DS3_Write_ET200S",
+  "summary": "Set power module switching behavior",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "ENABLE",
+      "declaration": "Input",
+      "description": "A positive edge triggers the transfer of the data record. The data record must be transferred again after voltage OFF/ON.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Address of the ET 200S The address may be taken from the hardware configuration.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SLOT_NO_X",
+      "declaration": "Input",
+      "description": "Slot number of switchable power module X.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "FUNC_X",
+      "declaration": "Input",
+      "description": "Function of the module in this slot. Use the parameter FUNC_X to define the switching behavior of the PM-E (power module of the ET 200S): FALSE: With \"PAUSE_START\": -No effect on PM-E -PM-E remains on With \"PAUSE_STOP\": -Switches PM_E back on TRUE: With \"PAUSE_START\": -Switches PM_E off With \"PAUSE_STOP\": -Switches PM-E back on",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Transfer not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Transfer completed without errors.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Transfer completed with error.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error number (see STATUS parameter of the instruction \" PE_Start_End \")",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/44981312267.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

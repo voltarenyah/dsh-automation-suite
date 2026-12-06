@@ -1,0 +1,46 @@
+{
+  "id": "sc--fup-2",
+  "name": "SC",
+  "summary": "Set counter value",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<operand>",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value with which the counter is preset in the BCD format. (C#0 to C#999)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter that is preset.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/38887540235.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

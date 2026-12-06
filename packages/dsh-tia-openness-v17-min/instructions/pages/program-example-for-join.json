@@ -1,0 +1,25 @@
+{
+  "id": "program-example-for-join",
+  "name": "Program example for JOIN",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/120589346699.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "JOIN: Joining multiple character strings (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

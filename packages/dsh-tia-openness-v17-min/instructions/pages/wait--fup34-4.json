@@ -1,0 +1,47 @@
+{
+  "id": "wait--fup34-4",
+  "name": "WAIT",
+  "summary": "Configure time delay",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "WT",
+      "declaration": "Input",
+      "description": "Time delay in microseconds (μs)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282467083.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)",
+      "Runtime control (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

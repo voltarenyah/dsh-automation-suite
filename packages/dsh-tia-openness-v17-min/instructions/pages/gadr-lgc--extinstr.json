@@ -1,0 +1,82 @@
+{
+  "id": "gadr-lgc--extinstr",
+  "name": "GADR_LGC",
+  "summary": "Determine hardware identifier from slot and offset in the user data address area",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "SUBNETID",
+      "declaration": "Input",
+      "description": "Area ID: 0: If the slot is located in the central module 1 to 32: DP master system ID of the corresponding distributed I/O system if the slot is in a  distributed I/O device. 100 to 115: PROFINET IO system ID of the associated field device if the slot is located in a field device on PROFINET",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RACK",
+      "declaration": "Input",
+      "description": "Number of the rack, if area identifier is 0 Device number of the distributed I/O device if the area identifier > 0",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Input",
+      "description": "Slot no.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Input",
+      "description": "Irrelevant",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUBADDR",
+      "declaration": "Input",
+      "description": "Offset in the user data address area of the  module",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IOID",
+      "declaration": "Output",
+      "description": "The IOID output parameter is not written (always \"0\").",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Output",
+      "description": "Hardware identifier of the module",
+      "dataType": "HW_MODULE",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41116181003.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)",
+      "Legacy (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

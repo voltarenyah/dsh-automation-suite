@@ -1,0 +1,26 @@
+{
+  "id": "auxiliary-blocks-of-the-instruction-pe-i-dev--extinstr",
+  "name": "Auxiliary blocks of the instruction PE_I_DEV",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/42385182475.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "iDevice / iSlave (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "dis-airt--extinstr",
+  "name": "DIS_AIRT",
+  "summary": "Delay execution of higher priority interrupts and asynchronous error events",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Number of delays",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17036251659.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Asynchronous error event (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

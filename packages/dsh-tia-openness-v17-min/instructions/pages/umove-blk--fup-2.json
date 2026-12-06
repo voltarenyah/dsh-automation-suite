@@ -1,0 +1,115 @@
+{
+  "id": "umove-blk--fup-2",
+  "name": "UMOVE_BLK",
+  "summary": "Move block uninterruptible",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN 1)",
+      "declaration": "Input",
+      "description": "The first element of the source area that is being copied",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD",
+          "memoryArea": "D, L"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "Number of elements to be copied from the source range to the target range",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, UINT, UDINT",
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        },
+        "S7-1500": {
+          "dataType": "USINT, UINT, UDINT, ULINT"
+        }
+      },
+      "dataType": "USINT, UINT, UDINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT 1)",
+      "declaration": "Output",
+      "description": "The first element of the target range to which the contents of the source range are being copied",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD",
+          "memoryArea": "D, L"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "1) The specified data types can only be used as elements of an array structure.",
+      "declaration": "1) The specified data types can only be used as elements of an array structure.",
+      "description": "1) The specified data types can only be used as elements of an array structure.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "1) The specified data types can only be used as elements of an array structure.",
+          "memoryArea": "1) The specified data types can only be used as elements of an array structure."
+        }
+      },
+      "dataType": "1) The specified data types can only be used as elements of an array structure.",
+      "memoryArea": "1) The specified data types can only be used as elements of an array structure."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10214330251.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

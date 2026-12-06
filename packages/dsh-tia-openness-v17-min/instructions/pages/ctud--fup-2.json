@@ -1,0 +1,127 @@
+{
+  "id": "ctud--fup-2",
+  "name": "CTUD",
+  "summary": "Count up and down",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "CU",
+      "declaration": "Input",
+      "description": "Count up input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CD",
+      "declaration": "Input",
+      "description": "Count down input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, T, C, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "LD",
+      "declaration": "Input",
+      "description": "Load input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, T, C, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Value at which the QU output is set / value to which the CV output is set when LD = 1.",
+      "dataType": "Integers",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "QU",
+      "declaration": "Output",
+      "description": "Up-counter status",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "QD",
+      "declaration": "Output",
+      "description": "Down-counter status",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value",
+      "dataType": "Integers, CHAR, WCHAR, DATE",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10488895371.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

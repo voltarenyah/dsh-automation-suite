@@ -1,0 +1,71 @@
+{
+  "id": "t-sub--extinstr",
+  "name": "T_SUB",
+  "summary": "Subtract times",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Minuend",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Subtrahend",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Result of subtraction",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DINT, DWORD, TIME, TOD, UDINT"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "DINT, DWORD, TIME, TOD, UDINT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17022015499.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

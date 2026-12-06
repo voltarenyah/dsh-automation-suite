@@ -1,0 +1,25 @@
+{
+  "id": "explicit-conversion-of-ltod",
+  "name": "Explicit conversion of LTOD",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgConvert15enUS.zip",
+    "topicPath": "39395688971/39462645131.htm",
+    "tocPath": [
+      "Data type conversion for S7-1500: (S7-1500)",
+      "Explicit conversions (S7-1500)",
+      "Date and time-of-day (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

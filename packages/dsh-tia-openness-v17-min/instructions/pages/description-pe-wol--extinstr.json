@@ -1,0 +1,63 @@
+{
+  "id": "description-pe-wol--extinstr",
+  "name": "Description PE_WOL",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "COM_RST",
+      "declaration": "Input",
+      "description": "Resets the block and performs a re-initialization. As long as True is set here, the initialization is started but not yet fully completed. Only the falling edge continues the initialization and switches to the normal operating mode after initialization.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "START",
+      "declaration": "Input",
+      "description": "A rising edge performs a \"CmdStartPause\" PROFIenergy command for all detected devices that support this function.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "END",
+      "declaration": "Input",
+      "description": "A rising edge performs a \"CmdEndPause\" PROFIenergy command for all detected devices that support this function.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PENERGY",
+      "declaration": "InOut",
+      "description": "Pointer to the user DB that contains the database for processing multiple devices.",
+      "dataType": "PE_PLUS",
+      "memoryArea": "D"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status/error number for the current status of the instruction (see \"STATUS parameter\").",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/60948967947.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "IO controller (S7-1200, S7-1500)",
+      "PE_WOL: Starting and stopping energy-saving mode via WakeOnLan (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

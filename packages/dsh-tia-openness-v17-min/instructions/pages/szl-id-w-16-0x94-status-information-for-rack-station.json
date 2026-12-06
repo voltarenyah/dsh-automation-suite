@@ -1,0 +1,26 @@
+{
+  "id": "szl-id-w-16-0x94-status-information-for-rack-station",
+  "name": "SZL-ID W#16#0x94 - status information for rack/station",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19556619787.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)",
+      "System status list (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

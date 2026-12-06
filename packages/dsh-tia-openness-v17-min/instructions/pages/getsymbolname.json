@@ -1,0 +1,48 @@
+{
+  "id": "getsymbolname",
+  "name": "GetSymbolName",
+  "summary": "Read out a tag on the input parameter",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "VARIABLE",
+      "declaration": "Input",
+      "description": "Selection of the local interface to which you want to read out the name of the input parameter supply.",
+      "dataType": "PARAMETER",
+      "memoryArea": "Parameter sections Input, Output, InOut"
+    },
+    {
+      "name": "SIZE",
+      "declaration": "Input",
+      "description": "Limits the number of characters output at the OUT parameter. SIZE > 0: GetSymbolName returns the first SIZE characters of the name. SIZE = 0: GetSymbolName returns the entire name. SIZE < 0: GetSymbolName returns the last SIZE characters of the name.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Output of the tag name of the input parameters supply",
+      "dataType": "WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/56778074123.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "Runtime information (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

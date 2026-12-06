@@ -1,0 +1,60 @@
+{
+  "id": "program-alarm",
+  "name": "Program_Alarm",
+  "summary": "Generate program alarm with associated values",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "SIG",
+      "declaration": "Input",
+      "description": "The signal to be monitored. Positive signal edge: An incoming program alarm is generated Negative signal edge: An outgoing program alarm is generated",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant"
+    },
+    {
+      "name": "TIMESTAMP",
+      "declaration": "Input",
+      "description": "This parameter is used to assign an alarm a time stamp, for example, from an input signal with a distributed stamp. The time value must always be specified in system time (i.e. UTC), as this is the time used for time synchronization throughout the plant. \"Not assigned\" means that the system time of the CPU will be used as the interrupt time stamp when a signal change occurs (default). Any system time input will be used as the interrupt time stamp when a signal change occurs. Note: If an interrupt is to be time-stamped with a local time, a conversion module must be connected in series to convert the local time to system time. This is the only way to make sure that the time stamp is shown correctly in the interrupt display. Note: When acknowledging the alarm, the PLC system time is always used as time stamp.",
+      "dataType": "LDT",
+      "memoryArea": "M, D, L or constant"
+    },
+    {
+      "name": "SD_i",
+      "declaration": "Input",
+      "description": "i-th associated value (1 ≤ i ≤ 10) You can use binary numbers, integers, floating-point numbers, or character strings as associated values.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter Error Error = TRUE indicates that an error has occurred during processing. The possible error cause is displayed at the Status parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Status parameter Status Display of error information (see \"Error and Status parameters\").",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41068416779.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Alarms (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lad--kop34-2",
+  "name": "LAD",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/15891141259.htm",
+    "tocPath": []
+  },
+  "tiaVersion": "V17"
+}

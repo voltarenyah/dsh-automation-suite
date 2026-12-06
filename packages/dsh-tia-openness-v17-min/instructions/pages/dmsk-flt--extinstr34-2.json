@@ -1,0 +1,62 @@
+{
+  "id": "dmsk-flt--extinstr34-2",
+  "name": "DMSK_FLT",
+  "summary": "Unmask synchronous error events",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "PRGFLT_ RESET_MASK",
+      "declaration": "Input",
+      "description": "Programming errors to be  unmasked",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACCFLT_ RESET_MASK",
+      "declaration": "Input",
+      "description": "Access errors to be  unmasked",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PRGFLT_ MASKED",
+      "declaration": "Output",
+      "description": "Still masked programming  errors",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ACCFLT_ MASKED",
+      "declaration": "Output",
+      "description": "Still masked access errors",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16762703883.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Synchronous error events (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

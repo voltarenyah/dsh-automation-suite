@@ -1,0 +1,61 @@
+{
+  "id": "dis-msg",
+  "name": "DIS_MSG",
+  "summary": "Disable PLC alarms",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Trigger disable",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Parameter for selecting the alarms to  be disabled, see following table",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MESGN",
+      "declaration": "Input",
+      "description": "Alarm number Alarm number only relevant when  MODE = 5, 6, 7. This allows a  single alarm to be disabled.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code (see below)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The disabling process is not yet  complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767016331.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Others (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

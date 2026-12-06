@@ -1,0 +1,24 @@
+{
+  "id": "invert-rlo--fup34-2",
+  "name": "Invert RLO",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19273817995.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

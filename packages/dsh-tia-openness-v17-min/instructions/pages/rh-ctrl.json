@@ -1,0 +1,55 @@
+{
+  "id": "rh-ctrl",
+  "name": "RH_CTRL",
+  "summary": "Influencing sequences in R/H systems",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter Request Enables the execution of the instruction when REQ = \"1\".",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Mode",
+      "declaration": "Input",
+      "description": "Using the \"Mode\" parameter, select how you want to influence the R/H system: 3: Disable execution of the SYNCUP (as of firmware version V2.6 of the S7-1500-R/H CPUs) 4: Re-enable execution of the SYNCUP (as of firmware version V2.6 of the S7-1500-R/H CPUs) 7: Request SYNCUP system state (as of firmware version V2.9 of S7-1500-R/H CPUs) 8: Request STOP of the primary CPU (as of firmware version V2.9 of the S7-1500-R/H CPUs) 9: Request STOP of the backup CPU (as of firmware version V2.9 of S7-1500-R/H CPUs)",
+      "dataType": "BYTE"
+    },
+    {
+      "name": "Submode",
+      "declaration": "Input",
+      "description": "Hidden parameter. It must have the value 0.",
+      "dataType": "WORD"
+    },
+    {
+      "name": "Ret_Val",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "INT"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction complete. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/108238007179.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "R/H system (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

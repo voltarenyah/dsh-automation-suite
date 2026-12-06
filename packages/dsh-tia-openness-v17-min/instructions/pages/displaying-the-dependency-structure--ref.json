@@ -1,0 +1,28 @@
+{
+  "id": "displaying-the-dependency-structure--ref",
+  "name": "Displaying the dependency structure",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgRef2MenUS.zip",
+    "topicPath": "10866800523/10866812683.htm",
+    "tocPath": [
+      "Displaying program information"
+    ]
+  },
+  "tiaVersion": "V17"
+}

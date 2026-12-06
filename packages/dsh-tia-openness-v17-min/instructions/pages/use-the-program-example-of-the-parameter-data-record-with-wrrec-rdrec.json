@@ -1,0 +1,26 @@
+{
+  "id": "use-the-program-example-of-the-parameter-data-record-with-wrrec-rdrec",
+  "name": "Use the program example of the parameter data record with WRREC & RDREC",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/84901713035.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "WRREC: Write data record (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

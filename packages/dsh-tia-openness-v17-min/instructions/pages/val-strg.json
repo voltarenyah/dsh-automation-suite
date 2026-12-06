@@ -1,0 +1,101 @@
+{
+  "id": "val-strg",
+  "name": "VAL_STRG",
+  "summary": "Convert numerical value to character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Value to be converted",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, SINT, UINT, INT, UDINT, DINT, REAL, LREAL"
+        },
+        "S7-1500": {
+          "dataType": "USINT, SINT, UINT, INT, UDINT, DINT, ULINT, LINT, REAL, LREAL"
+        }
+      },
+      "dataType": "USINT, SINT, UINT, INT, UDINT, DINT, REAL, LREAL"
+    },
+    {
+      "name": "SIZE",
+      "declaration": "Input",
+      "description": "Number of character positions",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT"
+        }
+      },
+      "dataType": "USINT"
+    },
+    {
+      "name": "PREC",
+      "declaration": "Input",
+      "description": "Number of decimal places",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT"
+        }
+      },
+      "dataType": "USINT"
+    },
+    {
+      "name": "FORMAT",
+      "declaration": "Input",
+      "description": "Output format of the characters",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "WORD"
+        }
+      },
+      "dataType": "WORD"
+    },
+    {
+      "name": "P",
+      "declaration": "InOut",
+      "description": "Character starting at which the result is written.",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "UINT"
+        }
+      },
+      "dataType": "UINT"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the conversion",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "STRING, WSTRING"
+        }
+      },
+      "dataType": "STRING, WSTRING"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17024734987.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "pulse--instrcem-2",
+  "name": "Pulse",
+  "summary": "Activate for a limited time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Pulse",
+      "declaration": "Input",
+      "description": "Activation duration of the cause.",
+      "dataType": "TIME",
+      "memoryArea": "I,Q, D, L or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/126962437387.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "Cause instructions (S7-1200, S7-1500)",
+      "Times (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

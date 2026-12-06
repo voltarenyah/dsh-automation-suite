@@ -1,0 +1,68 @@
+{
+  "id": "getsmcinfo",
+  "name": "GetSMCinfo",
+  "summary": "Reading out information about the SIMATIC memory card",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter Request Activates the reading of the information with REQ = \"1\".",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Mode",
+      "declaration": "Input",
+      "description": "Use the Mode parameter to select the information about the SIMATIC memory card that you want to read out: 0: Memory size in KiB (1 KiB = 1024 bytes) 1: Memory in use in KiB 2: Maintenance information: Previously used up portion of the service life in % Note: With the S7-1500 software controllers and S7-PLCSIM, 0x00 is always entered in Info for Mode=2 (no maintenance information available). With SIMATIC Memory Cards, which do not generally support this information or which cannot supply this information with the current firmware of your CPU, 0xFF is entered in Info. 3: Set proportion of the service life as a percentage after which the CPU creates a diagnostics buffer entry and activates the maintenance LED. Note: This information is read from the memory card, but instead from the planning data. If you have disabled the generation of diagnostics interrupt, 0xFF is entered in Info. With the S7-1500 software controllers and S7-PLCSIM, 0xFF is always entered in Info for Mode=3. 10 or 20: Corresponds to Mode 0 with standard CPUs Mode 10: Memory size of the SMC in CPU with redundancy ID 1 Mode 20: Memory size of the SMC in CPU with redundancy ID 2 11 or 21: Corresponds to Mode 1 with standard CPUs Mode 11: Memory in use of the SMC in CPU with redundancy ID 1 Mode 21: Memory in use of the SMC in CPU with redundancy ID 2 12 or 22: Corresponds to Mode 2 with standard CPUs Mode 12: Percentage of service life used for CPU with redundancy ID 1 Mode 22: Percentage of service life used for CPU with redundancy ID 2 13 or 23: Corresponds to Mode 3 with standard CPUs Mode 13: Configured threshold of service life for CPU with redundancy ID 1 Mode 23: Configured threshold of service life for CPU with redundancy ID 2",
+      "dataType": "UINT"
+    },
+    {
+      "name": "Done",
+      "declaration": "Output",
+      "description": "1: The instruction has been executed successfully. The information that was read is transferred to the Info parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction complete. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the Status parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "WORD"
+    },
+    {
+      "name": "Info",
+      "declaration": "InOut",
+      "description": "Buffer for the information that was read.",
+      "dataType": "UDINT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/95340664075.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

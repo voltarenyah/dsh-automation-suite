@@ -1,0 +1,55 @@
+{
+  "id": "pt--fup-2",
+  "name": "PT",
+  "summary": "Load time duration",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PT",
+      "declaration": "Input",
+      "description": "Time duration",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "<IEC Timer>",
+      "declaration": "InOut",
+      "description": "IEC Timer, the duration of which is set.",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "IEC_TIMER, TP_TIME, TON_TIME, TOF_TIME, TONR_TIME"
+        },
+        "S7-1500": {
+          "dataType": "IEC_TIMER, IEC_LTIMER, TP_TIME, TP_LTIME, TON_TIME, TON_LTIME, TOF_TIME, TOF_LTIME, TONR_TIME, TONR_LTIME"
+        }
+      },
+      "dataType": "IEC_TIMER, TP_TIME, TON_TIME, TOF_TIME, TONR_TIME"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/19251795083.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Timer operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

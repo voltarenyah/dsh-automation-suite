@@ -1,0 +1,40 @@
+{
+  "id": "is-array--fup-2",
+  "name": "IS_ARRAY",
+  "summary": "Check for ARRAY",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<operand>",
+      "declaration": "Input",
+      "description": "Operand that is queried for ARRAY",
+      "dataType": "VARIANT",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of comparison",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/58843227403.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

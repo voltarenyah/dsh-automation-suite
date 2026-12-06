@@ -1,0 +1,25 @@
+{
+  "id": "stp--fup34-4",
+  "name": "STP",
+  "summary": "Exit program",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282449931.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)",
+      "Runtime control (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

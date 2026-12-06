@@ -1,0 +1,39 @@
+{
+  "id": "cmp--kop34-18",
+  "name": "CMP <",
+  "summary": "Less than",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "First comparison value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "Input",
+      "description": "Second value to compare",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/20429342731.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Comparator operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

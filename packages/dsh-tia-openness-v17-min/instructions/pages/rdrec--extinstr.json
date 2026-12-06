@@ -1,0 +1,104 @@
+{
+  "id": "rdrec--extinstr",
+  "name": "RDREC",
+  "summary": "Read data record",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Transfer data record",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T**, C** or constant"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Hardware identifier of the hardware module (DP/PROFINET IO) The number is assigned automatically and is stored in the properties of the module or of the interface in the hardware configuration.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Data record number",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MLEN",
+      "declaration": "Input",
+      "description": "Maximum length in bytes of the data record information to be read",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "VALID",
+      "declaration": "Output",
+      "description": "New data record was received and is valid.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The reading process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "ERROR = 1: An error occurred during the reading process.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Block status or error information",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Output",
+      "description": "Length of the read data record information",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "InOut",
+      "description": "Target range for the data record read. If you are using the NREF system data type for the target range in a data block with optimized access, no values are written to the target range.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the permissible data types in each case in the tooltip of the parameter ** For S7-1500 only.",
+      "declaration": "* There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the permissible data types in each case in the tooltip of the parameter ** For S7-1500 only.",
+      "description": "* There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the permissible data types in each case in the tooltip of the parameter ** For S7-1500 only.",
+      "dataType": "* There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the permissible data types in each case in the tooltip of the parameter ** For S7-1500 only.",
+      "memoryArea": "* There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the permissible data types in each case in the tooltip of the parameter ** For S7-1500 only."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17025977611.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "RDREC: Read data record (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

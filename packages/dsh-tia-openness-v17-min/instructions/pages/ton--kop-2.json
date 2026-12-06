@@ -1,0 +1,55 @@
+{
+  "id": "ton--kop-2",
+  "name": "---( TON )---",
+  "summary": "Start on-delay timer",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Time duration>",
+      "declaration": "Input",
+      "description": "Duration with which the IEC timer runs.",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "<IEC timer>",
+      "declaration": "InOut",
+      "description": "IEC timer that is started.",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "IEC_TIMER, TON_TIME"
+        },
+        "S7-1500": {
+          "dataType": "IEC_TIMER, IEC_LTIMER, TON_TIME, TON_LTIME"
+        }
+      },
+      "dataType": "IEC_TIMER, TON_TIME"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/19251154827.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Timer operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

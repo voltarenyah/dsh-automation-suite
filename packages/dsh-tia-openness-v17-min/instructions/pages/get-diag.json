@@ -1,0 +1,68 @@
+{
+  "id": "get-diag",
+  "name": "GET_DIAG",
+  "summary": "Read diagnostic information",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Use the MODE parameter to select which diagnostics data is output.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware ID of the hardware component",
+      "dataType": "HW_ANY (UINT)",
+      "memoryArea": "I, Q, M, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CNT_DIAG",
+      "declaration": "Output",
+      "description": "Reserved (always \"0\").",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DIAG",
+      "declaration": "InOut",
+      "description": "Diagnostic information corresponds to the selected mode, see table below",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DETAIL",
+      "declaration": "InOut",
+      "description": "Parameter is hidden. Do not use this parameter!",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17402024075.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "label--kop34-3",
+  "name": "LABEL",
+  "summary": "Jump label",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270988299.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

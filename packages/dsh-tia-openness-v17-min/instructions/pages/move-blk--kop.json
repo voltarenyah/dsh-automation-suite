@@ -1,0 +1,106 @@
+{
+  "id": "move-blk--kop",
+  "name": "MOVE_BLK",
+  "summary": "Move block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN 1)",
+      "declaration": "Input",
+      "description": "The first element of the source area that is being copied",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "Number of elements to be moved from the source range to the target range.",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "USINT, UINT, UDINT"
+        },
+        "S7-1500": {
+          "dataType": "USINT, UINT, UDINT, ULINT"
+        }
+      },
+      "dataType": "USINT, UINT, UDINT"
+    },
+    {
+      "name": "OUT 1)",
+      "declaration": "Output",
+      "description": "The first element of the target range to which the contents of the source range are being copied",
+      "memoryArea": "D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD, LTOD"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, DATE, CHAR, WCHAR, TOD"
+    },
+    {
+      "name": "1) The specified data types can only be used as elements of an ARRAY structure.",
+      "declaration": "1) The specified data types can only be used as elements of an ARRAY structure.",
+      "description": "1) The specified data types can only be used as elements of an ARRAY structure.",
+      "memoryArea": "1) The specified data types can only be used as elements of an ARRAY structure.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "1) The specified data types can only be used as elements of an ARRAY structure."
+        }
+      },
+      "dataType": "1) The specified data types can only be used as elements of an ARRAY structure."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10214305931.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

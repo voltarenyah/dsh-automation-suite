@@ -1,0 +1,81 @@
+{
+  "id": "tonr-x--kop34",
+  "name": "TONR_X",
+  "summary": "Time accumulator",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "TMR_EN (Timer Enable)",
+      "declaration": "Input",
+      "description": "Start input Starts the instruction and the expiration of the preset time duration at the PV input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "RESET",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "PV (Preset Value)",
+      "declaration": "Input",
+      "description": "Maximum duration of time recording",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "DELTA_T",
+      "declaration": "Input",
+      "description": "Cycle time of organization block of the previous cycle",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Output which is set when the preset time value is reached",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ET (Elapsed Time)",
+      "declaration": "InOut",
+      "description": "Accumulated time value (Currently elapsed time value + time value of the DELTA_T input)",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19273424395.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

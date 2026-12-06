@@ -1,0 +1,89 @@
+{
+  "id": "getstationinfo",
+  "name": "GetStationInfo",
+  "summary": "Read information of an IO device",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter Request Activates the reading of the information with REQ = \"1\".",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the station of the IO device The number is taken from the properties of the station in the Network view or from the \"System constants\" tab of the default tag table.",
+      "dataType": "HW_DEVICE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DETAIL",
+      "declaration": "Input",
+      "description": "The DETAIL parameter is not used. Leave the parameter unconnected.",
+      "dataType": "HW_SUBMODULE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Selection of address data to be read: MODE = 1: Address parameter according to IPv4 (S7-1500 CPUs as of firmware version V1.1) MODE = 2: MAC address (S7-1500 CPUs as of firmware version V1.5)",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DATA",
+      "declaration": "InOut",
+      "description": "Pointer to the area to which the address data of the IO device is written. Use the \"IF_CONF_v4\" structure for MODE = 1 and the \"IF_CONF_MAC\" structure for MODE = 2.",
+      "dataType": "VARIANT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "The instruction was executed successfully. The address data was transferred to the DATA parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction complete. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display the status, you should therefore copy STATUS to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/51464891275.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

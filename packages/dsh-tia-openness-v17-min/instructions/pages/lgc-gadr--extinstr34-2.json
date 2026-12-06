@@ -1,0 +1,75 @@
+{
+  "id": "lgc-gadr--extinstr34-2",
+  "name": "LGC_GADR",
+  "summary": "Determine the slot belonging to a logical address",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Address area identifier: B#16#00: Bit15 of LADDR specifies whether an input (Bit15=0) or output address (Bit15=1) will be present. B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ) If the module is a mixed  module, you will have to specify the area identifier of the lower address. If  the addresses are identical, you will have to specify B#16#54 .",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Logical address For  a mixed module, the lower of the two  addresses must be specified.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "AREA",
+      "declaration": "Output",
+      "description": "Area ID: indicates how the remaining output parameters are to be interpreted.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RACK",
+      "declaration": "Output",
+      "description": "Rack no.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Output",
+      "description": "Slot no.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SUBADDR",
+      "declaration": "Output",
+      "description": "Offset in user data address area of the associated module.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769595403.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Addressing (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

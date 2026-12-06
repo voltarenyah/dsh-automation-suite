@@ -1,0 +1,26 @@
+{
+  "id": "profienergy-commands--extinstr34-2",
+  "name": "PROFIenergy commands",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/42981633931.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

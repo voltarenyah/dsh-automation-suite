@@ -1,0 +1,54 @@
+{
+  "id": "mid--extinstr",
+  "name": "MID",
+  "summary": "Read middle characters of a character string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Character string",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "L",
+      "declaration": "Input",
+      "description": "Length of the string to be extracted",
+      "dataType": "BYTE, INT, SINT, USINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "P",
+      "declaration": "Input",
+      "description": "Position of the first character to be extracted (first character = 1)",
+      "dataType": "BYTE, INT, SINT, USINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Extracted partial string",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17024834187.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

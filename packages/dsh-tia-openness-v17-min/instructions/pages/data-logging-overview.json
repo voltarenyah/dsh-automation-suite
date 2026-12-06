@@ -1,0 +1,26 @@
+{
+  "id": "data-logging-overview",
+  "name": "Data logging - Overview",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/21364815243.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Recipes and data logging (S7-1200, S7-1500)",
+      "Data logging (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

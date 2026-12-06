@@ -1,0 +1,82 @@
+{
+  "id": "wrd-tbl",
+  "name": "WRD_TBL",
+  "summary": "Link value logically with table element and save",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "SRC",
+      "declaration": "Input",
+      "description": "Points to the source data",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "TABLE",
+      "declaration": "Input",
+      "description": "Points to the start of the table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Input",
+      "description": "Indicates the instruction to be executed. The following instructions are valid: B#16#0E = Transfer B#16#07 = AND logic operation B#16#08 = OR logic operation B#16#09 = EXCLUSIVE OR logic operation",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "E_TYPE",
+      "declaration": "Input",
+      "description": "Specifies the data type of the table entries. The following data types are valid: B#16#04 = WORD B#16#05 = INT B#16#06 = DWORD B#16#07 = DINT B#16#08 = REAL",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Returns a value W#16#0000 if the instruction executes without errors.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Is set to \"0\" if the tag at the INDX parameter contains the number of the last entry in the table.",
+      "dataType": "BOOL",
+      "memoryArea": "Q, M, D, L"
+    },
+    {
+      "name": "INDX",
+      "declaration": "InOut",
+      "description": "Number of the entry on which the instruction will be executed.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "declaration": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "description": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "dataType": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "memoryArea": "* Pointer in double-word format for area-crossing, indirect register addressing"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769217419.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Table functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

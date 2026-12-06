@@ -1,0 +1,29 @@
+{
+  "id": "adding-lad-elements-to-favorites",
+  "name": "Adding LAD elements to Favorites",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/10866536203.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Inserting LAD elements",
+      "Using favorites in LAD"
+    ]
+  },
+  "tiaVersion": "V17"
+}

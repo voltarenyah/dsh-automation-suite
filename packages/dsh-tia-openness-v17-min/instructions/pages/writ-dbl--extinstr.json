@@ -1,0 +1,61 @@
+{
+  "id": "writ-dbl--extinstr",
+  "name": "WRIT_DBL",
+  "summary": "Write to data block in the load memory",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Write request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SRCBLK",
+      "declaration": "Input",
+      "description": "Pointer to the DB in the work memory that is to be read from",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The writing process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DSTBLK",
+      "declaration": "Output",
+      "description": "Pointer to the data block in the load memory that is written to",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17041364875.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Data block functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

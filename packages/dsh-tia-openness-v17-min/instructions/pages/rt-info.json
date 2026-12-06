@@ -1,0 +1,53 @@
+{
+  "id": "rt-info",
+  "name": "RT_INFO",
+  "summary": "Read out runtime statistics",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Use the MODE parameter to select the information you want to read out (see table \"MODE parameter\").",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OB",
+      "declaration": "Input",
+      "description": "Use the OB parameter to select the OB for which you want to read out information.",
+      "dataType": "OB_ANY",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information (see \" RET_VAL parameter\").",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INFO",
+      "declaration": "InOut",
+      "description": "Pointer to the area to which the read data is to be written. The data type required for INFO depends on the MODE parameter (see table \"MODE parameter\").",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/59959529867.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "example-of-detecting-the-direction-of-a-conveyor-belt--blockfup-2",
+  "name": "Example of detecting the direction of a conveyor belt",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/19386083851.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "FBD programming examples"
+    ]
+  },
+  "tiaVersion": "V17"
+}

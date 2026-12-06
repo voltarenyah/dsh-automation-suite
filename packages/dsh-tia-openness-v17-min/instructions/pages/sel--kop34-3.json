@@ -1,0 +1,67 @@
+{
+  "id": "sel--kop34-3",
+  "name": "SEL",
+  "summary": "Select",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "G",
+      "declaration": "Input",
+      "description": "Switch",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "IN0",
+      "declaration": "Input",
+      "description": "First input value",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, CHAR, TOD, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Second input value",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, CHAR, TOD, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, CHAR, TOD, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19271225227.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Word logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

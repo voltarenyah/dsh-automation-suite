@@ -1,0 +1,28 @@
+{
+  "id": "asi-commands--extinstr34-2",
+  "name": "ASi commands",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/43312940427.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)",
+      "ASi (S7-300, S7-400)",
+      "ASI_CTRL: Control AS-i master behavior (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

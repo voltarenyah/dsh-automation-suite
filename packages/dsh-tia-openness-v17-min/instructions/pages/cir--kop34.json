@@ -1,0 +1,67 @@
+{
+  "id": "cir--kop34",
+  "name": "CiR",
+  "summary": "Control CiR process",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job identifier Valid values on the MODE parameter are: 0: Information function 1: Enable CiR process 2: Disable CiR process 3: Disable CiR conditionally. You specify the high limit of the CiR synchronization time in FRZ_TIME.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "FRZ_TIME",
+      "declaration": "Input",
+      "description": "High limit of the CiR synchronization time in milliseconds. Permitted range of values: 60 ... 2500 ms (default: 1000 ms) The FRZ_TIME parameter is only relevant when the value 3 is set on the MODE parameter.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information When the MODE parameter is \"0\", the RET_VAL parameter supplies information on the enabling of the CiR process.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "A_FT",
+      "declaration": "Output",
+      "description": "Currently valid high limit of the CiR synchronization time",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19271156235.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)",
+      "Runtime control (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

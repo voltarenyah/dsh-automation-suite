@@ -1,0 +1,88 @@
+{
+  "id": "move-blk-variant--kop",
+  "name": "MOVE_BLK_VARIANT",
+  "summary": "Move block",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SRC",
+      "declaration": "Input 2)",
+      "description": "Source block from which to copy",
+      "dataType": "VARIANT (which points to an ARRAY or an individual ARRAY element), ARRAY of <Data_type>",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "COUNT",
+      "declaration": "Input",
+      "description": "Number of elements which are copied Assign the value \"1\" to the parameter COUNT, if no ARRAY is specified at parameter SRC or at parameter DEST.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SRC_INDEX",
+      "declaration": "Input",
+      "description": "Defines the first element to be copied: The SRC_INDEX parameter is calculated zero-based. If an ARRAY is specified at parameter SRC, the integer at parameter SRC_INDEX specifies the first element within the source area from which it is to be copied. Independent of the declared ARRAY limits. If no ARRAY is specified at parameter SRC or only one single element of an ARRAY is specified, then assign the value \"0\" at parameter SRC_INDEX.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DEST_INDEX",
+      "declaration": "Input",
+      "description": "Defines the start of the destination memory area: The DEST_INDEX parameter is calculated zero-based. If an ARRAY is specified at parameter DEST, the integer at parameter DEST_INDEX specifies the first element within the target range that is to be copied into. Independent of the declared ARRAY limits. If no ARRAY is specified at parameter DEST, then assign the value \"0\" at parameter DEST_INDEX.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DEST",
+      "declaration": "Output 1)",
+      "description": "Destination area into which the contents of the source block are copied.",
+      "dataType": "VARIANT",
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information: If an error occurs during execution of the instruction, an error code is output at the RET_VAL parameter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "1) The DEST parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface. 2) With the SRC parameter, the data types BOOL and ARRAY of BOOL are not permitted.",
+      "declaration": "1) The DEST parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface. 2) With the SRC parameter, the data types BOOL and ARRAY of BOOL are not permitted.",
+      "description": "1) The DEST parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface. 2) With the SRC parameter, the data types BOOL and ARRAY of BOOL are not permitted.",
+      "dataType": "1) The DEST parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface. 2) With the SRC parameter, the data types BOOL and ARRAY of BOOL are not permitted.",
+      "memoryArea": "1) The DEST parameter is declared as Output, since the data flow into the tag. However, the tag itself must be declared as InOut in the block interface. 2) With the SRC parameter, the data types BOOL and ARRAY of BOOL are not permitted."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/51935807371.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

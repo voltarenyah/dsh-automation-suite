@@ -1,0 +1,41 @@
+{
+  "id": "can-dint--extinstr34-2",
+  "name": "CAN_DINT",
+  "summary": "Cancel time-delay interrupt",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Number of the OB to be canceled (OB 20 to  OB 23).",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs during execution of the instruction, the actual parameter of RET_VAL contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16637206795.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Time-delay interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

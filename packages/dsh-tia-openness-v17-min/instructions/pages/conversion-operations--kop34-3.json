@@ -1,0 +1,23 @@
+{
+  "id": "conversion-operations--kop34-3",
+  "name": "Conversion operations",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/15893837323.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

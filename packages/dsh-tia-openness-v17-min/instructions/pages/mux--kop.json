@@ -1,0 +1,136 @@
+{
+  "id": "mux--kop",
+  "name": "MUX",
+  "summary": "Multiplex",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "memoryArea": "I, Q, M, D, L",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "K",
+      "declaration": "Input",
+      "description": "Specifies the input whose content is to be copied. If K = 0 => Parameter IN0 If K = 1 => Parameter IN1, etc.",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers"
+        }
+      },
+      "dataType": "Integers"
+    },
+    {
+      "name": "IN0",
+      "declaration": "Input",
+      "description": "First input value",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, LTOD, DATE, LDT"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Second input value",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, LTOD, DATE, LDT"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+    },
+    {
+      "name": "INn",
+      "declaration": "Input",
+      "description": "Optional input values",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, LTOD, DATE, LDT"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+    },
+    {
+      "name": "ELSE",
+      "declaration": "Input",
+      "description": "Specifies the value to be copied when K > n.",
+      "memoryArea": "I, Q, M, D, L, P, or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, LTOD, DATE, LDT"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Output to which the value is to be copied.",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+        },
+        "S7-1500": {
+          "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, LTOD, DATE, LDT"
+        }
+      },
+      "dataType": "Binary numbers, integers, floating-point numbers, timers, CHAR, WCHAR, TOD, DATE"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152361227.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Word logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

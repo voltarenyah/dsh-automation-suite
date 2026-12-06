@@ -1,0 +1,59 @@
+{
+  "id": "resetp--fup34-2",
+  "name": "RESETP",
+  "summary": "Reset a bit array in the I/O area",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of bits to be reset.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SA",
+      "declaration": "Output",
+      "description": "Pointer to the first bit to be reset.",
+      "dataType": "POINTER",
+      "memoryArea": "P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282713483.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

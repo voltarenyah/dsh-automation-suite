@@ -1,0 +1,64 @@
+{
+  "id": "reset-bf--fup-2",
+  "name": "RESET_BF",
+  "summary": "Reset bit field",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of bits to be reset",
+      "dataType": "UINT",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "Constant"
+        }
+      },
+      "memoryArea": "Constant"
+    },
+    {
+      "name": "<Operand>",
+      "declaration": "Output",
+      "description": "Pointer to the first bit to be reset.",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M With a DB or an IDB, an element of an ARRAY[..] of BOOL"
+        }
+      },
+      "memoryArea": "I, Q, M With a DB or an IDB, an element of an ARRAY[..] of BOOL"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10044848011.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Bit logic operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

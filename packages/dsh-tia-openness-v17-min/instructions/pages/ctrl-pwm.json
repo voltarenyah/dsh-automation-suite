@@ -1,0 +1,53 @@
+{
+  "id": "ctrl-pwm",
+  "name": "CTRL_PWM",
+  "summary": "Pulse-width modulation",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200"
+  ],
+  "parameters": [
+    {
+      "name": "PWM",
+      "declaration": "Input",
+      "description": "Hardware ID of the pulse generator The hardware ID can be found in the properties of the pulse generator in the Device view. The hardware IDs of the pulse generators are also listed in the system constants.",
+      "dataType": "HW_PWM",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENABLE",
+      "declaration": "Input",
+      "description": "The pulse output is enabled when ENABLE = TRUE and disabled when ENABLE = FALSE.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Processing status",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status of the instruction (see below).",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17040043403.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Pulse (S7-1200)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

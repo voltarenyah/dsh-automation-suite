@@ -1,0 +1,46 @@
+{
+  "id": "se--fup-2",
+  "name": "SE",
+  "summary": "Start extended pulse timer",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L, P"
+    },
+    {
+      "name": "TV",
+      "declaration": "Input",
+      "description": "Time duration",
+      "dataType": "S5TIME, WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<Timer>",
+      "declaration": "InOut/Input",
+      "description": "Timer which is started. The number of timers depends on the CPU.",
+      "dataType": "TIMER",
+      "memoryArea": "T"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/38871793675.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Timer operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "gadr-lgc--extinstr34-2",
+  "name": "GADR_LGC",
+  "summary": "Query logical start address of a module",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "SUBNETID",
+      "declaration": "Input",
+      "description": "Area ID: 0, if the slot is in one of the racks 0 (central rack) or 1 to 21 (expansion racks). DP master system ID of the corresponding distributed I/O system if the slot is in a  distributed I/O device.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RACK",
+      "declaration": "Input",
+      "description": "Number of the rack if the area identifier is 0. Device number of the distributed I/O device if the area identifier > 0.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Input",
+      "description": "Slot no.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Input",
+      "description": "Sub-module slot (if no sub-module can be inserted, 0 must be entered here)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUBADDR",
+      "declaration": "Input",
+      "description": "Offset in the user data address area of the  module",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IOID",
+      "declaration": "Output",
+      "description": "Address area identifier: B#16#54 = Peripheral input (PI) B#16#55 = Peripheral output (PQ) In case of a mixed module, the instruction  supplies the area identifier of the lower  address. If the addresses are equal, then the  instruction will supply the identifier B#16#54.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Output",
+      "description": "Logical base address of the module",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769592843.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Addressing (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

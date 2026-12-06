@@ -1,0 +1,67 @@
+{
+  "id": "sel--fup34-4",
+  "name": "SEL",
+  "summary": "Select",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "G",
+      "declaration": "Input",
+      "description": "Switch",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "IN0",
+      "declaration": "Input",
+      "description": "First input value",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, CHAR, TOD, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Second input value",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, CHAR, TOD, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "Bit strings, integers, floating-point numbers, timers, CHAR, TOD, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282569867.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Word logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

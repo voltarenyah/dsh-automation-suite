@@ -1,0 +1,67 @@
+{
+  "id": "min--fup34-4",
+  "name": "MIN",
+  "summary": "Get minimum",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First input value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second input value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "IN3",
+      "declaration": "Input",
+      "description": "Third input value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20430999051.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Math functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

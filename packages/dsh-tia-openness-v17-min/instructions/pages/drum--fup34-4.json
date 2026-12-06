@@ -1,0 +1,172 @@
+{
+  "id": "drum--fup34-4",
+  "name": "DRUM",
+  "summary": "Implement sequencer",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RESET",
+      "declaration": "Input",
+      "description": "The signal state \"1\" indicates the reset condition.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "JOG",
+      "declaration": "Input",
+      "description": "When the signal state changes from \"0\" to \"1\", the instruction advances to the next step.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DRUM_EN",
+      "declaration": "Input",
+      "description": "The signal state \"1\" causes the sequencer to advance based on the event and time criteria.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LST_STEP",
+      "declaration": "Input",
+      "description": "Number of the last programmed step",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EVENT(i), 1 ≤ i ≤ 16",
+      "declaration": "Input",
+      "description": "Event bit (i); Initial signal state is \"1\".",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT(j), 1 ≤ j ≤ 16",
+      "declaration": "Output",
+      "description": "Output bit (j)",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "The signal state \"1\" indicates that the time for the last step has elapsed.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT_WORD",
+      "declaration": "Output",
+      "description": "Word address to which the sequencer writes the output values.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "ERR_CODE",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "JOG_HIS",
+      "declaration": "Static",
+      "description": "JOG parameter history bit",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "EOD",
+      "declaration": "Static",
+      "description": "The signal state \"1\" indicates that the time for the last step has elapsed.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DSP",
+      "declaration": "Static",
+      "description": "Preset step of the sequencer",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "DSC",
+      "declaration": "Static",
+      "description": "Current step of the sequencer",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "DCC",
+      "declaration": "Static",
+      "description": "Current numerical value of the sequencer",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "DTBP",
+      "declaration": "Static",
+      "description": "Preset timebase of the sequencer",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "PrevTime",
+      "declaration": "Static",
+      "description": "Previous system time",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "S_PRESET",
+      "declaration": "Static",
+      "description": "Preset count for each step [1 to 16]; where 1 clock pulse = 1 ms.",
+      "dataType": "ARRAY[1..16] of WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT_VAL",
+      "declaration": "Static",
+      "description": "Output values for each step [1 to 16, 0 to 15].",
+      "dataType": "ARRAY[1..16, 0..15] of BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "S_MASK",
+      "declaration": "Static",
+      "description": "Configurable mask for each step [1 to 16, 0 to 15]. Initial signal states are \"1\".",
+      "dataType": "ARRAY[1..16, 0..15] of BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282756491.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

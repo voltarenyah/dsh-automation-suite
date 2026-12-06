@@ -1,0 +1,24 @@
+{
+  "id": "runtime-control--kop34-3",
+  "name": "Runtime control",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19271051787.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Program control operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

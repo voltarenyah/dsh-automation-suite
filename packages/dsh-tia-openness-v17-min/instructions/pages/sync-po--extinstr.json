@@ -1,0 +1,46 @@
+{
+  "id": "sync-po--extinstr",
+  "name": "SYNC_PO",
+  "summary": "Synchronize the process image outputs",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PART",
+      "declaration": "Input",
+      "description": "Number of the process image partition of the outputs to be updated isochronously.",
+      "dataType": "PIP",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, P"
+    },
+    {
+      "name": "FLADDR",
+      "declaration": "Output",
+      "description": "Address of the first byte that has caused the error.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40894342411.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Process image (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

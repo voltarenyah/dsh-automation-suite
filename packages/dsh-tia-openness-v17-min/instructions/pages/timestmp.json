@@ -1,0 +1,118 @@
+{
+  "id": "timestmp",
+  "name": "TIMESTMP",
+  "summary": "Transfer time-stamped alarms",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Logical address (diagnostic address) of the IM153-2",
+      "dataType": "INT"
+    },
+    {
+      "name": "LADDR2",
+      "declaration": "Input",
+      "description": "Logical address (diagnostic address) of slot 2 of the IM153-2",
+      "dataType": "INT"
+    },
+    {
+      "name": "TIMECONV",
+      "declaration": "Input",
+      "description": "1 = convert ISP time stamp to S7-DT format",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "MSG_QTY",
+      "declaration": "Output",
+      "description": "Number of valid message in the message buffer",
+      "dataType": "INT"
+    },
+    {
+      "name": "BUFNOTREAD",
+      "declaration": "Output",
+      "description": "Number of data records of the IM153-2 containing interrupts but not yet read",
+      "dataType": "INT"
+    },
+    {
+      "name": "READERR",
+      "declaration": "Output",
+      "description": "1 = error reading from the IM153-2",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "READSTATUS",
+      "declaration": "Output",
+      "description": "Return value of instruction \" RD_REC \"",
+      "dataType": "INT"
+    },
+    {
+      "name": "BUFRDY",
+      "declaration": "InOut",
+      "description": "1 = message buffer ready",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "MSGLOST",
+      "declaration": "InOut",
+      "description": "1 = messages lost",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "MESSAGE",
+      "declaration": "Static",
+      "description": "Message buffer for up to 20 messages of the IM153-2",
+      "dataType": "ARRAY[1..20] OF STRUCT"
+    },
+    {
+      "name": "SLOT_NO",
+      "declaration": "./.",
+      "description": "Slot number / 2 = special message",
+      "dataType": "BYTE"
+    },
+    {
+      "name": "CH_NO",
+      "declaration": "./.",
+      "description": "Channel number / ID of the special message",
+      "dataType": "BYTE"
+    },
+    {
+      "name": "SIGNAL",
+      "declaration": "./.",
+      "description": "Signal state / Characteristic of the special message",
+      "dataType": "BYTE"
+    },
+    {
+      "name": "TIME1",
+      "declaration": "./.",
+      "description": "Seconds starting from 1900.0 (ISP)/Year, Month, Day, Hour ((DT)",
+      "dataType": "DWORD"
+    },
+    {
+      "name": "TIME2",
+      "declaration": "./.",
+      "description": "Fractions of seconds (ISP) / Minute, Second, Millisecond, Day of week (DT)",
+      "dataType": "DWORD"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634890507.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Local time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

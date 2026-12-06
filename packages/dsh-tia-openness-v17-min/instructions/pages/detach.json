@@ -1,0 +1,47 @@
+{
+  "id": "detach",
+  "name": "DETACH",
+  "summary": "Detach an OB from an interrupt event",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Organization block (numbers up to 32767 are supported.)",
+      "dataType": "OB_ATT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EVENT",
+      "declaration": "Input",
+      "description": "Hardware interrupt event",
+      "dataType": "EVENT_ATT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17029625611.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

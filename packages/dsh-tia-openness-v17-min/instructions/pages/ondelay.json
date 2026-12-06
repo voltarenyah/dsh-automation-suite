@@ -1,0 +1,34 @@
+{
+  "id": "ondelay",
+  "name": "OnDelay",
+  "summary": "Delay activation",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OnDelay",
+      "declaration": "Input",
+      "description": "Duration by which the activation of the cause is delayed.",
+      "dataType": "TIME",
+      "memoryArea": "I,Q, D, L or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgInstrCEMenUS.zip",
+    "topicPath": "126391233291/126962433291.htm",
+    "tocPath": [
+      "CEM (S7-1200, S7-1500)",
+      "Cause instructions (S7-1200, S7-1500)",
+      "Times (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

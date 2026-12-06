@@ -1,0 +1,77 @@
+{
+  "id": "dp-topol--extinstr34-2",
+  "name": "DP_TOPOL",
+  "summary": "Determine topology for DP master system",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ=1: Trigger topology determination",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "R=1: Cancel topology determination",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DP_ID",
+      "declaration": "Input",
+      "description": "DP master system ID of those master systems for which the topology will be determined",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY=1: Topology determination is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DPR",
+      "declaration": "Output",
+      "description": "PROFIBUS address of the diagnostics repeater reporting the error.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DPRI",
+      "declaration": "Output",
+      "description": "Measuring segment diagnostics repeater reporting the error: Bit 0 = 1: Temporary faults on segment DP2 Bit 1 = 1: Permanent faults on segment DP2 Bit 4 = 1: Temporary faults on segment DP3 Bit 5 = 1: Permanent faults on segment DP3",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/17402021259.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)",
+      "PROFIBUS (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

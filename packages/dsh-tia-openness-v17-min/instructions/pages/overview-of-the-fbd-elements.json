@@ -1,0 +1,28 @@
+{
+  "id": "overview-of-the-fbd-elements",
+  "name": "Overview of the FBD elements",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/13554204555.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Basic information on FBD"
+    ]
+  },
+  "tiaVersion": "V17"
+}

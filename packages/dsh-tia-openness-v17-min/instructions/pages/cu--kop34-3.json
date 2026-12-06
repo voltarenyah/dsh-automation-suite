@@ -1,0 +1,33 @@
+{
+  "id": "cu--kop34-3",
+  "name": "---( CU )",
+  "summary": "Count up",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter whose value is incremented.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270813579.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "SIMATIC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "tonr--fup-3",
+  "name": "TONR",
+  "summary": "Time accumulator",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Start input",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T,C, P or constant"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PT",
+      "declaration": "Input",
+      "description": "Maximum duration of time recording. The value of the PT parameter must be positive.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME",
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME",
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        }
+      },
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Output that is set when time PT expires.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ET",
+      "declaration": "Output",
+      "description": "Current timer value",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME",
+          "memoryArea": "I, Q, M, D, L"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME",
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10044877195.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Timer operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

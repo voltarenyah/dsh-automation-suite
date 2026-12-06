@@ -1,0 +1,41 @@
+{
+  "id": "getinstancename",
+  "name": "GetInstanceName",
+  "summary": "Read out name of the read instance",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "SIZE",
+      "declaration": "Input",
+      "description": "Limits the number of characters output at the OUT parameter. SIZE > 0: GetInstanceName returns the first SIZE characters of the name. SIZE = 0: GetInstanceName returns the entire name. SIZE < 0: GetInstanceName returns the last SIZE characters of the name.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Read name of the instance data block",
+      "dataType": "WSTRING",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/56778127883.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "Runtime information (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

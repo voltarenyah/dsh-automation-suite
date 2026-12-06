@@ -1,0 +1,89 @@
+{
+  "id": "s-cud--fup34-4",
+  "name": "S_CUD",
+  "summary": "Assign parameters and count up / down",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Counter>",
+      "declaration": "InOut",
+      "description": "Counter of the instruction The number of counters depends on the CPU.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    },
+    {
+      "name": "CU",
+      "declaration": "Input",
+      "description": "Count up input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "CD",
+      "declaration": "Input",
+      "description": "Count down input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "S",
+      "declaration": "Input",
+      "description": "Input for presetting counter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "PV",
+      "declaration": "Input",
+      "description": "Preset counter value (C#0 to C#999)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Current counter value (hexadecimal)",
+      "dataType": "WORD, S5TIME, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "BCD",
+      "declaration": "Output",
+      "description": "Current counter value (BCD format)",
+      "dataType": "WORD, S5TIME, DATE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Status of the counter",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19274249355.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)",
+      "SIMATIC Counters (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

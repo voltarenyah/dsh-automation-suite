@@ -1,0 +1,27 @@
+{
+  "id": "asi-commands--extinstr",
+  "name": "ASi commands",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/70401806731.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)",
+      "ASi (S7-1500)",
+      "ASI_CTRL: Control AS-i master behavior (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,68 @@
+{
+  "id": "rd-addr",
+  "name": "RD_ADDR",
+  "summary": "Determine IO addresses from the hardware identifier",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the (sub)module.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code of the instruction.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PIADDR",
+      "declaration": "Output",
+      "description": "Start address of the input module.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PICOUNT",
+      "declaration": "Output",
+      "description": "Number of bytes of the inputs.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PQADDR",
+      "declaration": "Output",
+      "description": "Start address of the output module.",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PQCOUNT",
+      "declaration": "Output",
+      "description": "Number of bytes of the outputs.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41116173323.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

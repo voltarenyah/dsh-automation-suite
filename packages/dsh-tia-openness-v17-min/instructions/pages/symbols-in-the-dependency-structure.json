@@ -1,0 +1,29 @@
+{
+  "id": "symbols-in-the-dependency-structure",
+  "name": "Symbols in the dependency structure",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgRef2MenUS.zip",
+    "topicPath": "10866800523/13684845579.htm",
+    "tocPath": [
+      "Displaying program information",
+      "Displaying the dependency structure"
+    ]
+  },
+  "tiaVersion": "V17"
+}

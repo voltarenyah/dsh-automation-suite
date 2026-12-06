@@ -1,0 +1,69 @@
+{
+  "id": "set-timezone",
+  "name": "SET_TIMEZONE",
+  "summary": "Set time zone",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "S7-1200: The function is executed on a positive edge of REQ. S7-1500 and version of SET_TIMEZONE < V2.0: When REQ=1, the function is executed. S7-1500 and version of SET_TIMEZONE >= V2.0: The function is executed on a positive edge of REQ. The execution of the function means that the transfer of the time zone and writing of the load memory are started.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "TimeZone",
+      "declaration": "Input",
+      "description": "You interconnect the TimeTransformationRule system data type (see below) at parameter TimeZone.",
+      "dataType": "TimeTransformationRule",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Status parameter: 0: Job not yet started or still in progress 1: Job completed without error",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Status parameter: 0: Job not yet started or already completed 1: Job not yet completed. A new job cannot be started.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter: 0: No error 1: Error occurred",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Detailed error and status information is output at the parameter STATUS. The parameter is only set for the duration of one call. To display the status, you should therefore copy the STATUS parameter to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/18745370251.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)",
+      "Time-of-day functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

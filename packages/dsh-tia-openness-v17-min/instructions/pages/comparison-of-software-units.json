@@ -1,0 +1,29 @@
+{
+  "id": "comparison-of-software-units",
+  "name": "Comparison of software units",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/110385984267.htm",
+    "tocPath": [
+      "Comparing PLC programs",
+      "Basic information on comparing PLC programs"
+    ]
+  },
+  "tiaVersion": "V17"
+}

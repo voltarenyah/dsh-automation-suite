@@ -1,0 +1,24 @@
+{
+  "id": "removing-inputs-and-outputs",
+  "name": "Removing inputs and outputs",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockKOPenUS.zip",
+    "topicPath": "75599053707/14408019723.htm",
+    "tocPath": [
+      "Creating LAD programs",
+      "Editing LAD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

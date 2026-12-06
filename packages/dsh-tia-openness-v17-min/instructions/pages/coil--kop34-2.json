@@ -1,0 +1,32 @@
+{
+  "id": "coil--kop34-2",
+  "name": "---(   )---",
+  "summary": "Assignment",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Output",
+      "description": "Operand to which the RLO is assigned.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/81278031627.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

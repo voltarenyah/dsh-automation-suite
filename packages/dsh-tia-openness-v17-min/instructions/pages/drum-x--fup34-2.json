@@ -1,0 +1,172 @@
+{
+  "id": "drum-x--fup34-2",
+  "name": "DRUM_X",
+  "summary": "Implement sequencer",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RESET",
+      "declaration": "Input",
+      "description": "The signal state \"1\" resets the sequencer. When the instruction is called for the first time, you have to set the value \"1\" on the RESET parameter. Constants can also be specified in the RESET parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "JOG",
+      "declaration": "Input",
+      "description": "A rising edge (compared to the last call) switches the sequencer to the next step if it is not yet in the last step. The next step is enabled depending on the value you assigned to the DRUM_EN parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DRUM_EN",
+      "declaration": "Input",
+      "description": "Control parameter that specifies whether time-dependent switching to the next step is possible. If the value is \"1\" a time-dependent switching to the next step is possible.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LST_STEP",
+      "declaration": "Input",
+      "description": "Number of the last step Values from 1 to 16 are permitted.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EVENTi, 1 ≤ i ≤ 16",
+      "declaration": "Input",
+      "description": "Event bit number i (belongs to step i)",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUTj, 0 ≤ j ≤ 15",
+      "declaration": "Output",
+      "description": "Output bit j",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Status parameter that indicates whether the specified execution time of the last step has expired.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT_WORD",
+      "declaration": "Output",
+      "description": "Output bits collected together in a tag",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "ERR_CODE",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "JOG_HIS",
+      "declaration": "Static",
+      "description": "Not relevant to user (input parameter JOG of the preceding call)",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "EOD",
+      "declaration": "Static",
+      "description": "Identical to the output parameter Q",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DSP",
+      "declaration": "Static",
+      "description": "Number of the first step Values from 1 to 16 are permitted.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "DSC",
+      "declaration": "Static",
+      "description": "Number of the current step",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "DCC",
+      "declaration": "Static",
+      "description": "The execution time still remaining in the current step in milliseconds (ms) (only relevant if DRUM_EN = 1 and the corresponding event bit = 1)",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "DTBP",
+      "declaration": "Static",
+      "description": "The time base valid for all steps in milliseconds (ms)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "PREV_TIME",
+      "declaration": "Static",
+      "description": "(Not relevant for the user: system time of the previous call)",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "S_PRESET",
+      "declaration": "Static",
+      "description": "One-dimensional array with the time factor for each step. Recommended selection of the indices: [1 to 16]. In this case, S_PRESET [x] has the time factor of step x.",
+      "dataType": "ARRAY of WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT_VAL",
+      "declaration": "Static",
+      "description": "Two-dimensional array with the values to be output in each step if they have not been masked out using S_MASK. Recommended selection of the indices: [1 to 16, 0 to 15]. In this case, OUT_VAL [x, y] has the value assigned to the output bit OUTy in step x.",
+      "dataType": "ARRAY of BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "S_MASK",
+      "declaration": "Static",
+      "description": "Two-dimensional array with the mask bits for each step. Recommended selection of the indices: [1 to 16, 0 to 15]. In this case, S_MASK [x, y] contains the mask bit for the \"y\"the value to be output in step x. Meaning of the mask bits: 0: The corresponding value of the previous step is assigned to the relevant output bit. 1: The corresponding value from OUT_VAL is assigned to the relevant output bit.",
+      "dataType": "ARRAY of BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282771851.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

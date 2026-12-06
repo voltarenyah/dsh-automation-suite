@@ -1,0 +1,25 @@
+{
+  "id": "using-the-calculate-instruction--blockfup-2",
+  "name": "Using the \"Calculate\" instruction",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/19734934795.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Inserting FBD elements",
+      "Inserting complex FBD instructions"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,58 @@
+{
+  "id": "s-ltint",
+  "name": "S_LTINT",
+  "summary": "Set time-of-day interrupt using local time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Number of the OB to be started (permitted 10 – 17)",
+      "dataType": "INT"
+    },
+    {
+      "name": "SDT",
+      "declaration": "Input",
+      "description": "Start date and time-of-day in local time See also: \" SET_TINT \"",
+      "dataType": "DATE_AND_TIME"
+    },
+    {
+      "name": "PERIOD",
+      "declaration": "Input",
+      "description": "Periods from start point SDT onwards: W#16#0000 = once W#16#0201 = once every minute W#16#0401 = once hourly W#16#1001 = once daily W#16#1201 = once weekly W#16#1401 = once monthly W#16#1801 = once yearly W#16#2001 = at month's end",
+      "dataType": "WORD"
+    },
+    {
+      "name": "WS_DAT",
+      "declaration": "Input",
+      "description": "Information on the time zone and daylight saving/standard time adjustment (rule DB) At parameter WS_DAT, use a pointer to a data block of type \" WS_RULES \".",
+      "dataType": "BLOCK_DB"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code",
+      "dataType": "INT"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634882827.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Local time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

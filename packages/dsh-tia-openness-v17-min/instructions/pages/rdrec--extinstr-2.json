@@ -1,0 +1,25 @@
+{
+  "id": "rdrec--extinstr-2",
+  "name": "RDREC",
+  "summary": "Read data record",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/84901482763.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

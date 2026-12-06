@@ -1,0 +1,86 @@
+{
+  "id": "neg--fup-2",
+  "name": "NEG",
+  "summary": "Create twos complement",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L or constant"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, T, C or constant"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL",
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "SINT, INT, DINT, floating-point numbers",
+          "memoryArea": "I, Q, M, D, L, P or constant"
+        },
+        "S7-1500": {
+          "dataType": "SINT, INT, DINT, LINT, floating-point numbers"
+        }
+      },
+      "dataType": "SINT, INT, DINT, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Twos complement of the input value",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "SINT, INT, DINT, floating-point numbers",
+          "memoryArea": "I, Q, M, D, L, P"
+        },
+        "S7-1500": {
+          "dataType": "SINT, INT, DINT, LINT, floating-point numbers"
+        }
+      },
+      "dataType": "SINT, INT, DINT, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10625798667.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

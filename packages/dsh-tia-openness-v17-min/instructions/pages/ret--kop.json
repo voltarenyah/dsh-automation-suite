@@ -1,0 +1,24 @@
+{
+  "id": "ret--kop",
+  "name": "--(RET)",
+  "summary": "Return",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/11586178955.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

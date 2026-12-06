@@ -1,0 +1,47 @@
+{
+  "id": "lifo",
+  "name": "LIFO",
+  "summary": "Output last value in the table",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "TABLE",
+      "declaration": "Input",
+      "description": "Points to the start address of the \"LIFO\" table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "The most recent entry from the \"LIFO\" table.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "declaration": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "description": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "dataType": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "memoryArea": "* Pointer in double-word format for area-crossing, indirect register addressing"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769212299.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Table functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

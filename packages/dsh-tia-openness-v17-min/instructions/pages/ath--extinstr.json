@@ -1,0 +1,54 @@
+{
+  "id": "ath--extinstr",
+  "name": "ATH",
+  "summary": "Convert ASCII string to hexadecimal number",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Pointer to ASCII character string",
+      "dataType": "VARIANT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of ASCII characters to be converted",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Hexadecimal number",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17024737547.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

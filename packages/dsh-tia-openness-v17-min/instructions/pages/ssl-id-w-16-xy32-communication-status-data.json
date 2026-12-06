@@ -1,0 +1,26 @@
+{
+  "id": "ssl-id-w-16-xy32-communication-status-data",
+  "name": "SSL ID W#16#xy32 - Communication status data",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/45159820555.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)",
+      "System status list (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "eq-elemtype--fup-2",
+  "name": "EQ_ElemType",
+  "summary": "Compare data type of an ARRAY element for EQUAL with the data type of a tag",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First operand",
+      "dataType": "VARIANT",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+        }
+      },
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second operand",
+      "dataType": "Bit sequences, integers, floating-point numbers, timers, date and time, character strings, ARRAY, PLC data types",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of comparison",
+      "dataType": "BOOL",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/58871672203.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

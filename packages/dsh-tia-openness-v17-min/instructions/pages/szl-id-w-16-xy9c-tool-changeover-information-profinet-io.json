@@ -1,0 +1,26 @@
+{
+  "id": "szl-id-w-16-xy9c-tool-changeover-information-profinet-io",
+  "name": "SZL-ID W#16#xy9C - Tool changeover information (PROFINET IO)",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/24843041803.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)",
+      "System status list (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

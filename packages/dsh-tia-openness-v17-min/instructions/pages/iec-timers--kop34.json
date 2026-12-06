@@ -1,0 +1,24 @@
+{
+  "id": "iec-timers--kop34",
+  "name": "IEC Timers",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/15931114763.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Timer operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

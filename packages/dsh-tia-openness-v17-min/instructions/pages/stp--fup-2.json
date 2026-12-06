@@ -1,0 +1,25 @@
+{
+  "id": "stp--fup-2",
+  "name": "STP",
+  "summary": "Exit program",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/19253504907.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)",
+      "Runtime control (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "t-comp--extinstr34-2",
+  "name": "T_COMP",
+  "summary": "Compare time tags",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Value to be compared",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Value to be compared",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Return value",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634759307.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

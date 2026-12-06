@@ -1,0 +1,53 @@
+{
+  "id": "atan--fup34-4",
+  "name": "ATAN",
+  "summary": "Form arctangent value",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Tangent value",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Size of the angle in radians",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19274477067.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Math functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

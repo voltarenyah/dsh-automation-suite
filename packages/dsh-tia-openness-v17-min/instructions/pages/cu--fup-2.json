@@ -1,0 +1,39 @@
+{
+  "id": "cu--fup-2",
+  "name": "CU",
+  "summary": "Count up",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<operand>",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "<counter>",
+      "declaration": "InOut/Input",
+      "description": "Counter whose value is incremented.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/38887541003.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

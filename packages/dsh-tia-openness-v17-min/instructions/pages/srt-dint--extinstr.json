@@ -1,0 +1,55 @@
+{
+  "id": "srt-dint--extinstr",
+  "name": "SRT_DINT",
+  "summary": "Start time-delay interrupt",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Number of the OB to be executed after a delay time",
+      "dataType": "OB_DELAY (INT)",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DTIME",
+      "declaration": "Input",
+      "description": "Delay time (1 to 60000 ms) You can realize longer times, for example, by using a counter in a time-delay interrupt OB.",
+      "dataType": "TIME",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SIGN",
+      "declaration": "Input",
+      "description": "Identifier that appears when the time-delay interrupt OB is called in the start event information of the OB.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17035993355.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Time-delay interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,63 @@
+{
+  "id": "dpnrm-dg--extinstr",
+  "name": "DPNRM_DG",
+  "summary": "Read diagnostics data from a DP slave",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Read request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the DP slave Note: The identifier must be specified in hexadecimal form. For example, hardware identifier 1022 means: LADDR:=W#16#3FE.",
+      "dataType": "HW_DPSLAVE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code. If no error has occurred, the length of  the data actually transferred is entered in RET_VAL .",
+      "dataType": "DINT, INT, LREAL, REAL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "Output",
+      "description": "Destination area for the diagnostic data that were read. Only the data type BYTE is valid. The minimum length of the data record to be read or the destination area is 6. The maximum length of the data record to be read is 240. For standard  slaves, which have a diagnostic data length of more than 240 bytes up to a  maximum of 244 bytes, the first 240 bytes are transferred to the destination area. Then, the corresponding overflow bit is set in the data.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The reading process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17026069643.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)",
+      "PROFIBUS (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

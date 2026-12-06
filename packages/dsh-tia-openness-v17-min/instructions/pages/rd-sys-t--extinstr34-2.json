@@ -1,0 +1,41 @@
+{
+  "id": "rd-sys-t--extinstr34-2",
+  "name": "RD_SYS_T",
+  "summary": "Read time-of-day",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is  being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Date and time of CPU",
+      "dataType": "DT",
+      "memoryArea": "D,L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634819723.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Time-of-day functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

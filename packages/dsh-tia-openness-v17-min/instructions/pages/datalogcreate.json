@@ -1,0 +1,111 @@
+{
+  "id": "datalogcreate",
+  "name": "DataLogCreate",
+  "summary": "Create data log",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Execution of the instruction The data log is created with a rising edge at the parameter REQ.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D, T, C or constant (T and C are only available in LAD and FBD with S7-1500)"
+    },
+    {
+      "name": "RECORDS",
+      "declaration": "Input",
+      "description": "Maximum number of data records in the data log If the \" DataLogWrite \" instruction writes more records than specified in this parameter, the oldest record is overwritten.",
+      "dataType": "UDInt",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "FORMAT",
+      "declaration": "Input",
+      "description": "Data format: 0: Internal (not supported) 1: CSV (Comma separated values)",
+      "dataType": "UInt",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "TIMESTAMP",
+      "declaration": "Input",
+      "description": "Time-stamping; for details, see below The extra columns in the header are automatically added if time-stamping is activated.",
+      "dataType": "UInt",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "NAME",
+      "declaration": "Input",
+      "description": "Name of the data log The specified name is also used as a file name for the csv file. With S7-1200 CPUs. the following restrictions apply to name of the data log: The name must not be longer than 35 characters. All ASCII characters between 0x20 and 0x7E are permitted with the exception of \\ ' / \" : ; [ ] | = . * ? < > With S7-1500 CPUs. the following restrictions apply to name of the data log: The name must not be longer than 55 characters. The following characters are permitted: 0 ... 9, a ... z, A ... Z as well as - and _",
+      "dataType": "VARIANT",
+      "memoryArea": "L, D"
+    },
+    {
+      "name": "ID",
+      "declaration": "InOut",
+      "description": "Object ID of the data log (only output) The ID of the data log is required for further data logging instructions to address the created data log.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "HEADER",
+      "declaration": "InOut",
+      "description": "Header of the data log (optional) The parameter is hidden after the instruction is added. The header is written as the first line in the CSV file.",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "DATA",
+      "declaration": "InOut",
+      "description": "Pointer to the data structure that is written as data record when executing the \" DataLogWrite \" instruction.",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Status parameter: 0: Processing not yet complete. 1: Processing of instruction finished successfully.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Status parameter: 0: Processing of the instruction has not started, completed, or canceled. 1: Processing of the instruction is in progress.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter: 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Detailed status information: Detailed error and status information is output at the parameter STATUS. The parameter is only set for the duration of one call. To display the status, you should therefore copy the STATUS parameter to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, L, D"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17040758539.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Recipes and data logging (S7-1200, S7-1500)",
+      "Data logging (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

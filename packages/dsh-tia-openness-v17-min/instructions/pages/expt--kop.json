@@ -1,0 +1,60 @@
+{
+  "id": "expt--kop",
+  "name": "EXPT",
+  "summary": "Exponentiate",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Base value",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Value with which the base value is exponentiated",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152322571.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Math functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

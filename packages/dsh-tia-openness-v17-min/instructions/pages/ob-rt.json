@@ -1,0 +1,79 @@
+{
+  "id": "ob-rt",
+  "name": "OB_RT",
+  "summary": "Determine OB program runtime",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PRIO",
+      "declaration": "Output",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LAST_RT",
+      "declaration": "Output",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LAST_ET",
+      "declaration": "Output",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CUR_T",
+      "declaration": "Output",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CUR_RT",
+      "declaration": "Output",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CUR_ET",
+      "declaration": "Output",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "NEXT_ET",
+      "declaration": "Output",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767217675.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

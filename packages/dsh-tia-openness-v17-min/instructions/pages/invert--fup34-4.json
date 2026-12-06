@@ -1,0 +1,53 @@
+{
+  "id": "invert--fup34-4",
+  "name": "INVERT",
+  "summary": "Create ones complement",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "dataType": "Integers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Ones complement of the value at input IN",
+      "dataType": "Integers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20431217675.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Word logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

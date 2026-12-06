@@ -1,0 +1,53 @@
+{
+  "id": "ne-typeofdb--kop",
+  "name": "NE_TypeOfDB",
+  "summary": "Compare data type of an indirectly addressed DB for UNEQUAL with a data type",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "First operand",
+      "dataType": "DB_ANY",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+        }
+      },
+      "memoryArea": "L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "Input",
+      "description": "Second operand",
+      "dataType": "TYPE_ID",
+      "byCpu": {
+        "S7-1200": {
+          "memoryArea": "I, Q, M, D, L"
+        },
+        "S7-1500": {
+          "memoryArea": "I, Q, M, D, L, P"
+        }
+      },
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/99620156427.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)",
+      "VARIANT (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

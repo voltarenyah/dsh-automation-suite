@@ -1,0 +1,68 @@
+{
+  "id": "t-conv--extinstr",
+  "name": "T_CONV",
+  "summary": "Convert times and extract",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Value to be converted",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers, TIME, date and time*"
+        },
+        "S7-1500": {
+          "dataType": "WORD, integers, timers, date and time*"
+        }
+      },
+      "dataType": "Integers, TIME, date and time*"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Result of the conversion",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Integers, TIME, date and time*"
+        },
+        "S7-1500": {
+          "dataType": "WORD, integers, timers, date and time*"
+        }
+      },
+      "dataType": "Integers, TIME, date and time*"
+    },
+    {
+      "name": "* The range of supported data types depends on the CPU. Please refer to the overviews of valid data types for information on the data types supported by the S7-1200 and S7-1500 modules.",
+      "declaration": "* The range of supported data types depends on the CPU. Please refer to the overviews of valid data types for information on the data types supported by the S7-1200 and S7-1500 modules.",
+      "description": "* The range of supported data types depends on the CPU. Please refer to the overviews of valid data types for information on the data types supported by the S7-1200 and S7-1500 modules.",
+      "memoryArea": "* The range of supported data types depends on the CPU. Please refer to the overviews of valid data types for information on the data types supported by the S7-1200 and S7-1500 modules.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "* The range of supported data types depends on the CPU. Please refer to the overviews of valid data types for information on the data types supported by the S7-1200 and S7-1500 modules."
+        }
+      },
+      "dataType": "* The range of supported data types depends on the CPU. Please refer to the overviews of valid data types for information on the data types supported by the S7-1200 and S7-1500 modules."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17022010379.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

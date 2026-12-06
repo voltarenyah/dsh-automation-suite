@@ -1,0 +1,53 @@
+{
+  "id": "log2mod",
+  "name": "LOG2MOD",
+  "summary": "Determine the hardware identifier from addressing of STEP 7 V5.5 SPx",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Identifier of the address area as in STEP 7 5.5 SPx: B#16#00: Bit15 of ADDR specifies whether an input (Bit15=0) or output address (Bit15=1) exists. B#16#54= Peripheral input (PI) B#16#55= Peripheral output (PQ)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ADDR",
+      "declaration": "Input",
+      "description": "Logical address of the IO data of the module as offset (corresponding addressing in STEP 7 5.5 SPx) or diagnostic address.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code of the instruction.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "HWID",
+      "declaration": "Output",
+      "description": "Determined hardware identifier of the IO (sub)module.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41115780107.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

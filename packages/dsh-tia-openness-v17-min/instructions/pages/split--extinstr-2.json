@@ -1,0 +1,82 @@
+{
+  "id": "split--extinstr-2",
+  "name": "SPLIT",
+  "summary": "Splitting an array of characters into multiple strings",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Mode",
+      "declaration": "Input",
+      "description": "Specifies how the split into multiple strings is performed (see \"Mode\" parameter).",
+      "dataType": "DWord",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RecSeparator",
+      "declaration": "Input",
+      "description": "Delimiter or fill character With CSV: Character that was used in the array to be read to identify the individual strings. With FSR: Character that has been used as a fill character in the array to be read.",
+      "dataType": "Variant",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "EndSeparator",
+      "declaration": "Input",
+      "description": "Delimiter used to define the end of the total string in the array to be read.",
+      "dataType": "Variant",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SrcArray",
+      "declaration": "Input",
+      "description": "Pointer to the array to be read (Array of CHAR/WCHAR)",
+      "dataType": "Variant",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DestStruct",
+      "declaration": "InOut",
+      "description": "Structure which includes the converted strings (Array of STRING / WSTRING).",
+      "dataType": "Variant",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Position",
+      "declaration": "InOut",
+      "description": "Position from which the array is to be read at the SrcArray parameter.",
+      "dataType": "UDInt",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Ret_Val",
+      "declaration": "Return",
+      "description": "Result of instruction execution / error code (see table \"Ret_Val parameter\")",
+      "dataType": "Int",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Count",
+      "declaration": "Output",
+      "description": "Number of strings that were found.",
+      "dataType": "UDInt",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/56778199819.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)",
+      "SPLIT: Splitting a character array into multiple character strings (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

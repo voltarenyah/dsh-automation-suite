@@ -25,3 +25,10 @@ test-profile/logs/
 
 # Build leftovers: the compiler writes <exe>.inuse-<pid> while the exe is running.
 *.inuse-*
+
+# Prose sections of the TIA V17 instruction help (Description / Example), written
+# by `npm run instructions:build -- --with-prose`. They are Siemens manual text;
+# whether it may be redistributed is an open licensing question (decisions.md
+# D40), so only the derived index and parameter tables are committed under
+# `instructions/`. Never commit this directory.
+instructions/.prose/

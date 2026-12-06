@@ -1,0 +1,60 @@
+{
+  "id": "jmp-list--fup-2",
+  "name": "JMP_LIST",
+  "summary": "Define jump list",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "K",
+      "declaration": "Input",
+      "description": "Specifies the number of the output and thus the jump that is to be made.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, L, D or constant"
+    },
+    {
+      "name": "DEST0",
+      "declaration": "-",
+      "description": "First jump label",
+      "dataType": "-",
+      "memoryArea": "-"
+    },
+    {
+      "name": "DEST1",
+      "declaration": "-",
+      "description": "Second jump label",
+      "dataType": "-",
+      "memoryArea": "-"
+    },
+    {
+      "name": "DESTn",
+      "declaration": "-",
+      "description": "Optional jump labels",
+      "dataType": "-",
+      "memoryArea": "-"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/19252136075.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

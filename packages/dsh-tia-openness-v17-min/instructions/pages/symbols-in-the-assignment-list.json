@@ -1,0 +1,29 @@
+{
+  "id": "symbols-in-the-assignment-list",
+  "name": "Symbols in the assignment list",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgRef2MenUS.zip",
+    "topicPath": "10866800523/10866803339.htm",
+    "tocPath": [
+      "Displaying program information",
+      "Displaying an assignment list"
+    ]
+  },
+  "tiaVersion": "V17"
+}

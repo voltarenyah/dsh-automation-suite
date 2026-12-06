@@ -1,0 +1,24 @@
+{
+  "id": "r-h-system",
+  "name": "R/H system",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/108237640843.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

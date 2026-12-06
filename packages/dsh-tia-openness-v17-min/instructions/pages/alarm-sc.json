@@ -1,0 +1,55 @@
+{
+  "id": "alarm-sc",
+  "name": "ALARM_SC",
+  "summary": "Determine acknowledgement status of ?the last ALARM_SQ incoming alarm",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EV_ID",
+      "declaration": "Input",
+      "description": "Alarm number for which you want to determine the signal state at  the last call or the acknowledgement  status of the last incoming alarm  (only with ALARM_SQ and with ALARM_DQ).",
+      "dataType": "C_ALARM_S",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATE",
+      "declaration": "Output",
+      "description": "State of the alarm-triggering signal at the last call",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q_STATE",
+      "declaration": "Output",
+      "description": "If the specified EV_ID parameter belongs to an \"ALARM_S\" / \"ALARM_D\" call: \"1\" If the specified EV_ID parameter belongs to an \"ALARM_SQ\" / \"ALARM_DQ\" call: Acknowledgement status of  the last incoming alarm: 0: Not acknowledged 1: Acknowledged",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16766924171.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Instructions for generating PLC alarms without instance DB (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

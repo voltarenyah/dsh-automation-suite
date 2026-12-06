@@ -1,0 +1,47 @@
+{
+  "id": "log2geo",
+  "name": "LOG2GEO",
+  "summary": "Determine slot from hardware identifier",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the module whose slot you want to find. The hardware ID is assigned automatically and is stored in the hardware configuration and the system constants.",
+      "dataType": "HW_ANY",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Output of error information.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "GEOADDR",
+      "declaration": "InOut",
+      "description": "Pointer to the GEOADDR system data type. The slot information is written in the system data type GEOADDR. See also: System data type GEOADDR",
+      "dataType": "VARIANT",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41115733515.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

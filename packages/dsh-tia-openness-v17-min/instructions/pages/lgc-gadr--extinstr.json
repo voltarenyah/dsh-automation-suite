@@ -1,0 +1,75 @@
+{
+  "id": "lgc-gadr--extinstr",
+  "name": "LGC_GADR",
+  "summary": "Determine slot from hardware identifier",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IOID",
+      "declaration": "Input",
+      "description": "Is not evaluated.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the module",
+      "dataType": "HW_MODULE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "AREA",
+      "declaration": "Output",
+      "description": "The area ID indicates how the remaining output parameters are to be interpreted: 0: Central module 2: PROFIBUS DP",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RACK",
+      "declaration": "Output",
+      "description": "Rack number: With central module (AREA= 0): Rack number For PROFIBUS DP (AREA=2): Low byte: Station number High byte: DP master system ID",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Output",
+      "description": "Slot number: With central module (AREA= 0): Slot number For PROFIBUS DP (AREA=2): Slot no. in the station",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SUBADDR",
+      "declaration": "Output",
+      "description": "Is not output (always \"0\").",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41116183563.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)",
+      "Legacy (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "set-tint--extinstr",
+  "name": "SET_TINT",
+  "summary": "Set time-of-day interrupt",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Number of the time-of-day interrupt OBs The numbers 10 to 17 are available for the time-of-day interrupt OBs. An OB number starting with 123 can also be assigned as an alternative. The OB number is displayed in the program block folder and in the system constants.",
+      "dataType": "OB_TOD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SDT",
+      "declaration": "Input",
+      "description": "Start date and start time",
+      "dataType": "DT",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "PERIOD",
+      "declaration": "Input",
+      "description": "Execution intervals from the starting point SDT to: W#16#0000 = single execution W#16#0201 = once every minute W#16#0401 = once hourly W#16#1001 = once daily W#16#1201 = once weekly W#16#1401 = once monthly W#16#1801 = once yearly W#16#2001 = at month's end",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the actual parameter of RET_VAL contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41053294475.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Time-of-day interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "get-name",
+  "name": "GET_NAME",
+  "summary": "Read out name of an IO device or a DP slave",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the PROFINET IO or DP master system. The number is taken from the system constants or the properties of the PROFINET IO system or DP master system.",
+      "dataType": "HW_IOSYSTEM",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "STATION_NR",
+      "declaration": "Input",
+      "description": "Device number of the PROFINET IO device or PROFIBUS address of the DP slave. This number is displayed in the network view and in the properties of the IO device or the DP slave.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DATA",
+      "declaration": "InOut",
+      "description": "Pointer to the area to which the name is written.",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "The instruction was executed successfully. The name of the IO device or the DP slave was transferred to the area at the DATA parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction complete. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Output",
+      "description": "Length of the name of the IO device or the DP slave (number of characters).",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display the status, therefore, copy STATUS to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/46011100043.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

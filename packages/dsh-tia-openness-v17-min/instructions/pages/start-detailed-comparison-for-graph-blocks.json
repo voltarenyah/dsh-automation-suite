@@ -1,0 +1,27 @@
+{
+  "id": "start-detailed-comparison-for-graph-blocks",
+  "name": "Start detailed comparison for GRAPH blocks",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/67862028811.htm",
+    "tocPath": [
+      "Comparing PLC programs",
+      "Comparing blocks",
+      "Performing detailed block comparisons"
+    ]
+  },
+  "tiaVersion": "V17"
+}

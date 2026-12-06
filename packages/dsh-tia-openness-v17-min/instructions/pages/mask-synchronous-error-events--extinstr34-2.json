@@ -1,0 +1,26 @@
+{
+  "id": "mask-synchronous-error-events--extinstr34-2",
+  "name": "Mask synchronous error events",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/19159205515.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Interrupts (S7-300, S7-400)",
+      "Synchronous error events (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

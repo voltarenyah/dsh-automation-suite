@@ -1,0 +1,26 @@
+{
+  "id": "destination-area-tinfo-and-ainfo--extinstr34-2",
+  "name": "Destination area TINFO and AINFO",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/18039458187.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "RALRM: Receive interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

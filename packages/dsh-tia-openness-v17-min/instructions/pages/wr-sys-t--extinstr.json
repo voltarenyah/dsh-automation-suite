@@ -1,0 +1,66 @@
+{
+  "id": "wr-sys-t--extinstr",
+  "name": "WR_SYS_T",
+  "summary": "Set time-of-day",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Date and time",
+      "memoryArea": "I, Q, M, D, L, P or constant *",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DTL"
+        },
+        "S7-1500": {
+          "dataType": "DT **, DTL, LDT"
+        }
+      },
+      "dataType": "DTL"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "INT"
+        }
+      },
+      "dataType": "INT"
+    },
+    {
+      "name": "* The data types DT and DTL are not used for the following memory areas: input, output and bit memory. ** When using the data type DT the milliseconds are not transferred to the CPU.",
+      "declaration": "* The data types DT and DTL are not used for the following memory areas: input, output and bit memory. ** When using the data type DT the milliseconds are not transferred to the CPU.",
+      "description": "* The data types DT and DTL are not used for the following memory areas: input, output and bit memory. ** When using the data type DT the milliseconds are not transferred to the CPU.",
+      "memoryArea": "* The data types DT and DTL are not used for the following memory areas: input, output and bit memory. ** When using the data type DT the milliseconds are not transferred to the CPU.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "* The data types DT and DTL are not used for the following memory areas: input, output and bit memory. ** When using the data type DT the milliseconds are not transferred to the CPU."
+        }
+      },
+      "dataType": "* The data types DT and DTL are not used for the following memory areas: input, output and bit memory. ** When using the data type DT the milliseconds are not transferred to the CPU."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17022157707.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)",
+      "Time-of-day functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

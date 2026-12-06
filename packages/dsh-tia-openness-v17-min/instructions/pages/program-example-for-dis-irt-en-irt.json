@@ -1,0 +1,26 @@
+{
+  "id": "program-example-for-dis-irt-en-irt",
+  "name": "Program example for DIS_IRT & EN_IRT",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/96072704267.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Asynchronous error event (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

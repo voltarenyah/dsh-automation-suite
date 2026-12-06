@@ -1,0 +1,68 @@
+{
+  "id": "set-clks",
+  "name": "SET_CLKS",
+  "summary": "Set time-of-day and time-of-day status",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Operating mode: B#16#01: Set time-of-day B#16#02: Set time-of-day status B#16#03: Set time-of-day and time-of-day status",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PDT",
+      "declaration": "Input",
+      "description": "Specified time-of-day",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "CORR",
+      "declaration": "Input",
+      "description": "Correction value (in 0.5 h pattern) Possible values: –24 to +26",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUMMER",
+      "declaration": "Input",
+      "description": "Daylight saving time/standard time ID: 0 = Standard time 1 = Daylight saving time",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ANN_1",
+      "declaration": "Input",
+      "description": "Announcement hour 1: At the next hourly change daylight saving time is switched over to standard time or vice versa.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error code",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634824843.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Time-of-day functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,112 @@
+{
+  "id": "switch--kop",
+  "name": "SWITCH",
+  "summary": "Jump distributor",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "K",
+      "declaration": "Input",
+      "description": "Specifies the value to be compared.",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "UINT"
+        }
+      },
+      "dataType": "UINT"
+    },
+    {
+      "name": "<Comparison values>",
+      "declaration": "Input",
+      "description": "Input values with which the value of the parameter K is compared.",
+      "memoryArea": "I, Q, M, D, L or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "Bit strings, integers, floating-point numbers, TIME, DATE, TOD"
+        },
+        "S7-1500": {
+          "dataType": "Bit strings, integers, floating-point numbers, TIME, LTIME, DATE, TOD, LTOD, LDT"
+        }
+      },
+      "dataType": "Bit strings, integers, floating-point numbers, TIME, DATE, TOD"
+    },
+    {
+      "name": "DEST0",
+      "declaration": "-",
+      "description": "First jump label",
+      "memoryArea": "-",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "-"
+        }
+      },
+      "dataType": "-"
+    },
+    {
+      "name": "DEST1",
+      "declaration": "-",
+      "description": "Second jump label",
+      "memoryArea": "-",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "-"
+        }
+      },
+      "dataType": "-"
+    },
+    {
+      "name": "DEST(n)",
+      "declaration": "-",
+      "description": "Optional jump labels: S7-1200: n = 2 to 32 S7-1500: n = 2 to 256",
+      "memoryArea": "-",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "-"
+        }
+      },
+      "dataType": "-"
+    },
+    {
+      "name": "ELSE",
+      "declaration": "-",
+      "description": "Program jump which is executed if none of the comparison conditions are fulfilled.",
+      "memoryArea": "-",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "-"
+        }
+      },
+      "dataType": "-"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/19250014091.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

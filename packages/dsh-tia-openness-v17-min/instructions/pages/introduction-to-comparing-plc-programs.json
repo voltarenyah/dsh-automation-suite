@@ -1,0 +1,29 @@
+{
+  "id": "introduction-to-comparing-plc-programs",
+  "name": "Introduction to comparing PLC programs",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgPLCCompareenUS.zip",
+    "topicPath": "75613930763/13212611339.htm",
+    "tocPath": [
+      "Comparing PLC programs",
+      "Basic information on comparing PLC programs"
+    ]
+  },
+  "tiaVersion": "V17"
+}

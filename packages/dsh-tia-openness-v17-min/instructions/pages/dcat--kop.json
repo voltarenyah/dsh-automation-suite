@@ -1,0 +1,108 @@
+{
+  "id": "dcat--kop",
+  "name": "DCAT",
+  "summary": "Discrete control-timer alarm",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Input",
+      "description": "A signal state of \"0\" indicates a \"close\" command. A signal state of \"1\" indicates an \"open\" command.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "O_FB",
+      "declaration": "Input",
+      "description": "Feedback input when opening",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "C_FB",
+      "declaration": "Input",
+      "description": "Feedback input when closing",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Shows the status of the parameter CMD",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OA",
+      "declaration": "Output",
+      "description": "Alarm output when opening",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CA",
+      "declaration": "Output",
+      "description": "Alarm output when closing",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ET",
+      "declaration": "Static",
+      "description": "Currently elapsed time, where one clock pulse = 1 ms",
+      "dataType": "DINT",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "PT",
+      "declaration": "Static",
+      "description": "Preset timer value, where one clock pulse = 1 ms",
+      "dataType": "DINT",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "PREV_TIME",
+      "declaration": "Static",
+      "description": "Previous system time",
+      "dataType": "DWORD",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "CMD_HIS",
+      "declaration": "Static",
+      "description": "CMD history bit",
+      "dataType": "BOOL",
+      "memoryArea": "D, L or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38352870539.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

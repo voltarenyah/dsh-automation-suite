@@ -1,0 +1,54 @@
+{
+  "id": "attach",
+  "name": "ATTACH",
+  "summary": "Attach an OB to an interrupt event",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "Organization block (numbers up to 32767 are supported.)",
+      "dataType": "OB_ATT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EVENT",
+      "declaration": "Input",
+      "description": "Hardware interrupt event to be assigned to the OB. The hardware interrupt event must first be enabled in the hardware device configuration for inputs or high-speed counters.",
+      "dataType": "EVENT_ATT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ADD",
+      "declaration": "Input",
+      "description": "Effects on previous assignments: ADD=0 (default): This event replaces all previous event assignments for this OB. ADD=1: This event is added to the previous event assignments for this OB.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17029623051.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

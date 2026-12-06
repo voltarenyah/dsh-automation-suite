@@ -1,0 +1,28 @@
+{
+  "id": "inserting-networks--blockfup-2",
+  "name": "Inserting networks",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/81181360267.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Working with networks"
+    ]
+  },
+  "tiaVersion": "V17"
+}

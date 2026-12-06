@@ -1,0 +1,46 @@
+{
+  "id": "t-comp--extinstr",
+  "name": "T_COMP",
+  "summary": "Compare time tags",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First value to be compared.",
+      "dataType": "DATE, TIME, LTIME, TOD, LTOD, DT, LDT, DTL, S5Time",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second value to be compared.",
+      "dataType": "DATE, TIME, LTIME, TOD, LTOD, DT, LDT, DTL, S5Time",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Return value",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40722432395.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

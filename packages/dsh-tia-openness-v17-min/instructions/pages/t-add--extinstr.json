@@ -1,0 +1,71 @@
+{
+  "id": "t-add--extinstr",
+  "name": "T_ADD",
+  "summary": "Add times",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First number to be added",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second number to be added",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TIME"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME"
+        }
+      },
+      "dataType": "TIME"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Result of addition The data type selection depends on the data types selected for the IN1 and IN2 input parameters.",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DINT, DWORD, TIME, TOD"
+        },
+        "S7-1500": {
+          "dataType": "TIME, LTIME,"
+        }
+      },
+      "dataType": "DINT, DWORD, TIME, TOD"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17022012939.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "norm-x--kop",
+  "name": "NORM_X",
+  "summary": "Normalize",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MIN 1)",
+      "declaration": "Input",
+      "description": "Low limit of the value range",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "VALUE 1)",
+      "declaration": "Input",
+      "description": "Value to be normalized.",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MAX 1)",
+      "declaration": "Input",
+      "description": "High limit of the value range",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result of the normalization",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "1) If you use constants in these three parameters, you only need to declare one of them.",
+      "declaration": "1) If you use constants in these three parameters, you only need to declare one of them.",
+      "description": "1) If you use constants in these three parameters, you only need to declare one of them.",
+      "dataType": "1) If you use constants in these three parameters, you only need to declare one of them.",
+      "memoryArea": "1) If you use constants in these three parameters, you only need to declare one of them."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152494859.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Conversion operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

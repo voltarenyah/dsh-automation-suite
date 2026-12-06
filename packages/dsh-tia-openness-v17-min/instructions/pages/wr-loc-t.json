@@ -1,0 +1,78 @@
+{
+  "id": "wr-loc-t",
+  "name": "WR_LOC_T",
+  "summary": "Write local time",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LOCTIME",
+      "declaration": "Input",
+      "description": "Local time",
+      "memoryArea": "I, Q, M, D, L, P or constant *",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DTL"
+        },
+        "S7-1500": {
+          "dataType": "DTL, LDT"
+        }
+      },
+      "dataType": "DTL"
+    },
+    {
+      "name": "DST",
+      "declaration": "Input",
+      "description": "D aylight S aving T ime Is only evaluated during the \"double hour\" at changeover to standard time. TRUE = daylight saving time (first hour) FALSE = standard time (second hour)",
+      "memoryArea": "I, Q, M, D, L, P, T, C or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "BOOL"
+        }
+      },
+      "dataType": "BOOL"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error message (see \"RET_VAL parameter\")",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "INT"
+        }
+      },
+      "dataType": "INT"
+    },
+    {
+      "name": "* The data type DTL cannot be used for the memory areas: input, output and bit memory.",
+      "declaration": "* The data type DTL cannot be used for the memory areas: input, output and bit memory.",
+      "description": "* The data type DTL cannot be used for the memory areas: input, output and bit memory.",
+      "memoryArea": "* The data type DTL cannot be used for the memory areas: input, output and bit memory.",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "* The data type DTL cannot be used for the memory areas: input, output and bit memory."
+        }
+      },
+      "dataType": "* The data type DTL cannot be used for the memory areas: input, output and bit memory."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/40835521931.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)",
+      "Time-of-day functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,96 @@
+{
+  "id": "alarm-8p",
+  "name": "ALARM_8P",
+  "summary": "Create PLC alarms without associated values for eight signals",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN_R",
+      "declaration": "Input",
+      "description": "Control parameter enabled to receive determines whether the output ACK_STATE is updated (EN_R=1) or not (EN_R=0) when the block is called.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SIG_i, 1≤i ≤8",
+      "declaration": "Input",
+      "description": "i-(nth) signal to be monitored",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Data channel for alarms: W#16#EEEE ID is only evaluated at the first call.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EV_ID",
+      "declaration": "Input",
+      "description": "Alarm number (not allowed: 0); EV_ID is only evaluated at the first call. Subsequently, the alarm number used for the first call applies to every call of \"ALARM_8P\" with the corresponding instance DB. The alarm number is assigned automatically. This ensures the consistency of the alarm numbers. The alarm number must be unique within your user program.",
+      "dataType": "C_ALARM_8P",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SEVERITY",
+      "declaration": "Input",
+      "description": "Weighting of the event Possible values: 0 to 127 (value  0 means highest weighting) This parameter is irrelevant for processing this alarm.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Status parameter DONE: Generation of  alarm is complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter ERROR ERROR=TRUE indicates that an error has occurred during processing. For details refer to parameter STATUS.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter STATUS: Displays error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ACK_STATE",
+      "declaration": "Output",
+      "description": "Bit array with the current acknowledgement status of all eight alarms (1: Event acknowledged, 0: Event not acknowledged): Bits 0 to 7 are mapped to the incoming event of SIG_1 to SIG_7 Bits 8 to 15 are mapped to the outgoing event of SIG_1 to SIG_7 Initialization status: W#16#FFFF, that is, all incoming and outgoing events have been acknowledged",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SD_j, 1≤ j ≤10",
+      "declaration": "InOut",
+      "description": "j-th associated value The associated values apply for all alarms. Only the BOOL data types are permitted (not permitted: bit array), BYTE, CHAR, WORD, INT, DWORD, DINT, REAL, DATE, TOD, TIME, S5TIME, DATE_AND_TIME. Note: When the ANY pointer accesses a DB, the DB must always be specified (for example: P# DB10.DBX5.0 byte 10).",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, T, C"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16766847371.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Instructions for generating PLC alarms with instance DB (S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

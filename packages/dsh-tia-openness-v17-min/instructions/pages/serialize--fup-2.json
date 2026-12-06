@@ -1,0 +1,67 @@
+{
+  "id": "serialize--fup-2",
+  "name": "Serialize",
+  "summary": "Serialize",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SRC_VARIABLE",
+      "declaration": "Input",
+      "description": "Tag to be serialized. S7-1500: For optimum performance, do not provide the parameter with a VARIANT pointer.",
+      "dataType": "all data types",
+      "memoryArea": "D, block interface of an FB, no I/O data"
+    },
+    {
+      "name": "DEST_ARRAY",
+      "declaration": "InOut",
+      "description": "ARRAY in which the generated data stream is stored. S7-1500: For optimum performance, do not provide the parameter with a VARIANT pointer.",
+      "dataType": "ARRAY of BYTE or ARRAY of CHAR",
+      "memoryArea": "D, block interface of an FB (the sections Input, Output, Static and Temp are possible.) no I/O data"
+    },
+    {
+      "name": "POS",
+      "declaration": "InOut",
+      "description": "The operand at the POS parameter stores the index of the first byte based on the total number of bytes that the converted customer data has occupied. The POS parameter is calculated zero-based.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/59072533899.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

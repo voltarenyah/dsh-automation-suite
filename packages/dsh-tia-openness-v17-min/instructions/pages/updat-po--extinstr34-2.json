@@ -1,0 +1,47 @@
+{
+  "id": "updat-po--extinstr34-2",
+  "name": "UPDAT_PO",
+  "summary": "Update the process image outputs",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "PART",
+      "declaration": "Input",
+      "description": "Number of the process image partition output table to be transferred. Maximum value range (depending on the CPU): 0 to 15. (0 means OB 1 process image, n where 1 < n < 15 means process image partition n)",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "FLADDR",
+      "declaration": "Output",
+      "description": "Address of the first byte to cause an error  if an access error has occurred.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16635884171.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Process image (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

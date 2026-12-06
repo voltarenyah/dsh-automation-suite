@@ -1,0 +1,126 @@
+{
+  "id": "mcat--kop",
+  "name": "MCAT",
+  "summary": "Motor control-timer alarm",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "O_CMD",
+      "declaration": "Input",
+      "description": "\"Open\" command input",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "C_CMD",
+      "declaration": "Input",
+      "description": "\"Close\" command input",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "S_CMD",
+      "declaration": "Input",
+      "description": "\"Stop\" command input",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "O_FB",
+      "declaration": "Input",
+      "description": "Feedback input when opening",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "C_FB",
+      "declaration": "Input",
+      "description": "Feedback input when closing",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "OO",
+      "declaration": "Output",
+      "description": "\"Open\" output",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "CO",
+      "declaration": "Output",
+      "description": "\"Close\" output",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "OA",
+      "declaration": "Output",
+      "description": "Alarm output when opening",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "CA",
+      "declaration": "Output",
+      "description": "Alarm output when closing",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "A signal state of \"0\" indicates an error condition.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ET",
+      "declaration": "Static",
+      "description": "Currently elapsed time, where one count = 1 ms",
+      "dataType": "DINT"
+    },
+    {
+      "name": "PT",
+      "declaration": "Static",
+      "description": "Preset timer value, where one clock pulse = 1 ms",
+      "dataType": "DINT"
+    },
+    {
+      "name": "PREV_TIME",
+      "declaration": "Static",
+      "description": "Previous system time",
+      "dataType": "DWORD"
+    },
+    {
+      "name": "O_HIS",
+      "declaration": "Static",
+      "description": "\"Open\" history bit",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "C_HIS",
+      "declaration": "Static",
+      "description": "\"Close\" history bit",
+      "dataType": "BOOL"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38352873099.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

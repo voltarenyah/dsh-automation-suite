@@ -1,0 +1,75 @@
+{
+  "id": "s-pulse--kop34-3",
+  "name": "S_PULSE",
+  "summary": "Assign pulse timer parameters and start",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Timer>",
+      "declaration": "InOut/Input",
+      "description": "Time of the instruction The number of timers depends on the CPU.",
+      "dataType": "TIMER",
+      "memoryArea": "T"
+    },
+    {
+      "name": "S",
+      "declaration": "Input",
+      "description": "Start input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "TV",
+      "declaration": "Input",
+      "description": "Preset time value",
+      "dataType": "S5TIME, WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Reset input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C, P"
+    },
+    {
+      "name": "BI",
+      "declaration": "Output",
+      "description": "Current time value (BI-coded)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "BCD",
+      "declaration": "Output",
+      "description": "Current time value (BCD format)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Status of the timer",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270745355.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Timer operations (S7-300, S7-400)",
+      "SIMATIC Timers (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

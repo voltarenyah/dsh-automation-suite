@@ -1,0 +1,61 @@
+{
+  "id": "gen-usrmsg",
+  "name": "Gen_UsrMsg",
+  "summary": "Generate user diagnostic alarms",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Mode",
+      "declaration": "Input",
+      "description": "Parameters for selecting the status of the alarm: 1: incoming alarm 2: outgoing alarm",
+      "dataType": "UInt",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "TextID",
+      "declaration": "Input",
+      "description": "ID of the text list entry that should be used for the alarm text.",
+      "dataType": "UInt",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "TextListID",
+      "declaration": "Input",
+      "description": "ID of the text list that contains text list entry.",
+      "dataType": "UInt",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "Ret_Val",
+      "declaration": "Return",
+      "description": "Error code of the instruction.",
+      "dataType": "Int",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "AssocValues",
+      "declaration": "InOut",
+      "description": "Pointer to the system data type AssocValues that allows you to define the associated values​​.",
+      "dataType": "AssocValues",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/56791239179.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Alarms (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

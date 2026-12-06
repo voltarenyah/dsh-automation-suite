@@ -1,0 +1,49 @@
+{
+  "id": "neg--fup34-4",
+  "name": "NEG",
+  "summary": "Create twos complement",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "dataType": "Integers, floating-point numbers"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Twos complement of the input value",
+      "dataType": "Integers, floating-point numbers"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20430998283.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Math functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

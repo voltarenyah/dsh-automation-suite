@@ -1,0 +1,23 @@
+{
+  "id": "math-functions--fup-2",
+  "name": "Math functions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/10867105163.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

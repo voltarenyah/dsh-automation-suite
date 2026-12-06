@@ -1,0 +1,61 @@
+{
+  "id": "wr-usmsg",
+  "name": "WR_USMSG",
+  "summary": "Write a user diagnostics event to the diagnostic buffer",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "SEND",
+      "declaration": "Input",
+      "description": "Enable the sending of the user  diagnostics alarm to all logged-on  stations",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "EVENTN",
+      "declaration": "Input",
+      "description": "Event ID. You assign the event ID. The assignment is not executed by the alarm server.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "INFO1",
+      "declaration": "Input",
+      "description": "Additional information: 1 word long",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INFO2",
+      "declaration": "Input",
+      "description": "Additional information: 2 words long",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16766926731.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

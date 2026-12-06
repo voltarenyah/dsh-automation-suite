@@ -1,0 +1,54 @@
+{
+  "id": "strg-to-chars",
+  "name": "Strg_TO_Chars",
+  "summary": "Convert character string to Array of CHAR",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "STRG",
+      "declaration": "Input",
+      "description": "Source of the copy operation",
+      "dataType": "STRING, WSTRING",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "PCHARS",
+      "declaration": "Input",
+      "description": "Position in the structure Array of (W)CHAR / BYTE / WORD starting from which the characters of the character string are written.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "CHARS",
+      "declaration": "InOut",
+      "description": "Destination of the copy operation Copy the characters to a structure of the Array of (W)CHAR/ BYTE/ WORD data type.",
+      "dataType": "VARIANT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "CNT",
+      "declaration": "Output",
+      "description": "Number of moved characters",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/22866324875.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "String + Char (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

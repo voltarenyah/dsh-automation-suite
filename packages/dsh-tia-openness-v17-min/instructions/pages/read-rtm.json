@@ -1,0 +1,56 @@
+{
+  "id": "read-rtm",
+  "name": "READ_RTM",
+  "summary": "Read runtime meters",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "NR",
+      "declaration": "Input",
+      "description": "Input NR contains the number of the  runtime meter you want to start or stop. The numbering starts with \"0\". For information on the number of runtime meters of your CPU, refer to the technical data.",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "CQ",
+      "declaration": "Output",
+      "description": "Output CQ indicates whether the runtime  meter is running or stopped. The signal  state \"0\" shows that the runtime meter is  stopped. Signal state \"1\" shows that the  runtime meter is running.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CV",
+      "declaration": "Output",
+      "description": "Output CV indicates the current value of  the runtime meter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634872587.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)",
+      "Additional standard libraries (S7-300, S7-400)",
+      "Handling of the runtime meter (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

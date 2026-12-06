@@ -1,0 +1,40 @@
+{
+  "id": "del-db",
+  "name": "DEL_DB",
+  "summary": "Delete data block",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "DB_NUMBER",
+      "declaration": "Input",
+      "description": "Number of the DB to be  deleted",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767480331.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Data block functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

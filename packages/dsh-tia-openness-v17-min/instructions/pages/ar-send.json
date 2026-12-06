@@ -1,0 +1,88 @@
+{
+  "id": "ar-send",
+  "name": "AR_SEND",
+  "summary": "Send archive data",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter request",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "R",
+      "declaration": "Input",
+      "description": "Control parameter reset: Current job  aborted",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Data channel for alarms: W#16#EEEE ID is only evaluated at the first call.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D or constant"
+    },
+    {
+      "name": "AR_ID",
+      "declaration": "Input",
+      "description": "Archive number (not permitted: 0); AR_ID is only evaluated at the first call. Subsequently, the archive number used for the first call applies to every call of AR_SEND with the corresponding instance DB. The archive number is assigned automatically. This ensures the consistency of the archive numbers.",
+      "dataType": "C_AR_SEND",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Status parameter DONE: Sending  complete",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter ERROR: ERROR=TRUE indicates that an error has occurred during processing. For details refer to parameter STATUS.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter STATUS: Displays error information",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SD_1",
+      "declaration": "InOut",
+      "description": "Pointer to archive data. The length specification is not evaluated. Only the BOOL data types are permitted (not permitted: Bit array, BYTE, CHAR, WORD, INT, DWORD, DINT, REAL, DATE, TOD, TIME, S5TIME, DATE_AND_TIME. The archive data must have a destination-system specific structure. Note: When the ANY pointer accesses a DB, the DB must always be specified (for example: P# DB10.DBX5.0 byte 10).",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, T, C"
+    },
+    {
+      "name": "LEN",
+      "declaration": "InOut",
+      "description": "Length of the data field to be sent in bytes",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767006091.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

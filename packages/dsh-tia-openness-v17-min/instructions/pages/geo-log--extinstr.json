@@ -1,0 +1,68 @@
+{
+  "id": "geo-log--extinstr",
+  "name": "GEO_LOG",
+  "summary": "Determine hardware identifier from slot",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "MASTER",
+      "declaration": "Input",
+      "description": "Area ID: 0, if the slot is located in a centralized configuration. 1 to 32: DP master system ID of the associated field device if the slot is located in a field device on PROFIBUS 100 to 115: PROFINET IO system ID of the associated field device if the slot is located in a field device on PROFINET",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "STATION",
+      "declaration": "Input",
+      "description": "If MASTER = 0: Number of the rack If MASTER > 0: Station number of the field device",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SLOT",
+      "declaration": "Input",
+      "description": "Slot number",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SUBSLOT",
+      "declaration": "Input",
+      "description": "Number of the submodule. If no submodule exists or can be inserted SUBSLOT must have the value \"0\".",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Output",
+      "description": "Hardware identifier of the module",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41116175883.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Addressing (S7-1200, S7-1500)",
+      "Legacy (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

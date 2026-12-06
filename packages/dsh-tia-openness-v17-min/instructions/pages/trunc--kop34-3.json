@@ -1,0 +1,53 @@
+{
+  "id": "trunc--kop34-3",
+  "name": "TRUNC",
+  "summary": "Truncate numerical value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "dataType": "REAL",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Integer part of the input value",
+      "dataType": "Integers",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270959755.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Conversion operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "tbl-tbl",
+  "name": "TBL_TBL",
+  "summary": "Link tables",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "TBL1",
+      "declaration": "Input",
+      "description": "Points to the start of the first source table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "TBL2",
+      "declaration": "Input",
+      "description": "Points to the start of the second source table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "DEST_TBL",
+      "declaration": "Input",
+      "description": "Points to the start of the destination table.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Input",
+      "description": "Specifies the command to be performed. The following commands are valid: B#16#07 = AND logic operation B#16#08= OR logic operation B#16#09 = EXCLUSIVE OR logic operation B#16#0a = Add B#16#0b = Subtract B#16#0c = Multiply B#16#0d = Divide",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "E_TYPE",
+      "declaration": "Input",
+      "description": "Specifies the data type of the table entries. The following data types are valid: B#16#04 = WORD B#16#05 = INT B#16#06 = DWORD B#16#07 = DINT B#16#08 = REAL",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Returns the value W#16#0000 if the operation executes without errors.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "declaration": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "description": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "dataType": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "memoryArea": "* Pointer in double-word format for area-crossing, indirect register addressing"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769353099.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Table functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

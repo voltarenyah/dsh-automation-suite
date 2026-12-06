@@ -1,0 +1,24 @@
+{
+  "id": "iec-counters--kop34",
+  "name": "IEC Counters",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/15891925643.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Counter operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

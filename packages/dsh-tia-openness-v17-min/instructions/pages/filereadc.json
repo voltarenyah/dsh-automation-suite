@@ -1,0 +1,86 @@
+{
+  "id": "filereadc",
+  "name": "FileReadC",
+  "summary": "Read file from Memory Card",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter Request Enables reading a file from the memory card with a rising edge.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Name",
+      "declaration": "Input",
+      "description": "Name of the file to be read incl. complete path",
+      "dataType": "STRING"
+    },
+    {
+      "name": "Offset",
+      "declaration": "Input",
+      "description": "Byte offset after which the file is to be read",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "Length",
+      "declaration": "Input",
+      "description": "Length of the area to be read in bytes Length = 0 means that the maximum possible number of data items per call is read (for a S7-1500-CPU, 32 KB or the size of the \"Data\" parameter)",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "Done",
+      "declaration": "Output",
+      "description": "1: The instruction has been executed successfully. The information read has been transferred to the \"Data\" parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction completed or not yet started. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the \"Status\" parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Error code",
+      "dataType": "WORD"
+    },
+    {
+      "name": "ResultLength",
+      "declaration": "Output",
+      "description": "Length of data read in bytes",
+      "dataType": "UDINT"
+    },
+    {
+      "name": "Data",
+      "declaration": "InOut",
+      "description": "Destination area for data read Permitted data types: BYTE and Array of BYTE",
+      "dataType": "VARIANT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/101196237067.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "File handling (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

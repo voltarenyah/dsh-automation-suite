@@ -1,0 +1,54 @@
+{
+  "id": "devicestates",
+  "name": "DeviceStates",
+  "summary": "Read module status information in an IO system",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the PROFINET IO or DP master system (see description below)",
+      "dataType": "HW_IOSYSTEM",
+      "memoryArea": "I, Q, M, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Selection of status information to be read (see description below)",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of instruction (see description below)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATE",
+      "declaration": "InOut",
+      "description": "Buffer for status of the IO devices or the DP slaves (see description below)",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17038864907.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

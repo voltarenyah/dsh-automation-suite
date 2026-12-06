@@ -1,0 +1,23 @@
+{
+  "id": "timer-operations--fup34-4",
+  "name": "Timer operations",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/15893927179.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

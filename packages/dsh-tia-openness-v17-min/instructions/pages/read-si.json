@@ -1,0 +1,62 @@
+{
+  "id": "read-si",
+  "name": "READ_SI",
+  "summary": "Read out dynamically assigned system resources",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job identifier Permitted values: 1: Read all system resources 2: Read the system resources to which \"ALARM_DQ\"-/ \"ALARM_D\" = ev_id was allocated when EV_ID = ev_id was called. 3: Read the system resources to which \"ALARM_DQ\"-/ \"ALARM_D\" = ev_id was allocated when CMP_ID = cmp_id was called. 0: subsequent call",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SI_ID",
+      "declaration": "Input",
+      "description": "ID for the system resource(s) to be read Permitted values: 0, if MODE=1 Alarm number ev_id, if MODE=2 ID cmp_id for identification of the subsystem, if MODE=3",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Return value (error information or job status)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "N_SI",
+      "declaration": "Output",
+      "description": "Number of system resources output in SYS_INT",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SYS_INST",
+      "declaration": "Output",
+      "description": "Destination area for the read system resources.",
+      "dataType": "ANY",
+      "memoryArea": "D"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767095691.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Others (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "comparator-operations--fup34-4",
+  "name": "Comparator operations",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/15893928459.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

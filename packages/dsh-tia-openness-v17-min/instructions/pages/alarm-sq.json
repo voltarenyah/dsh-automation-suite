@@ -1,0 +1,62 @@
+{
+  "id": "alarm-sq",
+  "name": "ALARM_SQ",
+  "summary": "Generate alarm message with acknowledgement",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "SIG",
+      "declaration": "Input",
+      "description": "The alarm triggering signal",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "Data channel for alarms: W#16#EEEE",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "EV_ID",
+      "declaration": "Input",
+      "description": "Alarm number (not allowed: 0)",
+      "dataType": "C_ALARM_S",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SD",
+      "declaration": "Input",
+      "description": "Associated value Maximum length: 12 bytes Only the BOOL data types are permitted (not permitted: bit array), BYTE, CHAR, WORD, INT, DWORD, DINT, REAL, DATE, TOD, TIME, S5TIME, DATE_AND_TIME.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, T, C"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16778611083.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Instructions for generating PLC alarms without instance DB (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "del-si",
+  "name": "DEL_SI",
+  "summary": "Delete dynamically assigned system resources",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job identifier Permitted values: 1: delete all system resources 2: Delete the system resources that were allocated to EV_ID = ev_id when \"ALARM_DQ\" / \" ALARM_D \" was called 3: Delete the system resources that were allocated to CMP_ID = cmp_id when \"ALARM_DQ\" / \" ALARM_D \" was called",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "SI_ID",
+      "declaration": "Input",
+      "description": "ID of the system resource(s) to be deleted Permitted values: 0, if MODE=1 Alarm number ev_id, if MODE=2 ID cmp_id for identification of the subsystem, if MODE=3",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767098251.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Alarms (S7-300, S7-400)",
+      "Others (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

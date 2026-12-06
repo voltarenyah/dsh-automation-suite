@@ -1,0 +1,77 @@
+{
+  "id": "pe-error-rsp--extinstr",
+  "name": "PE_Error_RSP",
+  "summary": "Generate negative answer to command",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PE_I_DEV_NEW",
+      "declaration": "Input",
+      "description": "The parameter must be interconnected with the NEW output parameter of the \" PE_I_DEV \" instruction. The auxiliary block is processed if the parameter value is set to \"1\".",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ERROR_CODE",
+      "declaration": "Input",
+      "description": "Error number",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACTIVATE",
+      "declaration": "InOut",
+      "description": "The instruction copies the input parameters to the DATA_ERROR_RSP data area at a rising edge at input ACTIVATE. The parameter is then reset by the instruction. The parameter must be set within 10 seconds after a rising edge is detected at parameter NEW of the \" PE_I_DEV \" instruction.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "VALID",
+      "declaration": "InOut",
+      "description": "The parameter must be interconnected with the VALID input of the \" PE_I_DEV \" instruction. The auxiliary block sets the parameter once the response data for the PROFIenergy controller is available and ready for transmission.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DATA_ ERRORRSP",
+      "declaration": "InOut",
+      "description": "Pointer on the data area in which the response data is stored. The parameter is identical to the pointer for DATA_ERRORRSP of the \" PE_I_DEV \" instruction. The addressed data area contains the complete PROFIenergy frame. Minimum length: 244 bytes",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "\"0\": No error \"1\": Error occurred.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "\"0\": No error \"0x80B1\": Error in VARIANT setting, e.g. incorrect range",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41034778891.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "PROFIenergy (S7-1200, S7-1500)",
+      "iDevice / iSlave (S7-1200, S7-1500)",
+      "Auxiliary blocks of the instruction PE_I_DEV (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

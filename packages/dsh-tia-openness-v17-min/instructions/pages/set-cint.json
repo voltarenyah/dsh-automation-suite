@@ -1,0 +1,55 @@
+{
+  "id": "set-cint",
+  "name": "SET_CINT",
+  "summary": "Set cyclic interrupt parameters",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "OB_NR",
+      "declaration": "Input",
+      "description": "OB number (<32768)",
+      "dataType": "OB_CYCLIC",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "CYCLE",
+      "declaration": "Input",
+      "description": "Time interval in microseconds",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "PHASE",
+      "declaration": "Input",
+      "description": "Phase offset in microseconds",
+      "dataType": "UDINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of the instruction",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17035288203.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Cyclic interrupt (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "idevice-islave--extinstr34-3",
+  "name": "iDevice / iSlave",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/42980818059.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

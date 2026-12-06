@@ -1,0 +1,26 @@
+{
+  "id": "pe-wol--extinstr34-2",
+  "name": "PE_WOL",
+  "summary": "Starting and stopping energy-saving mode via WakeOnLan",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/52933734923.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

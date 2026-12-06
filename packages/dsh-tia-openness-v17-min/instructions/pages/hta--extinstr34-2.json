@@ -1,0 +1,54 @@
+{
+  "id": "hta--extinstr34-2",
+  "name": "HTA",
+  "summary": "Convert hexadecimal number to ASCII string",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Start address of the hexadecimal digits",
+      "dataType": "POINTER*",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "N",
+      "declaration": "Input",
+      "description": "Number of hexadecimal bytes to be converted",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Address at which the result is stored.",
+      "dataType": "POINTER*",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "declaration": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "description": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "dataType": "* Pointer in double-word format for area-crossing, indirect register addressing",
+      "memoryArea": "* Pointer in double-word format for area-crossing, indirect register addressing"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16635290635.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "String + Char (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

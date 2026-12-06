@@ -1,0 +1,61 @@
+{
+  "id": "d-act-dp--extinstr34-2",
+  "name": "D_ACT_DP",
+  "summary": "Enable/disable DP slaves",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Level-triggered control parameter REQ=1: Run activation or deactivation",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Job identifier Possible values: 0: Request information on whether the  addressed component is activated or  deactivated 1: Activate the DP slave/PROFINET IO device 2: Deactivate the DP slave/PROFINET IO device 3: Activate DP slave/PROFINET IO device and call OB 86 after the change of the activation state has been completed 4: Deactivate DP slave/PROFINET IO device and call OB 86 after the change of the activation state has been completed",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Any logical address of the DP slave/PROFINET IO device. For an output address, the most significant bit must be set.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs while the instruction is being executed, the return value contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Active code: BUSY=1: The job is still active. BUSY=0: The job was terminated.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16636292107.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

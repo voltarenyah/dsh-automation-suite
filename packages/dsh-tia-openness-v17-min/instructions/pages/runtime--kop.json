@@ -1,0 +1,54 @@
+{
+  "id": "runtime--kop",
+  "name": "RUNTIME",
+  "summary": "Measure program runtime",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MEM",
+      "declaration": "InOut",
+      "description": "The content is for internal purposes only.",
+      "dataType": "LREAL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Output",
+      "description": "Returns the measured runtime in seconds",
+      "dataType": "LREAL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/59445128459.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Program control operations (S7-1200, S7-1500)",
+      "Runtime control (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

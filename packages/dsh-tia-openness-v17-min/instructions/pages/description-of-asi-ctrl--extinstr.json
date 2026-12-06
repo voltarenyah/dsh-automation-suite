@@ -1,0 +1,84 @@
+{
+  "id": "description-of-asi-ctrl--extinstr",
+  "name": "Description of ASI_CTRL",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = TRUE starts a new job unless a job is already in progress. No edge evaluation takes place.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, constant"
+    },
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the AS-i master. You can obtain the address from the module properties.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L, constant"
+    },
+    {
+      "name": "SD",
+      "declaration": "Input",
+      "description": "Send buffer The parameter refers to a memory area in which the command is to be specified (see \" ASi commands \").",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RD",
+      "declaration": "Input",
+      "description": "Receive buffer This buffer is only relevant for commands which deliver answer data. The parameter refers to a memory area in which a command response is stored (see \" ASi commands \").",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "DONE = TRUE: Job completed without errors.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = TRUE: Job in process.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "ERROR = TRUE: Job aborted with error.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Job status / error code See the \"STATUS parameter\" description.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/70401803531.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "Other (S7-1200, S7-1500)",
+      "ASi (S7-1500)",
+      "ASI_CTRL: Control AS-i master behavior (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

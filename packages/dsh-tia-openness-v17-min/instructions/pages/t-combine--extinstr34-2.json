@@ -1,0 +1,47 @@
+{
+  "id": "t-combine--extinstr34-2",
+  "name": "T_COMBINE",
+  "summary": "Combine times",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Input tag in the DATE format.",
+      "dataType": "DATE",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Input tag in the TOD format.",
+      "dataType": "TOD",
+      "memoryArea": "D, L or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Return value in the DT format.",
+      "dataType": "DT",
+      "memoryArea": "D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16634784907.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Date and time (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

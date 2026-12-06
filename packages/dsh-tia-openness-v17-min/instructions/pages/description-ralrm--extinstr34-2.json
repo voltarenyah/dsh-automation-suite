@@ -1,0 +1,90 @@
+{
+  "id": "description-ralrm--extinstr34-2",
+  "name": "Description RALRM",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Mode",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "F_ID",
+      "declaration": "Input",
+      "description": "Logical start address of the component (module) from which interrupts will be received",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MLEN",
+      "declaration": "Input",
+      "description": "Maximum length of the interrupt information to be received, in bytes",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "NEW",
+      "declaration": "Output",
+      "description": "A new interrupt was received.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Error code of the instruction or DP master",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ID",
+      "declaration": "Output",
+      "description": "Logical start address of the component (module) from which an interrupt was received. Bit 15 contains the I/O ID: 0 = input address, 1 = output address.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Output",
+      "description": "Length of the received interrupt information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "TINFO",
+      "declaration": "InOut",
+      "description": "(task information) Destination area for OB start and management information Note: Note that for S7-300 CPUs, the parameter TINFO always requires the full specification of the DB parameters (for example, P#DB13.DBX0.0 byte 100). The omission of an explicit DB number is only permitted for S7-300 CPUs and leads to an error message in the user program.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "AINFO",
+      "declaration": "InOut",
+      "description": "(alarm information) Destination area for header information and additional interrupt information For AINFO you should provide a length of at least MLEN bytes. Note: Note that for S7-300 CPUs, the parameter AINFO always requires the full specification of the DB parameters (for example, P#DB13.DBX0.0 byte 100). The omission of an explicit DB number is only permitted for S7-300 CPUs and leads to an error message in the user program.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16636019595.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Distributed I/O (S7-300, S7-400)",
+      "RALRM: Receive interrupt (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

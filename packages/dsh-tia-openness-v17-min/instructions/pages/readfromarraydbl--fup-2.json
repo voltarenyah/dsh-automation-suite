@@ -1,0 +1,95 @@
+{
+  "id": "readfromarraydbl--fup-2",
+  "name": "ReadFromArrayDBL",
+  "summary": "Read from ARRAY data block in load memory",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = \"1\": Begin with the reading of the ARRAY DB",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DB 1)",
+      "declaration": "Input",
+      "description": "ARRAY data block that is read.",
+      "dataType": "DB_ANY",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Element in the DB that is read. The specification can be a constant, a global tag or an indexed value.",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "VALUE 1)",
+      "declaration": "InOut",
+      "description": "Pointer to the DB in the work memory that is to be read and the value of which is to be written. No local constants or tags from the TEMP section must be used.",
+      "dataType": "VARIANT",
+      "memoryArea": "D (element of a global data block) L (The declaration is possible in the \"Input\", \"InOut\" and \"Temp\" sections of the block interface.)"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = \"1\": The array DB is still being read",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "DONE = \"1\": The instruction was executed successfully",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Error information: If an error occurs during execution of the instruction, an error code is output at the ERROR parameter.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "1) The data blocks must be created with the \"Optimized\" block property.",
+      "declaration": "1) The data blocks must be created with the \"Optimized\" block property.",
+      "description": "1) The data blocks must be created with the \"Optimized\" block property.",
+      "dataType": "1) The data blocks must be created with the \"Optimized\" block property.",
+      "memoryArea": "1) The data blocks must be created with the \"Optimized\" block property."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP2MenUS.zip",
+    "topicPath": "10867075083/52729503115.htm",
+    "tocPath": [
+      "FBD (S7-1200, S7-1500)",
+      "Move operations (S7-1200, S7-1500)",
+      "ARRAY DB (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

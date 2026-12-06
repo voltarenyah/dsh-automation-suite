@@ -1,0 +1,75 @@
+{
+  "id": "get-im-data",
+  "name": "Get_IM_Data",
+  "summary": "Reading identification and maintenance data",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware ID of the device The number is assigned automatically and is stored in the properties of the device or in the hardware configuration.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "IM_TYPE",
+      "declaration": "Input",
+      "description": "Identification and maintenance data number Possible values: 0: I&M 0 data 11: I&M 1 data from the parameter assignment data of the CPU 12: I&M 2 data from the parameter assignment data of the CPU 13: I&M 3 data from the parameter assignment data of the CPU",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DATA",
+      "declaration": "InOut",
+      "description": "Area for storing the read identification and maintenance data (see below).",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "The instruction was executed successfully. The I&M data were transferred to the DATA parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction completed or not yet started. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the STATUS parameter.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display it, therefore, copy STATUS to a free data area.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/51501915403.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

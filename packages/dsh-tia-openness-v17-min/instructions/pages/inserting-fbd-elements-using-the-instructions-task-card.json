@@ -1,0 +1,28 @@
+{
+  "id": "inserting-fbd-elements-using-the-instructions-task-card",
+  "name": "Inserting FBD elements using the \"Instructions\" task card",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/10866563467.htm",
+    "tocPath": [
+      "Creating FBD programs",
+      "Inserting FBD elements"
+    ]
+  },
+  "tiaVersion": "V17"
+}

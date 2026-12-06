@@ -1,0 +1,46 @@
+{
+  "id": "n-trig--kop34-3",
+  "name": "N_TRIG",
+  "summary": "Scan RLO for negative signal edge",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "CLK",
+      "declaration": "Input",
+      "description": "Current RLO",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "<Operand>",
+      "declaration": "InOut",
+      "description": "Edge memory bit in which the RLO of the previous query is saved.",
+      "dataType": "BOOL",
+      "memoryArea": "M, D"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Result of edge evaluation",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/81298529035.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Bit logic operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

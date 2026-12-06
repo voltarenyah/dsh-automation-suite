@@ -1,0 +1,60 @@
+{
+  "id": "mod--kop34-3",
+  "name": "MOD",
+  "summary": "Return remainder of division",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Dividend",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Divisor",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Remainder of division",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19270849675.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Math functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

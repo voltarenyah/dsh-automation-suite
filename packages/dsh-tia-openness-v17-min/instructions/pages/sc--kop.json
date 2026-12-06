@@ -1,0 +1,39 @@
+{
+  "id": "sc--kop",
+  "name": "---( SC )",
+  "summary": "Set counter value",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "Value with which the counter is preset in the BCD format. (C#0 to C#999)",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "InOut/Input",
+      "description": "Counter that is preset.",
+      "dataType": "COUNTER",
+      "memoryArea": "C"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/38316252299.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Counter operations (S7-1200, S7-1500)",
+      "Legacy (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

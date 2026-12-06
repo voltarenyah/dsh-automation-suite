@@ -1,0 +1,69 @@
+{
+  "id": "recipeimport",
+  "name": "RecipeImport",
+  "summary": "Importing recipes",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "Control parameter REQUEST: Activates the import on a positive edge.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T, C or constant (T and C are only available in LAD and FBD with S7-1500)"
+    },
+    {
+      "name": "RECIPE_DB",
+      "declaration": "InOut",
+      "description": "Pointer to the recipe data block. For information on the structure of the data block, refer to: Structure of a recipe DB",
+      "dataType": "VARIANT",
+      "memoryArea": "D"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Status parameter 0: Job not yet started or still executing. 1: Job executed without errors.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "Status parameter 0: The instruction is not executed. 1: The instruction is executed.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "Status parameter 0: Neither warning nor error. 1: An error has occurred, STATUS supplies detailed information on the type of error.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Status parameter See the \"STATUS\" parameter table.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41101847819.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Recipes and data logging (S7-1200, S7-1500)",
+      "Recipe functions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

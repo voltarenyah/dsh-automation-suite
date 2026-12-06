@@ -1,0 +1,67 @@
+{
+  "id": "limit--fup34-4",
+  "name": "LIMIT",
+  "summary": "Set limit value",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, T, C, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "MN",
+      "declaration": "Input",
+      "description": "Low limit",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "IN",
+      "declaration": "Input",
+      "description": "Input value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "MX",
+      "declaration": "Input",
+      "description": "High limit",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Output",
+      "description": "Result",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19274452363.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Math functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

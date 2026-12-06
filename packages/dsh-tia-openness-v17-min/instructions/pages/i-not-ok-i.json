@@ -1,0 +1,32 @@
+{
+  "id": "i-not-ok-i",
+  "name": "----I NOT_OK I----",
+  "summary": "Check invalidity",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand>",
+      "declaration": "Input",
+      "description": "Value to be queried.",
+      "dataType": "Floating-point numbers",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10152309771.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

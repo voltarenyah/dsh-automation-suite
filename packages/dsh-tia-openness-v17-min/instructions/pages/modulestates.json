@@ -1,0 +1,54 @@
+{
+  "id": "modulestates",
+  "name": "ModuleStates",
+  "summary": "Read module status information of a module",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Hardware identifier of the station (see description below)",
+      "dataType": "HW_DEVICE",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Selection of module status information to be read (see description below)",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of instruction (see description below)",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATE",
+      "declaration": "InOut",
+      "description": "Buffer for the module status (see description below)",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17039174155.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

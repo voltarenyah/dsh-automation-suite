@@ -1,0 +1,27 @@
+{
+  "id": "branches-in-fbd",
+  "name": "Branches in FBD",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "PC",
+    "S7-1200",
+    "S7-1500",
+    "S7-1500T",
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgBlockFUPenUS.zip",
+    "topicPath": "75613261835/10866572171.htm",
+    "tocPath": [
+      "Creating FBD programs"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,109 @@
+{
+  "id": "dcat--kop34-3",
+  "name": "DCAT",
+  "summary": "Discrete control-timer alarm",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "EN",
+      "declaration": "Input",
+      "description": "Enable input",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ENO",
+      "declaration": "Output",
+      "description": "Enable output",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD",
+      "declaration": "Input",
+      "description": "A signal state of \"0\" indicates a \"close\" command. A signal state of \"1\" indicates an \"open\" command.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "O_FB",
+      "declaration": "Input",
+      "description": "Feedback input when opening",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "C_FB",
+      "declaration": "Input",
+      "description": "Feedback input when closing",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "Q",
+      "declaration": "Output",
+      "description": "Shows the status of the parameter CMD",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "OA",
+      "declaration": "Output",
+      "description": "Alarm output when opening",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CA",
+      "declaration": "Output",
+      "description": "Alarm output when closing",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ET",
+      "declaration": "Static",
+      "description": "Currently elapsed time, where one clock pulse = 1 ms",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PT",
+      "declaration": "Static",
+      "description": "Preset timer value, where one clock pulse = 1 ms",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PREV_TIME",
+      "declaration": "Static",
+      "description": "Previous system time",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "CMD_HIS",
+      "declaration": "Static",
+      "description": "CMD history bit",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP34enUS.zip",
+    "topicPath": "15891141259/19273373195.htm",
+    "tocPath": [
+      "LAD (S7-300, S7-400)",
+      "Additional instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

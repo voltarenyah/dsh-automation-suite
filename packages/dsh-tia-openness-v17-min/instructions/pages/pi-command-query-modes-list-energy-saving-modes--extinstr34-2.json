@@ -1,0 +1,27 @@
+{
+  "id": "pi-command-query-modes-list-energy-saving-modes--extinstr34-2",
+  "name": "PI command \"Query_modes\" - \"List_Energy_Saving_Modes\"",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/44982609419.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "PROFIenergy (S7-300, S7-400)",
+      "IO controller (S7-300, S7-400)",
+      "PROFIenergy commands (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "cmp--kop-5",
+  "name": "CMP >",
+  "summary": "Greater than",
+  "kind": "instruction",
+  "languages": [
+    "LAD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "<Operand1>",
+      "declaration": "Input",
+      "description": "First comparison value",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    },
+    {
+      "name": "<Operand2>",
+      "declaration": "Input",
+      "description": "Second value to compare",
+      "dataType": "Bit strings, integers, floating-point numbers, character strings, timers, date and time",
+      "memoryArea": "I, Q, M, D, L, P, or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgKOP2MenUS.zip",
+    "topicPath": "10867183243/10522376459.htm",
+    "tocPath": [
+      "LAD (S7-1200, S7-1500)",
+      "Comparator operations (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "gen-diag",
+  "name": "GEN_DIAG",
+  "summary": "Generate diagnostics information",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "LADDR",
+      "declaration": "Input",
+      "description": "Identification number of the hardware component",
+      "dataType": "HW_ANY",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "MODE",
+      "declaration": "Input",
+      "description": "Selection of incoming/outgoing information: 1: The diagnostic event specified is an incoming event 2: The diagnostic event specified is an outgoing event 3: All diagnostic events are outgoing. There are therefore no hardware component faults (green diagnostics symbol). The DiagEvent parameter is not evaluated when MODE = 3.",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DiagEvent",
+      "declaration": "InOut",
+      "description": "Specifies the diagnostic event (see \"DiagEvent parameter\").",
+      "dataType": "DiagnosticDetail",
+      "memoryArea": "L, D"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Status of instruction / error message (see \"RET_VAL parameter\")",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41074257419.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

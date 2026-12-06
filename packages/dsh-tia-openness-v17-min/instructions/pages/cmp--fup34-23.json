@@ -1,0 +1,39 @@
+{
+  "id": "cmp--fup34-23",
+  "name": "CMP >",
+  "summary": "Greater than",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "First comparison value",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Second value to compare",
+      "dataType": "Integers, floating-point numbers",
+      "memoryArea": "I, Q, M, D, L, P or constant"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/20429359371.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Comparator operations (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

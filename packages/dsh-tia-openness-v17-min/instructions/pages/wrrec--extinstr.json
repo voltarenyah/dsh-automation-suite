@@ -1,0 +1,97 @@
+{
+  "id": "wrrec--extinstr",
+  "name": "WRREC",
+  "summary": "Write data record",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Transfer data record",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L, T*, C* or constant"
+    },
+    {
+      "name": "ID",
+      "declaration": "Input",
+      "description": "ID number of the hardware component (DP/PROFINET IO) The number is assigned automatically and is stored in the properties of the component or of the interface in the hardware configuration.",
+      "dataType": "HW_IO",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Data record number",
+      "dataType": "DINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "LEN",
+      "declaration": "Input",
+      "description": "(hidden) Maximum length of the data record to be transferred in bytes",
+      "dataType": "UINT",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "DONE",
+      "declaration": "Output",
+      "description": "Data record was transferred",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "BUSY = 1: The writing process is not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ERROR",
+      "declaration": "Output",
+      "description": "ERROR = 1: An error occurred during the writing process.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "STATUS",
+      "declaration": "Output",
+      "description": "Block status or error information For interpretation of the STATUS parameter, see below.",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "RECORD",
+      "declaration": "InOut",
+      "description": "Data record",
+      "dataType": "VARIANT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "* For S7-1500 only. ** There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the valid data types. These are displayed in the parameter tooltip.",
+      "declaration": "* For S7-1500 only. ** There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the valid data types. These are displayed in the parameter tooltip.",
+      "description": "* For S7-1500 only. ** There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the valid data types. These are displayed in the parameter tooltip.",
+      "dataType": "* For S7-1500 only. ** There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the valid data types. These are displayed in the parameter tooltip.",
+      "memoryArea": "* For S7-1500 only. ** There is no implicit conversion in STL, which is why the range of valid data types can be limited. During programming in STL, note the valid data types. These are displayed in the parameter tooltip."
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/17025980171.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Distributed I/O (S7-1200, S7-1500)",
+      "WRREC: Write data record (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

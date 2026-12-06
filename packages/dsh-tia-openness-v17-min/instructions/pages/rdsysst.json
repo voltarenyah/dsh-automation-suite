@@ -1,0 +1,75 @@
+{
+  "id": "rdsysst",
+  "name": "RDSYSST",
+  "summary": "Read system status list",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "REQ",
+      "declaration": "Input",
+      "description": "REQ = 1: Trigger processing",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SZL_ID",
+      "declaration": "Input",
+      "description": "SZL‑ID of the partial list or  partial list extract",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "INDEX",
+      "declaration": "Input",
+      "description": "Type or number of an object in a  partial list.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "If an error occurs during execution of the instruction, the RET_VAL parameter  contains an error code.",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "BUSY",
+      "declaration": "Output",
+      "description": "TRUE: Reading not yet complete.",
+      "dataType": "BOOL",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "SZL_HEADER",
+      "declaration": "Output",
+      "description": "See below.",
+      "dataType": "STRUCT",
+      "memoryArea": "D, L"
+    },
+    {
+      "name": "DR",
+      "declaration": "Output",
+      "description": "Destination area of the read  SZL partial list or the read SZL partial list extract: If you have only read out the header information of an SZL partial list,  you should not evaluate DR but  only SZL_HEADER. Otherwise, the product of LENTHDR and N_DR  indicates  how many bytes were entered in DR.",
+      "dataType": "ANY",
+      "memoryArea": "I, Q, M, L, D"
+    }
+  ],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16767215115.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Diagnostics (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

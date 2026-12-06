@@ -1,0 +1,74 @@
+{
+  "id": "getchecksum",
+  "name": "GetChecksum",
+  "summary": "Read out checksum",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "Scope",
+      "declaration": "Input",
+      "description": "With the Scope parameter, you select the objects for which you want to read out the checksum: 1: Standard blocks (i.e. no safety blocks) 2: Safety blocks 3: Text lists",
+      "dataType": "UINT"
+    },
+    {
+      "name": "Range (hidden)",
+      "declaration": "Input",
+      "description": "\"Range\" must have the value 0.",
+      "dataType": "UINT"
+    },
+    {
+      "name": "Subrange (hidden)",
+      "declaration": "Input",
+      "description": "\"Subrange\" must have the value 0.",
+      "dataType": "UINT"
+    },
+    {
+      "name": "Done",
+      "declaration": "Output",
+      "description": "The instruction was executed successfully. The checksum was transferred to the Checksum parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Busy",
+      "declaration": "Output",
+      "description": "Status parameter 0: Execution of the instruction complete. 1: Execution of the instruction not yet complete.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Error",
+      "declaration": "Output",
+      "description": "Status parameter 0: No error. 1: An error occurred during execution of the instruction. Detailed information is output via the \"Status\" parameter.",
+      "dataType": "BOOL"
+    },
+    {
+      "name": "Status",
+      "declaration": "Output",
+      "description": "Status parameter The parameter is only set for the duration of one call. To display the status, you should therefore copy STATUS to a free data area.",
+      "dataType": "WORD"
+    },
+    {
+      "name": "Checksum",
+      "declaration": "InOut",
+      "description": "Checksum The \"Checksum\" parameter must point to a tag of the data type ARRAY[0..7] of BYTE; unused bytes are set to 0.",
+      "dataType": "VARIANT"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/84005519115.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Diagnostics (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

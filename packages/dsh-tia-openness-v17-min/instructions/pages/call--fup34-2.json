@@ -1,0 +1,32 @@
+{
+  "id": "call--fup34-2",
+  "name": "CALL",
+  "summary": "Call block",
+  "kind": "instruction",
+  "languages": [
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "<Block>",
+      "declaration": "Output",
+      "description": "Called function",
+      "dataType": "BLOCK_FC",
+      "memoryArea": "-"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgFUP34enUS.zip",
+    "topicPath": "15891141899/19282646539.htm",
+    "tocPath": [
+      "FBD (S7-300, S7-400)",
+      "Other instructions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

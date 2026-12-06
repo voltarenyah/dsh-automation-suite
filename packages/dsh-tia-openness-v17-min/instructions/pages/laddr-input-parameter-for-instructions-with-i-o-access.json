@@ -1,0 +1,25 @@
+{
+  "id": "laddr-input-parameter-for-instructions-with-i-o-access",
+  "name": "LADDR input parameter for instructions with I/O access",
+  "summary": "",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/121905468939.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "General notes on the extended instructions (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "extended-instructions--extinstr34-2",
+  "name": "Extended instructions",
+  "summary": "",
+  "kind": "group",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [],
+  "hasExample": false,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/15891218571.htm",
+    "tocPath": []
+  },
+  "tiaVersion": "V17"
+}

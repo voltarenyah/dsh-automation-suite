@@ -1,0 +1,68 @@
+{
+  "id": "t-combine--extinstr",
+  "name": "T_COMBINE",
+  "summary": "Combine times",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1200",
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "IN1",
+      "declaration": "Input",
+      "description": "Input tag of the date",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DATE"
+        }
+      },
+      "dataType": "DATE"
+    },
+    {
+      "name": "IN2",
+      "declaration": "Input",
+      "description": "Input tag of the time",
+      "memoryArea": "I, Q, M, D, L, P or constant",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "TOD"
+        },
+        "S7-1500": {
+          "dataType": "TOD, LTOD"
+        }
+      },
+      "dataType": "TOD"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Return",
+      "description": "Return value of the date and time",
+      "memoryArea": "I, Q, M, D, L, P",
+      "byCpu": {
+        "S7-1200": {
+          "dataType": "DTL"
+        },
+        "S7-1500": {
+          "dataType": "DT, DTL, LDT"
+        }
+      },
+      "dataType": "DTL"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/24738284683.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Date and time-of-day (S7-1200, S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

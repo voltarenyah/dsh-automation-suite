@@ -1,0 +1,61 @@
+{
+  "id": "msk-flt--extinstr",
+  "name": "MSK_FLT",
+  "summary": "Mask synchronous error events",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-1500"
+  ],
+  "parameters": [
+    {
+      "name": "PRGFLT_SET_MASK",
+      "declaration": "Input",
+      "description": "Programming error to be  masked",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "ACCFLT_SET_MASK",
+      "declaration": "Input",
+      "description": "Access error to be masked",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L or constant"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Error information",
+      "dataType": "INT",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "PRGFLT_MASKED",
+      "declaration": "Output",
+      "description": "Masked programming errors",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    },
+    {
+      "name": "ACCFLT_MASKED",
+      "declaration": "Output",
+      "description": "Masked access errors",
+      "dataType": "DWORD",
+      "memoryArea": "I, Q, M, D, L"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr2MenUS.zip",
+    "topicPath": "15889165323/41059889035.htm",
+    "tocPath": [
+      "Extended instructions (S7-1200, S7-1500)",
+      "Interrupts (S7-1200, S7-1500)",
+      "Synchronous errors (S7-1500)"
+    ]
+  },
+  "tiaVersion": "V17"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "dev",
+  "name": "DEV",
+  "summary": "Calculate standard deviation",
+  "kind": "instruction",
+  "languages": [
+    "LAD",
+    "FBD"
+  ],
+  "cpus": [
+    "S7-300",
+    "S7-400"
+  ],
+  "parameters": [
+    {
+      "name": "TBL",
+      "declaration": "Input",
+      "description": "**Points to the start address of a table of values.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "OUT",
+      "declaration": "Input",
+      "description": "**Points to the address of the computed standard deviation value.",
+      "dataType": "*Pointer",
+      "memoryArea": "I, Q, M, D"
+    },
+    {
+      "name": "E_TYPE",
+      "declaration": "Input",
+      "description": "Specifies the data type of the table entries. The following data types are valid: B#16#05 = INT B#16#07 = DINT B#16#08 = REAL",
+      "dataType": "BYTE",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "RET_VAL",
+      "declaration": "Return",
+      "description": "Returns the value W#16#0000 if the operation executes without errors.",
+      "dataType": "WORD",
+      "memoryArea": "I, Q, M, D, L, P"
+    },
+    {
+      "name": "* Double word pointer format for area-crossing register indirect addressing ** Source and destination block must be identical",
+      "declaration": "* Double word pointer format for area-crossing register indirect addressing ** Source and destination block must be identical",
+      "description": "* Double word pointer format for area-crossing register indirect addressing ** Source and destination block must be identical",
+      "dataType": "* Double word pointer format for area-crossing register indirect addressing ** Source and destination block must be identical",
+      "memoryArea": "* Double word pointer format for area-crossing register indirect addressing ** Source and destination block must be identical"
+    }
+  ],
+  "hasExample": true,
+  "source": {
+    "zip": "ProgExtInstr34enUS.zip",
+    "topicPath": "15891218571/16769347979.htm",
+    "tocPath": [
+      "Extended instructions (S7-300, S7-400)",
+      "Table functions (S7-300, S7-400)"
+    ]
+  },
+  "tiaVersion": "V17"
+}
