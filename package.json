@@ -14,7 +14,8 @@
     "sandbox": "pwsh -NoProfile -File desktop/sandbox/start-sandbox.ps1",
     "test:merge-profile": "node --test scripts/test-merge-profile.mjs",
     "test:kb": "node --test scripts/test-kb.mjs",
-    "clean:build": "node scripts/clean-build.mjs"
+    "clean:build": "node scripts/clean-build.mjs",
+    "test:sync-profile-patch": "node --test scripts/test-sync-profile-patch.mjs"
   },
   "devDependencies": {
     "typescript": "^5.6.0"

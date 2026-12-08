@@ -217,6 +217,34 @@ if (-not (Test-Path $manifest)) {
   }
 }
 
+<#
+  profile 已存在时，cordis.patch.yml **也要同步**。
+
+  以前这里只在首次物化时拷贝一次，之后蓝图里新增的 `- id:` 行、改过的 persona
+  永远进不了真正运行的环境。它不是理论问题：`leader-tia-web` 这一行和整段
+  HMI/auditor 政策文本都是写完、测过、在测试环境里**看不见**，直到有人手工拼进去。
+
+  但也不能整文件覆盖：物化目录里那份是**应用回写的活状态**（provider/model 设置、
+  requestTimeoutMs、UI 设置都以 `- id:` 块的形式写在里面）。所以走
+  `scripts/sync-profile-patch.mjs`：逐块比对，蓝图政策优先、应用自己的行保留、
+  行尾沿用活文件、内容没变就不重写。
+#>
+if (Test-Path $manifest) {
+  $syncer = Join-Path $repo 'scripts\sync-profile-patch.mjs'
+  $targetPatch = Join-Path $profileDir 'cordis.patch.yml'
+  if ((Test-Path $syncer) -and (Test-Path $targetPatch)) {
+    $nodeForSync = $nodeExe
+    if (-not $nodeForSync) { $nodeForSync = (Get-Command node -ErrorAction SilentlyContinue)?.Source }
+    if ($nodeForSync) {
+      Step '同步 profile 政策层（cordis.patch.yml）'
+      & $nodeForSync $syncer --blueprint (Join-Path $blueprint 'cordis.patch.yml') --target $targetPatch
+      if ($LASTEXITCODE -ne 0) {
+        Fail "同步 cordis.patch.yml 失败（退出码 $LASTEXITCODE）" '手工修好之后重跑；应用回写的设置不会被这一步覆盖。'
+      }
+    }
+  }
+}
+
 # ------------------------------------------------------------- 依赖：link / pack
 $env:DSH_HOME = $DshHome
 $pkg = Get-Content $manifest -Raw | ConvertFrom-Json
