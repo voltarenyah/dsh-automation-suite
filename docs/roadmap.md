@@ -177,7 +177,7 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
 | 白名单 + 事务 + 写后读回验证 + dry-run 默认开 | ✅ | 控制器只接受 40 个操作；`ExclusiveAccess` + `Transaction`；`matrix:check` 逐条比对插件侧 `OPERATIONS` |
 | 子进程生命周期（`ctx.effect`、超时终止与重启） | ✅ | 71 项测试中 70 通过 / 1 跳过（实测 2026-10-14）；真实宿主加载/退出验证 |
 | **给工程上下文插件的服务 `engineeringAccess`**（缝 A / D12） | ✅ | `packages/dsh-tia-openness-v17-min/src/access.ts` + `test/08-access-service.test.mjs`（9 项）；该包 `docs/decisions.md` **D20** |
-| **AWP 用户页面全链路**（生成 / 校验 / 配置判读 / 真机在线验收） | ✅ | 2026-12-01 真机跑通（1515F + 868 块工程，`packages/dsh-tia-openness-v17-min/docs/acceptance/2026-12-01-awp-real-machine.md`）：页面 HTML → 生成 Web DB + 片段 DB → 下载 → 取回真值（`:="ReadProgramAlarm_DB".OperateMode:` 渲染为 `3`）。5 个工具在 `./web` 行，**不依赖控制器**；分工见 `docs/AWP-WORKFLOW.md`，决策 **D45/D46** |
+| **AWP 用户页面全链路**（生成 / 校验 / 配置判读 / 真机在线验收） | ✅ | 2026-12-01 真机跑通（1515F + 868 块工程，[`docs/acceptance/2026-12-01-awp-real-machine.md`](acceptance/2026-12-01-awp-real-machine.md)）：页面 HTML → 生成 Web DB + 片段 DB → 下载 → 取回真值（`:="ReadProgramAlarm_DB".OperateMode:` 渲染为 `3`）。5 个工具在 `./web` 行，**不依赖控制器**；分工见 `docs/AWP-WORKFLOW.md`，决策 **D45/D46** |
 | 随包出货的 Openness 知识库 skill（文档交付物的雏形） | 🟡 | `skills/`（31 个上游 SKILL.md + 路由 skill）；**尚未逐能力覆盖"何时/怎么/数据怎么用"三问** |
 
 ### 缺口
@@ -435,15 +435,19 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
   族内多成员的形态已定 —— 一族多包、插件页 bundle 开关激活、同一时刻只一个、先到先占互斥（**D36**），
   做 V18 时照 [`tia-version-members.md`](tia-version-members.md) 执行；
 - **更多工程对象**：硬件组态、HMI、库、多用户、在线下载/上传与比较（按 D1 的维度分组，由 D31 决定装配）；
-  **HMI 的 L0/L1 已实现**（`@automation-suite/tia-openness-v17` 的 `./hmi` 行，决策 **D44**）：
-  `hmi_inventory` / `hmi_screen_detail` / `hmi_export` / `hmi_compile` / `hmi_validate` / `hmi_cross_check`
-  六个只读工具，方案见 [`packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md)，
+  **HMI 的 L0/L1 与 L2-a 已实现**（`@automation-suite/tia-openness-v17` 的 `./hmi` 行，决策 **D44**），
+  共 **8 个工具**：读侧六个 `hmi_inventory` / `hmi_screen_detail` / `hmi_export` / `hmi_compile` /
+  `hmi_validate` / `hmi_cross_check`，写侧两个 `hmi_import`（整屏/变量表/文本列表等九类对象）与
+  `hmi_edit_property`（几何/派生属性算子）。方案见
+  [`packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-PLAN.md)，
   能力事实见 [`research/openness-hmi-v17.md`](research/openness-hmi-v17.md)。经典 HMI 是
-  「整屏 XML 交换 + 编译」，**没有控件级对象模型、没有下载**。**L2-a（属性级编辑）已开工**：
-  真机往返先跑通（`verdict = identical`、`totalChanges = 0`、9083 个属性，见
-  [`HMI-L2-PRECONDITIONS.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-L2-PRECONDITIONS.md) §6.1），
-  随之落地第七个工具 `hmi_import`（导入整屏/变量表/文本列表等九类对象，画面名与屏号两处身份改动
-  由静态计划决定）。L2-b（结构级）/ L2-c（模板生成）仍待立项。
+  「整屏 XML 交换 + 编译」，**没有控件级对象模型、没有下载**。**L2-a（属性级编辑）已跑通真机**：
+  往返 `verdict = identical`、`totalChanges = 0`、9083 个属性（
+  [`HMI-L2-PRECONDITIONS.md`](../packages/dsh-tia-openness-v17-min/docs/HMI-L2-PRECONDITIONS.md) §6.1）；
+  属性算子两组真机结果（几何 14/14 步、派生 16/16 步，编译 0 错误）见同文 §6.2。
+  **AWP 用户页面全链路已跑通**（`./web` 行，5 个工具，**不持控制器**）：真机记录见
+  [`docs/acceptance/2026-12-01-awp-real-machine.md`](acceptance/2026-12-01-awp-real-machine.md)，
+  分工见该包 `docs/AWP-WORKFLOW.md`。L2-b（结构级）/ L2-c（模板生成）仍待立项。
   L3（不经 XML 的直接控件编辑、下载、Unified）不做；WinCC Unified 在 V17 程序集里不存在；
 - **其它厂商的工程软件**：**当前只规划 Rockwell，其他厂商暂无计划**（D11）；
 - **仿真 / 运行态**：S7-PLCSIM Advanced 的接入评估与方案见 [`simulation-plcsim-advanced.md`](simulation-plcsim-advanced.md)（提案：独立插件 `@automation-suite/plcsim-advanced`；**全链路已跑通**：TIA V17 + PLCSIM V7 TCP/IP，`adopt_open_project` → `download` → RUN → 51 标签 → Bool 读写；**两次一次性人工前置**：工程 PLC 配子网/IP、TIA UI 接受首次证书——证书是**每台新虚拟设备一次**（新实例=新 MAC=新自签名证书），`resume` 同一快照则完全跳过；**后续快速复用**：首次成功后 `snapshot`，下次 `resume` 直接启动（无需 TIA/重下）；启动仿真前先 `simulation_instance(action="snapshots")` 扫描工作区 `<workspace>/.dsh/simulation/` 存档并问用户"用旧快照还是新建"，有存档时 `create` 需 `confirm_new=true` 才放行；存档根按会话工作区推导（0.2.5 前误取宿主进程 cwd）；Softbus 仅 V20 可用（V17 Openness 只枚举 TCP/IP）；**专项仿真项目（一个测试任务一个 TIA 工程）暂缓，原因与重启条件见 [`simulation-workspaces.md`](simulation-workspaces.md) §2；受管工程 + PLCSIM 快照的工作区存储、来源绑定（manifest v2）、stale 提示与 `snapshot_remove` 已落地（**D37**，方案见同文）；专项仿真项目未排期、未改状态**）；
@@ -461,7 +465,7 @@ mark 走稳定钩子 `data-slot="conversation.hero.brand.mark"`，保留原生 `
 
 ---
 
-## 9. 0.2.8 计划（进行中）
+## 9. 0.2.8 计划（已发布 2026-12-08）
 
 > 决定的依据全部在接口插件的 [`decisions.md`](../packages/dsh-tia-openness-v17-min/docs/decisions.md) D35–D40。
 > 本节只回答"做什么、按什么顺序、怎么算完成"；状态与根 `README.md` §2 同步维护。

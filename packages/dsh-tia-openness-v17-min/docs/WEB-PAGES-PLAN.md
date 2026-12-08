@@ -208,7 +208,7 @@ DeviceItem.GetService<WebserverUserDefinedPages>()
 
 ### 5.3 为什么"能生成"却不给模型用
 
-真机全链路已通（`docs/acceptance/2026-12-01-awp-real-machine.md`），但**生成物必须先下载才有意义**，
+真机全链路已通（仓库根 `docs/acceptance/2026-12-01-awp-real-machine.md`），但**生成物必须先下载才有意义**，
 而 F 激活 PLC 在 V17 Openness 下不可下载（限制 R16），且 headless 模式 `OnlineTargets` 返回 0 个目标。
 所以实测工作流是：**操作员在 TIA 里点 `Generate blocks`**，agent 负责页面与配置判读。
 

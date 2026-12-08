@@ -6,6 +6,85 @@
 格式参考 [Keep a Changelog](https://keepachangelog.com/)；日期为本地日期；版本从
 GitHub Releases 与 git tag `v<version>` 对齐（发布流程见 [`docs/releases.md`](docs/releases.md)）。
 
+## [0.2.8] - 2026-12-08
+
+本版把 TIA 侧的覆盖面从「读改 PLC 程序」扩到**人机界面与用户自定义网页**：经典 HMI 有了整屏 XML
+的导出/导入/属性编辑，S7-1500 的 AWP 用户页面有了生成与验收闭环；同时让模型能在写程序前先查指令文档，
+并在改动处留下可清理的批注。
+
+### Added
+
+- **经典 HMI 的第八个工具 `hmi_edit_property`（L2-a 属性算子）**：纯本地、不需要控制器，按
+  几何/派生属性算子写 XML。真机结果（2026-11-30，同一工程副本）：`Bouton_1` 的 `Top`/`Left`
+  改成 120/40 导入后按原值读回，`compareReadBack` 0 处意外差异（14/14 步）；只写
+  `Ligne_2.EndTop=380` 时 `Height` 由算子补成 126，只写 `FormatPattern=????` 时 `FieldLength`
+  补成 4，两组都被 TIA 接受、编译 0 错误（16/16 步），面板实例 9/9 守恒。
+- **AWP 用户页面（`/web` 行，5 个工具，D45/D46）**：`web_page_check` / `web_tags_precheck` /
+  `web_page_generate` / `web_server_config_check` / `web_page_live_check`。这一行
+  **不持控制器**（`inject: ['tools']`），在没有 TIA Portal 的会话里也能生成与校验页面；
+  2026-12-01 真机跑通全链路：页面 HTML → 生成 Web DB + 片段 DB → 下载 → 取回真值
+  （`:="ReadProgramAlarm_DB".OperateMode:` 渲染为 `3`）。**不生成 Web DB、不下载、不配用户管理**
+  ——那三件 Openness V17 没有接口，由操作员在 TIA 里做，分工见该包 `docs/AWP-WORKFLOW.md`。
+- **`templates/awp-site/`**：一套可直接进 TIA 的示例站点（`build.mjs` + 四页，每页约 9 KB），
+  渲染器在 `src/web/template.ts`，与 `web_page_generate` 的 `layout` 参数共用。
+- **指令文档随包（D35/D40）**：TIA V17 `Help/en-US` 离线索引 1466 主题 / 1235 指令 / 848 条带参数表；
+  散文正文**不随包**（`instructions:check` 会拦住任何把正文写进页面的改动）。
+- **`instruction_search` / `instruction_doc`**：按名称、XML 元素名或**功能描述**查索引，再取参数表
+  与我们自己写的 XML 用法；别名表 83 组，`unconfirmed` 已清零。
+- **指令增强层 68 条，全部 `verified: compiled`**：SWT2 语料 29 个块（70 种 `<Part>` 全覆盖）、
+  用户手写 `LGF_Demo/FB_BasicInstructions_Gap`（5 条缺口）与 `FB_BasicInstructions_LAD`（17 条 Move 组）；
+  每条都对应一次 TIA 导入 + 编译（零错误零警告）。
+- **网络段批注（D37）**：固定 `[dsh …]` 前缀约定 + `network_comments`（`list` / `remove`，
+  `dry_run` 默认 true，只删 dsh 批注）。清理工具按段 / 块 / 全部三个粒度。
+- **`project_commit` 支持 `scope: 'hmi' | 'hardware'`**：三类产物各自成提交（默认仍是 `'source'`），
+  HMI/硬件重新导出不会和义务上的程序改动混在一个提交里；两类产物提交不带 `Tia-*` trailer、
+  不进版本库，`plan` 列出真实文件而不是 git 折叠的目录行。
+- **`create_engineering_project` 的忽略规则增加 `hardware/*.log`**：`hardware/` 里只有
+  `globalHardware.aml` 是硬件组态的可读快照，日志随每次导出变化；已有工作区只追加、不改写。
+
+### Changed
+
+- **`start-env.ps1` 每次启动同步 profile 的政策层**（`scripts/sync-profile-patch.mjs`）：此前只在
+  首次创建 profile 时拷贝 `cordis.patch.yml`，之后写进蓝图的每一行与每一段 persona 都留在仓库里、
+  **从未真正生效**（`leader-tia-web` 行与 HMI/auditor 政策文本都中过这一枪）。现在逐块比对：
+  蓝图的 `- insert:` 块整块优先、应用自己写回的 `- id:` 行保留、只由应用写入的行保留，行尾随活文件，
+  已经一致的 profile 不重写。
+- **工具面扩到 42 个（`/tools`）+ 8 个（`/hmi`）+ 5 个（`/web`）+ 7 个 `/tia-…` 斜线指令**；
+  控制器白名单 48 个操作（含 7 个 HMI 操作与 1 个 AWP 生成操作，后者故意不注册模型工具）。
+- **`skills/tia-openness/SKILL.md` 同步到实际工具面**：工具数与 HMI/AWP 指引按代码重写。
+
+### Fixed
+
+- **知识图谱的风险提示被更正**：0.2.8 的批注约定原文警告「图谱会把网络 `Comment` 当业务意图读」，
+  实测不成立——引擎只取 `CompositionName="Title"`（三处调用点），全仓 `[dsh` 在 `engine/**/*.cs`
+  零命中。没有代码要改，结论记进该包 `decisions.md` 的 **LAD-09**，约定文档的「不要写工艺意图」
+  限制随之撤销。
+
+### Verification
+
+- 全仓 `pnpm -r build` / `pnpm -r typecheck` / `pnpm -r test`（`DOTNET_ROOT=%USERPROFILE%\.dotnet10`）
+  全部 exit 0：**1112 通过 / 1 跳过**。分项：TIA Openness 441（440 / 1 skip）、engineering-context 133、
+  engineering-graph 136、engineering-version-control 62、`dsh-tool-git` 51、ui-changes 48、
+  ui-plc-source 47、pdf-drawing 38、ui-project-dashboard 35、ui-prompt-guide 25、plcsim-advanced 24、
+  ui-tia-console 23、tia-todo-bridge 18、ui-versions 15、ui-hardware 9、engineering-knowledge 8。
+- `matrix:check`（391 条能力条目）、`skills:check`、`instructions:check`（1466 主题 / 1235 指令）全部 current。
+- 真机验收见 `docs/acceptance/2026-12-01-awp-real-machine.md`（AWP 全链路）与该包
+  `docs/HMI-L2-PRECONDITIONS.md` §6.1–§6.2（HMI 往返与属性算子）。
+
+### Known limitations
+
+- **端到端「无参照写程序」验收未达成**：issue #26 的三个任务没有完整执行过（会话日志里零命中），
+  0.2.8 只能声称「68 条增强层逐条编译验证过、检索工具能按描述选到正确指令」。
+  残留跟踪见 issue #33。
+- **剩余 68 条指令没有 XML 用法**（41 条 legacy 决定不学）：数学 14、程序控制 12、比较 VARIANT 11、
+  字逻辑 7、移动 6、位逻辑 6、IEC 定时器 5、移位 4、转换 3。实验室块里已有占位 network，
+  需操作员在 TIA 里逐条调用后导出。
+- **`ListPlcObjects` / `ExportBlocks` 看不到系统块组**：agent 无法自己确认刚生成的 Web DB 是否存在，
+  只能靠 `web_page_live_check` 从 PLC 侧反证。
+- **AWP 的相关文件（外置 CSS/JS）与 64 KB 片段切分未在真机验证**；`WebserverEntryPage` 设为 AWP
+  需要额外授权且要求 CPU 在 RUN。
+- **安装器仍未签名**，SmartScreen 可能提示「未知发布者」；F-CPU 的下载与仿真仍需在 TIA Portal UI 完成。
+
 ## [0.2.7] - 2026-11-29
 
 本版是插件 scope 统一（D39）后的第一个发行版：版本历史拆成独立的第③层插件，知识图谱按接线读 LAD，

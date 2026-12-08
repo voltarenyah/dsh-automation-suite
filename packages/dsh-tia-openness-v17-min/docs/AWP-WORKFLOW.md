@@ -1,7 +1,7 @@
 # AWP 用户页面：人机分工与端到端工作流
 
 这份文档回答一个问题：**做一套 S7-1500 用户自定义网页，哪些步骤 agent 能做、哪些必须人做、
-每一步的验收标准是什么。** 划分依据是实测（`docs/acceptance/2026-12-01-awp-real-machine.md`）
+每一步的验收标准是什么。** 划分依据是实测（仓库根 `docs/acceptance/2026-12-01-awp-real-machine.md`）
 与手册（Web server Function Manual 11/2023 A5E03484625-AK），不是推测。
 
 一句话结论：
@@ -216,5 +216,5 @@ PLC 在厂内网络取不到 CDN。设计理由与渲染图见
 | 带左侧导航的页面模板 | `src/web/template.ts` |
 | 可运行的模板站点 + 生成脚本 | `templates/awp-site/`（见该目录 README） |
 | 工具注册 | `src/web/tools.ts` |
-| 2026-12-01 实测记录 | `docs/acceptance/2026-12-01-awp-real-machine.md` |
+| 2026-12-01 实测记录 | 仓库根 `docs/acceptance/2026-12-01-awp-real-machine.md` |
 | 覆盖矩阵 | `docs/coverage-matrix.html`（生成物） |

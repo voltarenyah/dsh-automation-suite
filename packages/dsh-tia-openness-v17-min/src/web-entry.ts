@@ -3,7 +3,7 @@
  *
  * The row is the third of the package's tool rows (`/tools` for PLC, `/hmi` for classic HMI,
  * `/web` for S7-1500 user pages) and the first that needs **nothing** from the host row. Its
- * three tools decide questions that are answerable from text alone:
+ * five tools decide questions that are answerable from text alone:
  *
  * - would the CPU's compiler accept this page (a rule set that reports nothing when violated);
  * - can a web page read these tags, given the exported block flags;
