@@ -1233,3 +1233,64 @@ UId 与改法。
    模型会以为"这条指令不存在"。`--check` 完全离线，只校验已提交的产物与 manifest 计数一致。
 3. 中文帮助目录（`Help/zh-CN`，115 个 zip）**不含任何 `Prog*` 指令包**，所以指令原文只有英文。README 已写明，
    不要做"看起来支持中文其实是英文"的假象。
+
+---
+
+## D41. 0.2.8 · legacy 指令：不学习、没有源 XML 不主动使用（2026-12-08）
+
+用户决定：**面板里归为 legacy 的指令全部不学习**，且**在没有源 XML 的情况下不主动使用**它们。
+
+**判据不是主观划分**，而是代码里已有的 `isLegacy()`（`src/instruction-tools.ts`）：
+帮助页的 `tocPath` 面包屑里有任何一段以 `Legacy` 或 `SIMATIC Timers` 开头，即为 legacy。
+另加面板自己的 `Legacy` 文件夹。按此规则，V17 Basic instructions 的 166 条里有 **41 条**是 legacy：
+
+- 旧式定时器 10（`S_PULSE` `S_PEXT` `S_ODT` `S_ODTS` `S_OFFDT` 与 `--(SP/SE/SD/SS/SF)--`）
+- 旧式计数器 6（`S_CU` `S_CD` `S_CUD` 与 `--(SC/CU/CD)--`）
+- 移动 5（`FieldRead` `FieldWrite` `BLKMOV` `UBLKMOV` `FILL`）
+- 转换 2（`SCALE` `UNSCALE`）
+- Legacy 文件夹 9（`DRUM` `DCAT` `MCAT` `IMC` `SMC` `LEAD_LAG` `SEG` `BCDCPL` `BITSUM`）
+
+**为什么这条要单独记**：其中 7 条（`BLKMOV`/`UBLKMOV`/`FILL`/`SCALE`/`UNSCALE`/`FieldRead`/`FieldWrite`）
+**在 SWT2 语料里是有样本的**。也就是说"有样本"不等于"该学"。如果不写下来，下一轮很可能因为
+"语料里有现成的 XML"就把它们补进去，与这条决定直接冲突。
+
+**落地**：实验室占位块 `FB_BasicInstructions_LAD` 里这 32 个占位已删除；剩余待补 68 条
+（全部是 live 指令）保留占位。渲染 legacy 指令时 `online`/`retired` 标记保持现状。
+
+---
+
+## D42. 0.2.8 · 实验室块改动的持久化：必须显式 `SaveProject`（2026-12-08）
+
+`close_project({save: true})` 在本机**不写盘**。实测证据：块替换后 `.ap17` 的 mtime 不变
+（停在改动前），重新打开仍是旧内容，而 `DeletePlcObjects` / `ImportBlocks` / `CompilePlc`
+三步全部报成功、会话内导出也确实是新内容。
+
+改为：**先显式调 `SaveProject`，校验 `.ap17` 的 mtime 已变，再 `CloseProject`，最后重开导出核对**。
+`SaveProject` 之后 mtime 确实更新（实测从改动前跳到当时时间），重开导出也拿到新内容。
+
+**不要**因为"会话内导出正确"就认为已落盘 —— 这是本轮真实误判过一次的地方：
+连续三次"导入成功 + 编译通过 + 导出 112 个 network"，但工程文件一个字都没变。
+
+---
+
+## D43. 0.2.8 · 增强层的版本号与引脚名不可按分组类推（2026-12-08）
+
+在补 68 条增强层的过程中反复撞到同一类错误：**同组指令的写法不统一，且没有规律可循**。
+
+实例（全部来自实测导出物，不是推断）：
+
+- **元素名**：`MOVE_BLK`→`MoveBlockI`、`UMOVE_BLK`→`MoveBlockU`（菜单的 `U` 前缀在元素名里是后缀）、
+  `FILL_BLK`→`FillBlockI`、`ROUND`→`Round`、`MUX`→`Mux`、`MOD`→`Mod`、`SEL`→`SEL`、`?=`→`?=`（字面符号）。
+- **版本号**：`SEL` 是 `1.4`（写 1.0 会被拒）；`MUX`/`ROUND` 完全不带 `Version`；
+  `TON` 的语料样本是 `1.4` 但那是**故障安全变体**（带 `f_user_card`/`codedbool_type`），标准 `TON` 是 `1.0`。
+- **引脚大小写**：`MoveBlockI` 是 `en/in/count/out`；`SCATTER`/`GATHER` 是 `en/IN/OUT`；
+  `ReadFromArrayDB` 是 `en/db/index/Ret_Val/value`。
+- **同族不同名**：`GATHER_BLK` 的计数引脚叫 `COUNT_OUT`，`SCATTER_BLK` 的叫 `count`；
+  `SCALE_X` 的输入引脚叫 `value` 而不是 `in`；`OutRange` 是小写 `min/max` 而 `LIMIT` 是大写 `MN/MX`。
+- **方向会翻转**：`value` 在 `ReadFromArrayDB` 是输出、在 `WriteToArrayDB` 是输入。
+- **类型参数两种写法**：算术盒（`Add`/`Sub`/`Mul`/`Div`/`Mod`）用 `<AutomaticTyped Name="SrcType" />`，
+  其余数学/转换盒用 `<TemplateValue Name="SrcType">`。
+
+**结论**：缺样本时版本号是"未知"，**不是"默认值"**；引脚名必须逐条从导出物抄，
+**不能从一个相似指令推**。增强层的 `verified` 三态（`compiled` / `export-only` / `unverified`）
+就是对这条的兜底——没有样本时渲染明确警告"不要凭本文档写 XML"。
