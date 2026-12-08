@@ -87,9 +87,15 @@
 `AWP_Enum_Def` 把状态码映射成词（`3` → `Automatic`），两条硬约束：**引用必须写在读取之前**
 （CPU 自上而下解析，写在后面不生效且不报错），**每页都要重复声明**（每张页面是独立文件）。
 
-体积：外壳约 6 KB/页（`chromeBytes()` 会报），整站按页数线性增长。参考模板三页 25 KB，
+体积：外壳约 **6.6 KB/页**（`chromeBytes()` 会报），整站按页数线性增长。参考模板四页 36 KB，
 per-file 512 KB、缓存 1 MB 两条线上都很宽松；64 KB 的片段上限要装下整页含 CSS，
-按 6 KB 外壳算，一页要装到约 1000 个值才会碰到。
+按 6.6 KB 外壳算，一页要装到约 900 个值才会碰到。
+
+视觉上是**仪器面板**而非大屏：暖白纸面配近黑侧栏、只有黄铜一个强调色、窄体数字配
+`tabular-nums`（换值时不左右跳）、发丝线与角部校准标记代替阴影圆角。全部系统字体——
+PLC 在厂内网络取不到 CDN。设计理由与渲染图见
+[`../templates/awp-site/README.md`](../templates/awp-site/README.md) 与
+[`../templates/awp-site/screenshots/`](../templates/awp-site/screenshots/)。
 
 ### 3.2 变量可读性（`web_tags_precheck`）
 

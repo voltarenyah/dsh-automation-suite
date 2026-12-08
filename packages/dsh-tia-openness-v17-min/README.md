@@ -762,16 +762,17 @@ web_page_live_check({ host: '192.168.1.1', application: 'pei-alarm', page: 'inde
 #### 带左侧导航的模板
 
 默认的 `tags` 形态出一个朴素表格，适合验证"这个变量读得到"。给正式站点用时传 `layout` +
-`sections`，出的是带侧栏的仪表盘：
+`sections`，出的是带侧栏的工业面板：
 
 ```text
 web_page_generate({
   output_path: 'web/index.html',
   title: 'Line status',
+  kicker: 'PEI SinoARP · SWT2',
   subtitle: '操作员每班先看的四个值。',
   layout: { brand: 'PEI SinoARP', tagline: 'SWT2 · Line A', active: 'index.html',
             groups: [{ label: 'Overview', links: [{ label: 'Line status', href: 'index.html' },
-                                                  { label: 'Alarms', href: 'alarm.html' }] }] },
+                                                  { label: 'Alarms', href: 'alarms.html' }] }] },
   sections: [{ title: 'Mode', items: [
     { block: 'ReadProgramAlarm_DB', path: 'OperateMode', label: 'Operate mode', enum_ref: 'OPERATE_MODE' },
     { block: 'ReadProgramAlarm_DB', path: 'PRIO', label: 'Active priority' }] }],
@@ -783,8 +784,15 @@ web_page_generate({
 **没有 JavaScript**（值是服务端替换）、**配色不能由数据驱动**（CPU 转义替换结果）。
 `enum_ref` 把状态码映射成词，但**引用必须写在读取之前**且**每页都要重复声明**——写错不报错。
 
-体积：外壳约 6 KB/页，三页参考模板共 25 KB。可运行的完整站点（`build.mjs` + 三页 + 导航定义）
-在 **[`templates/awp-site/`](templates/awp-site/)**，`node build.mjs --out <HTML 目录>` 直接落到 CPU 的目录里。
+视觉上是**仪器面板**而非大屏：暖白纸面配近黑侧栏、只有黄铜一个强调色、DIN 一脉的窄体数字
+（`tabular-nums`，换值时不左右跳）、发丝线与角部校准标记代替阴影圆角。全部系统字体——
+PLC 在厂内网络取不到 CDN，webfont 只会静默失败。设计理由逐条写在
+[`templates/awp-site/README.md`](templates/awp-site/README.md)。
+
+体积：外壳约 **6.6 KB/页**，四页参考站点共 **36 KB**。可运行的完整站点（`build.mjs` + 四页 + 导航定义）
+在 **[`templates/awp-site/`](templates/awp-site/)**，`node build.mjs --out <HTML 目录>` 直接落到 CPU 的目录里；
+`--preview` 换成示例值只为看设计，**那份产物不能部署**。改过的设计已渲染成图，见
+[`templates/awp-site/screenshots/`](templates/awp-site/screenshots/)。
 
 #### 结果怎么读
 
